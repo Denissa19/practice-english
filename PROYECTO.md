@@ -1,0 +1,54 @@
+# Practice English — documento del proyecto
+
+Para continuar con otro agente de Muse sin repetir todo. Actualizado: 21 dic 2026.
+
+## Qué es
+PracticeEnglish.com: curso gratuito de inglés A1 a C2 para agentes de call center y estudiantes.
+Descripción oficial: "Un curso completo de A1 a C2 con audio propio en cada lección, más la práctica de entrevista con micrófono y correcciones. Sin muro de pago para aprender, nunca."
+
+## Dueña y trato
+- Denisa Severino Figueroa, "Denis", Santo Domingo Oeste, RD. Habla español. Es mujer, no llamarla "hermano".
+- Déficit de atención: bloques cortos, sin texto largo de golpe, sin tratarla como si no entendiera.
+- Quiere aprender a programar: mostrarle dónde está el código y explicarlo en corto.
+- Cada cambio: actualizar web + GitHub en automático y pasarle los dos links.
+
+## Links
+- Web: https://muse.ai/s/practice-english-vp6xioxsb4gxi9/_zPksVTolFR7wLxvGmr6mEeSSmheAI3ZWrtpf9PBV8E
+- GitHub público: https://github.com/Denissa19/practice-english (usuario Denissa19)
+- Drive de trabajo: carpeta PracticeEnglish.com https://drive.google.com/drive/folders/1ZJpZl-mZNcxYe-SFakvXjfO3mjkaOcTu
+- Backup dentro de esa carpeta: 89 carpetas, 341 archivos (copia recursiva de la base de datos).
+
+## Modelo de negocio
+- Conocimiento gratis siempre para agentes y estudiantes. Sin muro de pago para aprender.
+- Call centers pagan por publicar vacantes y por contactar a Practice English para recibir datos de contacto de agentes de mejor nivel, solo con permiso del agente.
+- Verificación real de speaking: pronunciación, fluidez, vocabulario, gramática.
+- Asesoría customer service, referir agentes, ranking de mejores agentes.
+- Precios sugeridos: vacante RD$5,000–10,000/30 días; agente verificado contratado RD$3,000–5,000; paquete empresas RD$15,000–25,000/mes.
+- IA interna que aprende comportamiento de cada usuario y recomienda podcasts, películas y series en inglés.
+
+## Contenido
+- Base: presentaciones privadas en Drive (38 temas). NUNCA enlazar Drive ni presentaciones en la web; contenido propio creado a partir de ellas.
+- Curso 66 unidades 0/A1 a C2, exámenes por nivel, audios propios (362+ MP3).
+- Entrevista 7 preguntas por rol: Patient Care, Customer Service, Sales & Retention, Collections, Tech Support, Chat & Email. Micrófono, reloj, nota, correcciones, respuesta modelo.
+- Método de lección: concepto en español simple → ejemplo real con audio → práctica guiada → errores típicos → quiz → repetición en voz alta.
+- Verbo to be destacado: 3 bloques I am / You-We-They are / He-She-It is; ser/estar/tener edad/hambre/frío = to be; contracciones, negativo, preguntas. El 90% se complica con esto.
+- Sección "Lo que más cuesta, fácil": to be, do/does, la -s, tiempos, pasado vs perfecto, preposiciones, comparativos, a/an/the, if.
+- Correcciones pedidas 21 dic: fuera iconos/fotos de tópicos que no le gustan; decir "La idea" sin "en corto"; mejor desglose entendible; voz femenina para personajes femeninos (Ana), masculina solo para masculinos.
+- Videos whiteboard gratis: StrokeVideo (1/día, 2 min, sin marca), Animaker, Powtoon. Doodly NO es gratis. Primer video: verbo to be, audio creado por Carlos, adjuntar sincronizado y subir a carpeta en Drive dentro de PracticeEnglish.com. Si solo deja uno al día, seguir mañana.
+
+## Skills creadas
+- practice_english_content, job_offer_review, github_auto_update en ~/workspace/custom-skills/
+
+## Empleo de Denis (contexto)
+- Inglés B2, 5+ años call center. TP ene. 2020–sep. 2023; RadNet oct. 2023–jun. 2024.
+- Ventas <1 año: Verizon (proyecto call center) y Nespresso.
+- GeBBS/Stanford Patient Care: Hireflix 7 preguntas pendiente de grabar; oferta RD$265/hora + RD$5,000 comida, lun–vie 9–6, inicio 5 ene.
+- iCall Connect ventas: declinó, puerta abierta para customer service/patient care.
+- Lionbridge aplicado 20 dic 2026, revisión diaria de correo.
+- Certificados gratis: EF SET primero, luego Salesforce Service Cloud. Ya tiene HubSpot.
+
+## Pendientes
+- Terminar video whiteboard to be + audio sincronizado en Drive; generar varios si es gratis.
+- Organizar GitHub como portafolio profesional.
+- Computrabajo: novedad agente de ventas, esperando login seguro de Denis.
+- Confirmar hora Hireflix con Gikly y grabar.
