@@ -359,6 +359,8 @@ main{padding:14px 14px calc(110px + max(env(safe-area-inset-bottom,0px),var(--bo
 .sbarhead span{font-weight:800;color:var(--mut);font-size:12.5px}
 .sbar p{font-size:12.5px;color:var(--mut);line-height:1.55;margin-top:7px}
 .playing{background:var(--red)!important;color:#fff!important}
+.phrase .slow{border-radius:99px}
+.phrase .slow.playing{display:inline-flex;align-items:center;gap:6px}
 @media(max-width:900px){.rhythm,.freegrid{grid-template-columns:1fr}.routestrip{flex-wrap:wrap;justify-content:center;gap:8px 2px}.rline{display:none}.rnode{width:31%}}
 @media(max-width:640px){
 .formgrid{grid-template-columns:1fr}
@@ -980,6 +982,7 @@ pen:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
 cards:'<rect x="3" y="6" width="14" height="16" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/>',
 keys:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/>',
 play:'<path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/>',
+pause:'<rect x="6" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/>',
 vol:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
 arr:'<path d="M5 12h14M13 6l6 6-6 6"/>',back:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
 check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
@@ -1002,8 +1005,35 @@ let toastT;
 function toast(m){const t=$("#toast");t.innerHTML=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
 function addXP(n,m){S.xp+=n;renderChrome();toast(`<b>+${n} XP</b> ${m}`)}
 const J=x=>esc(JSON.stringify(x));
-let _audio=null,_audioBtn=null;
-function stopAudio(){if(_audio){_audio.pause();_audio=null}if(_audioBtn){_audioBtn.classList.remove("playing");_audioBtn=null}}
+let _audio=null,_audioBtn=null,_seq=null,_pauseState=null;
+/* Mientras un audio suena, su botón muestra el icono de pausa (||):
+   se cambia el icono que ya trae el botón, y a los de solo texto
+   (LENTO, Lento) se les pone el icono delante. Al pausar, al terminar
+   o al cambiar de audio, el botón vuelve a como estaba. */
+function showPause(btn){
+ if(!btn)return;
+ if(_pauseState){if(_pauseState.btn===btn)return;hidePause()}
+ const svg=btn.querySelector("svg.ic");
+ _pauseState={btn,svg,orig:svg?svg.innerHTML:null,added:null,aria:btn.getAttribute("aria-label")};
+ if(svg)svg.innerHTML=P.pause;
+ else{btn.insertAdjacentHTML("afterbegin",ic("pause",15));_pauseState.added=btn.querySelector("svg.ic")}
+ btn.classList.add("playing");
+ btn.setAttribute("aria-label",S.lang==="en"?"Pause the audio":"Pausar el audio");
+}
+function hidePause(){
+ if(!_pauseState)return;
+ const p=_pauseState;_pauseState=null;
+ if(p.svg)p.svg.innerHTML=p.orig;
+ if(p.added)p.added.remove();
+ p.btn.classList.remove("playing");
+ if(p.aria===null)p.btn.removeAttribute("aria-label");else p.btn.setAttribute("aria-label",p.aria);
+}
+function stopAudio(){
+ if(_seq&&_seq.timer)clearTimeout(_seq.timer);
+ _seq=null;
+ if(_audio){_audio.onended=null;_audio.onerror=null;_audio.pause();_audio=null}
+ hidePause();_audioBtn=null;
+}
 
 /* Sonidos de respuesta: dos notas que suben si aciertas, dos notas
    suaves que bajan si no. Se crean en el navegador, sin archivos, y el
@@ -1021,21 +1051,56 @@ function answerSound(ok){try{
   g.gain.exponentialRampToValueAtTime(.0001,t+n[1]+(ok?.42:.34));
   o.connect(g);g.connect(_ctx.destination);o.start(t+n[1]);o.stop(t+n[1]+.5)});
  }catch(e){}}
-function playA(src,rate,btn){
- if(_audio&&_audio.dataset.src===src&&!_audio.paused){stopAudio();return}
- stopAudio();try{speechSynthesis.cancel()}catch(e){}
- _audio=new Audio(src);_audio.dataset.src=src;_audio.preload="auto";
- _audio.playbackRate=rate||1;_audioBtn=btn||null;
- if(btn)btn.classList.add("playing");
- _audio.onended=()=>{if(_audioBtn)_audioBtn.classList.remove("playing");_audio=null;_audioBtn=null};
- _audio.onerror=()=>{toast("No pude cargar ese audio. Revisa tu conexión e inténtalo otra vez.");stopAudio()};
- const pr=_audio.play();if(pr&&pr.catch)pr.catch(()=>{toast("Toca el botón otra vez para escuchar el audio.");stopAudio()});
+function playNow(a){
+ const pr=a.play();
+ /* AbortError es solo "pausaste mientras cargaba": eso lo pidió el
+    usuario, no es un fallo ni merece aviso. */
+ if(pr&&pr.catch)pr.catch(e=>{if(_audio!==a||(e&&e.name==="AbortError"))return;toast("Toca el botón otra vez para escuchar el audio.");stopAudio()});
 }
-function playAll(slug,n,btn){let i=1;
- const next=()=>{if(i>n){if(btn)btn.classList.remove("playing");return}
-  playA("assets/audio/"+slug+"-p"+(i++)+".mp3",1,btn);
-  if(_audio)_audio.onended=()=>setTimeout(next,450)};
- next()}
+function startAudio(src,rate,btn,onended){
+ try{speechSynthesis.cancel()}catch(e){}
+ const a=new Audio(src);_audio=a;a.dataset.src=src;a.preload="auto";
+ a.playbackRate=rate||1;_audioBtn=btn||null;
+ showPause(btn);
+ a.onended=()=>{if(_audio===a&&onended)onended()};
+ a.onerror=()=>{if(_audio!==a)return;toast("No pude cargar ese audio. Revisa tu conexión e inténtalo otra vez.");stopAudio()};
+ playNow(a);
+}
+function playA(src,rate,btn){
+ /* El mismo botón otra vez: pausa de verdad, y al tocarlo de nuevo el
+    audio sigue donde iba, que es lo que promete el icono de pausa.
+    Otro botón, aunque sea la misma frase en LENTO, empieza de cero. */
+ if(_audio&&!_seq&&btn&&_audioBtn===btn&&_audio.dataset.src===src){
+  if(_audio.paused){showPause(btn);playNow(_audio)}
+  else{_audio.pause();hidePause()}
+  return}
+ stopAudio();
+ startAudio(src,rate,btn,()=>stopAudio());
+}
+function seqNext(){
+ const s=_seq;if(!s)return;
+ if(s.i>s.n){stopAudio();return}
+ startAudio("assets/audio/"+s.slug+"-p"+(s.i++)+".mp3",1,s.btn,()=>{
+  if(_seq!==s)return;
+  s.timer=setTimeout(()=>{s.timer=null;seqNext()},450)});
+}
+function playAll(slug,n,btn){
+ const s=_seq;
+ if(s&&btn&&s.btn===btn){
+  if(s.paused){ /* seguir la secuencia donde iba */
+   s.paused=false;showPause(btn);
+   if(_audio&&!_audio.ended)playNow(_audio);else seqNext();
+  }else{ /* pausarla, también en el huequito entre una frase y otra */
+   s.paused=true;
+   if(s.timer){clearTimeout(s.timer);s.timer=null}
+   if(_audio&&!_audio.paused)_audio.pause();
+   hidePause();
+  }
+  return}
+ stopAudio();
+ _seq={slug,n,i:1,btn:btn||null,timer:null,paused:false};
+ seqNext();
+}
 function speak(text,rate){
  try{const go2=()=>{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate||.94;u.volume=1;window._utt=u;
   const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
