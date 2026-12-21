@@ -36,8 +36,15 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--amber));border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .sidefoot p{font-size:11.5px;color:#8fa3c9;margin-top:8px;line-height:1.45}
 main{padding:28px clamp(18px,3.4vw,44px) 70px;min-width:0}.wrap{max-width:1180px;margin:0 auto}
-.view{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* Al seleccionar algo, el contenido ya no se desliza hacia arriba:
+   cada bloque entra en su sitio con un zoom suave y se enfoca, como
+   una cámara, uno detrás de otro con unos milisegundos de diferencia. */
+.view>*,#pr>*{animation:focus .52s cubic-bezier(.22,.9,.3,1) both;transform-origin:50% 16%}
+.view>:nth-child(2){animation-delay:.05s}.view>:nth-child(3){animation-delay:.1s}
+.view>:nth-child(4){animation-delay:.15s}.view>:nth-child(5){animation-delay:.2s}
+.view>:nth-child(6){animation-delay:.24s}.view>:nth-child(7){animation-delay:.28s}
+.view>:nth-child(n+8){animation-delay:.32s}
+@keyframes focus{from{opacity:0;transform:scale(.97);filter:blur(7px)}55%{filter:blur(0)}to{opacity:1;transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;line-height:1.05}
 h2.sec{font-size:clamp(24px,3vw,33px);font-weight:800}
@@ -587,6 +594,58 @@ main{padding:14px 14px calc(110px + max(env(safe-area-inset-bottom,0px),var(--bo
 .mobtop .langbtn button.on{background:var(--navy);color:#fff}
 select.light{width:100%;border:1.5px solid var(--line);border-radius:16px;font:inherit;font-size:15px;padding:15px 42px 15px 16px;background:#fbfcfe;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230a1f44' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;color:var(--ink)}
 select.light:focus{outline:none;border-color:var(--navy)}
+
+/* inglés con canciones */
+.songband{display:flex;gap:26px;align-items:center;flex-wrap:wrap;background:linear-gradient(150deg,#122c5c,#071633 72%);border-radius:28px;padding:clamp(22px,3.5vw,38px);margin-top:34px;position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(7,22,51,.32)}
+.songband.big{margin-top:0}
+.songband::after{content:"";position:absolute;right:-110px;top:-130px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(232,28,58,.35),transparent 65%);pointer-events:none}
+.songband p{color:#c9d6f2;line-height:1.62;margin-top:11px;max-width:620px;font-size:14.5px;position:relative;z-index:1}
+.songband .btn{position:relative;z-index:1}
+.vinyl{width:168px;height:168px;flex:none;border-radius:50%;position:relative;z-index:1;background:repeating-radial-gradient(circle,#0b1224 0 3px,#1c2747 3px 6px);box-shadow:0 20px 44px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.14);animation:spin 16s linear infinite}
+.vinyl.sm{width:128px;height:128px}
+.vinyl.spin{animation-duration:2.6s}
+.vinyl::before{content:"";position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff5c74,#c40f2c 70%)}
+.vinyl::after{content:"";position:absolute;inset:46.5%;border-radius:50%;background:#eef1f8}
+@keyframes spin{to{transform:rotate(360deg)}}
+.songsteps,.songchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.songsteps span{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#dbe5f7;padding:6px 15px 6px 7px;border-radius:99px;font-size:12.5px;font-weight:800}
+.songsteps b{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--disp)}
+.songchips button{display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:#fff;padding:9px 15px;border-radius:99px;font-size:12.5px;font-weight:800;min-height:40px;transition:.15s}
+.songchips button:hover{background:#fff;color:var(--navy)}
+.songgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.songcard{background:#fff;border:1px solid var(--line);border-radius:20px;text-align:left;transition:.18s;box-shadow:var(--shadow);display:flex;flex-direction:column;width:100%;padding:0;overflow:hidden}
+.songcard:hover{transform:translateY(-3px)}
+.scover{position:relative;min-height:150px;padding:18px 20px 16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;isolation:isolate;overflow:hidden;text-align:left;box-shadow:inset 0 -4px 0 var(--red)}
+.scover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.2) 1.4px,transparent 1.5px);background-size:18px 18px;opacity:.5;z-index:-1}
+.scover .coverline{max-width:78%}
+.minivinyl{position:absolute;right:-34px;top:34px;width:118px;height:118px;border-radius:50%;background:repeating-radial-gradient(circle,#0b1224 0 2px,#232f52 2px 5px);box-shadow:0 12px 28px rgba(0,0,0,.4);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.minivinyl::before{content:"";position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff5c74,#c40f2c 70%)}
+.minivinyl::after{content:"";position:absolute;inset:46.5%;border-radius:50%;background:#eef1f8}
+.songcard:hover .minivinyl{transform:rotate(70deg) translateX(-8px)}
+.songhead{border-radius:28px;color:#fff;padding:clamp(24px,4vw,42px);position:relative;overflow:hidden;display:flex;gap:28px;align-items:center;flex-wrap:wrap;box-shadow:0 24px 60px rgba(7,22,51,.3)}
+.songhead h1{font-size:clamp(29px,4.4vw,47px);font-weight:800;margin-top:16px;line-height:1.05}
+.songhead p{color:rgba(255,255,255,.9);margin-top:12px;max-width:600px;line-height:1.62;font-size:14.5px}
+.lyrics{border:1.5px solid #e8edf8;border-radius:17px;overflow:hidden}
+.lyr{display:grid;grid-template-columns:1.05fr .95fr;gap:8px 26px;padding:13px 18px;background:#fbfcfe;align-items:baseline}
+.lyr+.lyr{border-top:1px solid #eef2f9}
+.lyr b{font-size:16px;line-height:1.45;color:var(--navy)}
+.lyr .es{font-size:14px;line-height:1.5;color:var(--mut);transition:opacity .4s,filter .4s}
+.lyrics.hidees .es{opacity:0;filter:blur(7px);user-select:none}
+.phrase .use{color:#067a5a!important;font-size:12.5px!important;font-weight:700;margin-top:7px!important}
+.gaplines p{font-size:16.5px;line-height:2.1;font-weight:600;color:#243352}
+.blank{display:inline-block;min-width:104px;padding:3px 12px;margin:0 3px;border-radius:11px;border:2px dashed #b9c8e6;background:#f4f7fd;font-family:var(--disp);font-weight:800;font-size:15.5px;color:var(--navy);vertical-align:baseline;transition:.15s;min-height:38px}
+.blank.sel{border-color:var(--red);background:#fff7f8;box-shadow:0 0 0 3px rgba(232,28,58,.14)}
+.blank.filled{border-style:solid;border-color:var(--navy);background:var(--navy);color:#fff}
+.blank.ok{border-color:var(--green);background:var(--green);color:#fff}
+.blank.no{border-color:var(--red);background:var(--red);color:#fff}
+.gapfix{font-size:13px;color:#8c0b22;font-weight:700;white-space:nowrap}
+.wordbank{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid #eef2f9}
+.wordbank button{padding:10px 17px;border-radius:99px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);font-family:var(--disp);font-weight:800;font-size:14.5px;min-height:44px;transition:.15s}
+.wordbank button:hover:not(:disabled){background:var(--navy);color:#fff}
+.wordbank button.used{opacity:.25;border-color:var(--line);color:var(--mut)}
+.wordbank button:disabled{cursor:default}
+@media(max-width:1080px){.songgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:840px){.songgrid{grid-template-columns:1fr}.lyr{grid-template-columns:1fr;gap:2px}.lyrics.hidees .es{display:none}.vinyl{width:120px;height:120px}.vinyl.sm{width:96px;height:96px}.songhead{gap:18px}}
 </style>
 </head>
 <body>
@@ -994,6 +1053,7 @@ star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9
 refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/>',
 trophy:'<path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/>',
 bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
 stop:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>'};
 const ic=(n,s)=>`<svg class="ic" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:""} aria-hidden="true">${P[n]||""}</svg>`;
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1032,7 +1092,7 @@ function stopAudio(){
  if(_seq&&_seq.timer)clearTimeout(_seq.timer);
  _seq=null;
  if(_audio){_audio.onended=null;_audio.onerror=null;_audio.pause();_audio=null}
- hidePause();_audioBtn=null;
+ hidePause();_audioBtn=null;stopMelody();
 }
 
 /* Sonidos de respuesta: dos notas que suben si aciertas, dos notas
@@ -1118,7 +1178,7 @@ if("speechSynthesis" in window)speechSynthesis.getVoices();
    que es como se aprende un concepto nuevo. */
 const CONTACT="codedenissa19@gmail.com";
 const I18N={
-"Inicio":"Home","Curso A1 a C2":"A1 to C2 course","Lo que más cuesta":"The hard topics","Entrevista":"Interview","Empleo":"Jobs","Para agentes":"For agents","Mi coach":"My coach","Práctica":"Practice","Mi nivel":"My level","Menú":"Menu","Atajos":"Shortcuts","Temas sueltos":"All topics","Tarjetas":"Flashcards","Tu sesión":"Your session","XP ganados":"XP earned","Curso":"Course",
+"Inicio":"Home","Canciones":"Songs","La letra":"The lyrics","Frases clave":"Key phrases","Vocabulario de la canción":"Song vocabulary","Completa la letra":"Complete the lyrics","Ahora cántala":"Now sing it","Inglés con canciones":"English with songs","Curso A1 a C2":"A1 to C2 course","Lo que más cuesta":"The hard topics","Entrevista":"Interview","Empleo":"Jobs","Para agentes":"For agents","Mi coach":"My coach","Práctica":"Practice","Mi nivel":"My level","Menú":"Menu","Atajos":"Shortcuts","Temas sueltos":"All topics","Tarjetas":"Flashcards","Tu sesión":"Your session","XP ganados":"XP earned","Curso":"Course",
 "La idea":"The idea","Paso a paso":"Step by step","Cómo elegir":"How to choose","Ejemplos en una llamada":"Examples on a call","Errores frecuentes":"Common mistakes","Resumen":"Summary","Qué vas a aprender":"What you'll learn","Los conceptos":"The concepts","Las reglas":"The rules","Escucha y repite":"Listen and repeat","Vocabulario de la unidad":"Unit vocabulary","Vocabulario":"Vocabulary","Tu tarea de speaking":"Your speaking task","Quiz":"Quiz","Quiz de la unidad":"Unit quiz","Quiz terminado":"Quiz done","Video de la lección":"Lesson video","Practica hablando":"Practice speaking","Este tema en el curso":"This topic in the course","El verbo to be":"The verb to be","Preguntas con do y does":"Questions with do and does","La -s del presente":"The present -s","Los tiempos verbales":"Verb tenses","Pasado simple y presente perfecto":"Past simple and present perfect","Preposiciones":"Prepositions","Comparativos y superlativos":"Comparatives and superlatives","A, an y the":"A, an and the","Las frases con if":"Sentences with if","Lección completa":"Full lesson","Ver los nueve":"See all nine","Volver a los nueve":"Back to the nine","Siguiente":"Next","Otra vez":"Try again","Ver resultado":"See result","Reintentar":"Retry","LENTO":"SLOW","Escuchar":"Listen","Escuchar todas seguidas":"Play them all","Escuchar el vocabulario":"Listen to the vocabulary","Audio propio":"Our own audio","Gramática":"Grammar","Conversación":"Conversation","Trabajo":"Work","Cultura y mundo":"Culture and world",
 "Empezar el curso A1 a C2":"Start the A1 to C2 course","Simular mi entrevista":"Simulate my interview","Los temas que más se usan en una llamada":"The topics you use most on a call","Todos los temas":"All topics","Del curso a la contratación":"From the course to getting hired","Aprende y practica":"Learn and practice","Verifica tu speaking":"Verify your speaking","Te referimos, con tu permiso":"We refer you, with your permission","Ver empleo":"See jobs","Entrar al estudio":"Enter the studio","Ver la ruta completa":"See the full path","Ir al curso A1 a C2":"Go to the A1 to C2 course","Seguir el curso":"Continue the course","Marcar como hecha":"Mark as done","Hecha":"Done","Marcar":"Mark","Hacer la lección":"Do the lesson","Repasar la lección":"Review the lesson","Hacer el examen":"Take the exam","Repetir":"Repeat","Cómo estudiarlo":"How to study it","Puedes saltar":"You can skip ahead","Guarda tu avance":"Save your progress","Copiar mi código":"Copy my code","Restaurar":"Restore",
 "Las métricas":"The metrics","Ley y beneficios":"Law and benefits","Tu sueldo":"Your pay","Lo que nadie te explica del call center":"What nobody explains about the call center","Las métricas de tu trabajo":"The metrics of your work","Las métricas de la operación":"The operation's metrics","Lo que te da la ley en República Dominicana":"What Dominican law gives you","Los beneficios que sí son extra":"The benefits that are actually extra","Cómo leer una oferta":"How to read an offer","Lo que se está pagando":"What companies are paying","Los rangos que vale la pena defender":"The ranges worth defending","Compara dos ofertas con números":"Compare two offers with numbers","Calculadora de oferta":"Offer calculator","Cómo negociar sin pelear":"How to negotiate without a fight","Frases para decirlo en inglés":"Phrases to say it in English","Ver tu sueldo":"See your pay","Copiar la frase":"Copy the phrase","Copiar":"Copy","Descargar":"Download",
@@ -1153,13 +1213,13 @@ function applyLang(root){if(_langBusy)return;_langBusy=true;
 const _langObs=new MutationObserver(()=>{if(!_langBusy)applyLang()});
 _langObs.observe(document.body,{childList:true,subtree:true});
 
-const NAV=[["home","Inicio","home"],["course","Curso A1 a C2","trend"],["hard","Lo que más cuesta","bulb"],["interview","Entrevista","mic"],["jobs","Empleo","head"],["agents","Para agentes","target"],["coach","Mi coach","cpu"],["practice","Práctica","zap"],["level","Mi nivel","target"]];
+const NAV=[["home","Inicio","home"],["course","Curso A1 a C2","trend"],["hard","Lo que más cuesta","bulb"],["songs","Canciones","music"],["interview","Entrevista","mic"],["jobs","Empleo","head"],["agents","Para agentes","target"],["coach","Mi coach","cpu"],["practice","Práctica","zap"],["level","Mi nivel","target"]];
 const MOBNAV=[["home","Inicio","home"],["course","Curso","trend"],["interview","Entrevista","mic"],["jobs","Empleo","head"],["coach","Coach","cpu"]];
 function renderChrome(){
  $("#side").innerHTML=`<div class="logo">Practice<b>English</b><small>Habla · Practica · Consigue el trabajo</small></div>
  ${langBtn()}
  <div class="navlab">Menú</div>
- ${NAV.map(n=>`<button class="navbtn ${S.view===n[0]||(S.view==="lesson"&&n[0]==="course")||(S.view==="learn"&&n[0]==="course")||(S.view==="studio"&&n[0]==="interview")?"on":""}" onclick="go('${n[0]}')">${ic(n[2])}${n[1]}${n[0]==="course"?`<span class="bdg">66</span>`:n[0]==="hard"?`<span class="bdg">9</span>`:""}${n[0]==="level"&&S.level?`<span class="bdg">${S.level}</span>`:""}</button>`).join("")}
+ ${NAV.map(n=>`<button class="navbtn ${S.view===n[0]||(S.view==="lesson"&&n[0]==="course")||(S.view==="learn"&&n[0]==="course")||(S.view==="studio"&&n[0]==="interview")?"on":""}" onclick="go('${n[0]}')">${ic(n[2])}${n[1]}${n[0]==="course"?`<span class="bdg">66</span>`:n[0]==="hard"?`<span class="bdg">9</span>`:n[0]==="songs"?`<span class="bdg">6</span>`:""}${n[0]==="level"&&S.level?`<span class="bdg">${S.level}</span>`:""}</button>`).join("")}
  <div class="navlab">Atajos</div>
  <button class="navbtn" onclick="go('learn')">${ic("book")}Temas sueltos</button>
  <button class="navbtn" onclick="goPractice('listening')">${ic("ear")}Listening</button>
@@ -1174,7 +1234,7 @@ function renderChrome(){
 }
 let timers=[];
 function go(v,arg){timers.forEach(clearInterval);timers=[];try{speechSynthesis.cancel()}catch(e){} stopAudio();stopRec();
- S.view=v;try{history.replaceState(null,"",v==="talent"?"#talentos":v==="terms"?"#terminos":location.pathname+location.search)}catch(e){} renderChrome();({home:vHome,course:()=>vCourse(arg),jobs:vJobs,coach:vCoach,interview:vInterview,learn:vLearn,hard:()=>vHard(arg),lesson:()=>vLesson(arg),agents:()=>vAgents(arg),talent:vTalent,terms:vTerms,practice:vPractice,level:vLevel,studio:()=>vStudio(arg)}[v]||vHome)();
+ S.view=v;try{history.replaceState(null,"",v==="talent"?"#talentos":v==="terms"?"#terminos":location.pathname+location.search)}catch(e){} renderChrome();({home:vHome,course:()=>vCourse(arg),jobs:vJobs,coach:vCoach,interview:vInterview,learn:vLearn,hard:()=>vHard(arg),songs:()=>vSongs(arg),lesson:()=>vLesson(arg),agents:()=>vAgents(arg),talent:vTalent,terms:vTerms,practice:vPractice,level:vLevel,studio:()=>vStudio(arg)}[v]||vHome)();
  window.scrollTo({top:0})}
 function goPractice(t){S.tab=t;go("practice")}
 
@@ -1231,6 +1291,8 @@ function vHome(){
  </div>
  ${levelStrip()}
  <div class="skills">${SKILLS.map(s=>`<button class="skill" onclick="${s[0]==="speak"?"go('interview')":`goPractice('${s[0]}')`}"><span class="sic" style="background:${s[4]}">${ic(s[3])}</span><b>${s[1]}</b><span>${s[2]}</span></button>`).join("")}</div>
+
+ ${songHomeBand()}
 
  ${hardSection()}
 
@@ -3238,6 +3300,264 @@ function levelResult(){
  <div class="topics">${next.map(topicCard).join("")}</div></div>`;
  window.scrollTo({top:0});toast(`<b>+50 XP</b> Nivel ${lvl} guardado en tu sesión`);
 }
+
+/* ================= inglés con canciones =================
+   Directo al contenido, sin introducciones largas: primero escuchas la
+   melodía y lees en inglés solo, después aparece la traducción, las
+   frases clave con audio propio, el vocabulario, completar la letra y
+   el quiz. Todas las canciones son tradicionales o de dominio público,
+   en fragmentos cortos, y el audio es nuestro: la melodía la toca el
+   navegador y las frases están grabadas para Practice English. */
+const SONGS=[
+{slug:"saints",t:"When the Saints Go Marching In",by:"Himno tradicional",year:"Tradicional",lv:"A2",g:"linear-gradient(140deg,#162f63,#0a1f44 72%)",
+ teach:"when + presente, y want to be",tempo:.3,
+ ctx:"Un himno tradicional que Nueva Orleans convirtió en el himno del jazz. Repite tanto la misma estructura que la gramática se te queda sola.",
+ lines:[["Oh, when the saints go marching in,","Ay, cuando los santos entren marchando,"],
+ ["Oh, when the saints go marching in,","Ay, cuando los santos entren marchando,"],
+ ["Oh Lord, I want to be in that number","Señor, yo quiero estar entre ellos"],
+ ["When the saints go marching in.","cuando los santos entren marchando."],
+ ["And when the sun begins to shine,","Y cuando el sol empiece a brillar,"],
+ ["And when the sun begins to shine,","y cuando el sol empiece a brillar,"],
+ ["Oh Lord, I want to be in that number","Señor, yo quiero estar entre ellos"],
+ ["When the sun begins to shine.","cuando el sol empiece a brillar."]],
+ ph:[["Oh, when the saints go marching in.","Cuando los santos entren marchando.","El patrón: when + presente para hablar del futuro. When you arrive, call me."],
+ ["Oh Lord, I want to be in that number.","Yo quiero estar entre ellos.","In that number es de otra época. Hoy dirías: I want to be one of them."],
+ ["And when the sun begins to shine.","Y cuando el sol empiece a brillar.","Begin to + verbo: It begins to rain, empieza a llover."]],
+ voc:[["saint","santo"],["to march","marchar, desfilar"],["in that number","entre ellos, en ese grupo"],["to begin","empezar"],["to shine","brillar"],["Lord","Señor (en sentido religioso)"]],
+ gap:["Oh, when the {saints} go marching in,","Oh Lord, I {want} to be in that number","And when the sun begins to {shine},","I want to be in that {number}."],extra:["sleep","never"],
+ quiz:[["¿Qué quiere la persona que canta?",["Estar entre los santos cuando entren","Ver el desfile desde lejos","Marchar sola, sin nadie"],0,"In that number quiere decir entre ellos, ser parte del grupo."],
+ ["“The sun begins to shine” significa…",["El sol brilla siempre","El sol empieza a brillar","El sol deja de brillar"],1,"Begin to + verbo marca el momento en que algo arranca."],
+ ["¿Cómo dirías hoy “Quiero estar ahí”?",["I want be there.","I wants to be there.","I want to be there."],2,"Want to + verbo, siempre con el to en el medio."]],
+ mel:"C4:1 E4:1 F4:1 G4:5 C4:1 E4:1 F4:1 G4:5 C4:1 E4:1 F4:1 G4:2 E4:2 C4:2 E4:2 D4:5 E4:1 E4:1 D4:1 C4:3 C4:1 E4:2 G4:2 G4:1 F4:3 E4:1 F4:1 G4:2 E4:2 C4:2 D4:2 C4:5"},
+{slug:"daisy",t:"Daisy Bell",by:"Harry Dacre",year:"1892",lv:"A2",g:"linear-gradient(140deg,#e81c3a,#a30d27 78%)",
+ teach:"can't afford y won't be",tempo:.34,
+ ctx:"La propuesta de matrimonio de 1892 sobre una bicicleta para dos. En 1961 fue la primera canción que cantó una computadora.",
+ lines:[["Daisy, Daisy, give me your answer, do!","Daisy, Daisy, dame tu respuesta, ¡anda!"],
+ ["I'm half crazy all for the love of you!","Estoy medio loco, todo por tu amor."],
+ ["It won't be a stylish marriage,","No será un matrimonio elegante,"],
+ ["I can't afford a carriage.","no me alcanza para un carruaje."],
+ ["But you'll look sweet upon the seat","Pero te verás preciosa en el asiento"],
+ ["Of a bicycle built for two!","de una bicicleta hecha para dos."]],
+ ph:[["Give me your answer, do.","Dame tu respuesta, anda.","Ese do al final refuerza el pedido. Hoy suena igual: Do sit down."],
+ ["I'm half crazy, all for the love of you.","Estoy medio loco, todo por tu amor.","Half crazy es medio loco; all for you, todo por ti."],
+ ["I can't afford a carriage.","No me alcanza para un carruaje.","Afford es de todos los días: I can't afford it, no me alcanza."]],
+ voc:[["answer","respuesta"],["half crazy","medio loco"],["stylish","elegante, con estilo"],["marriage","matrimonio"],["to afford","poder pagar, alcanzarle a uno"],["built for two","hecha para dos"]],
+ gap:["Daisy, Daisy, give me your {answer}, do!","I'm half {crazy} all for the love of you!","It won't be a stylish {marriage},","I can't {afford} a carriage."],extra:["buy","sweet"],
+ quiz:[["¿Por qué no hay carruaje?",["No le gustan los carruajes","No puede pagarlo","Daisy ya tiene uno"],1,"I can't afford a carriage: no le alcanza el dinero."],
+ ["“It won't be a stylish marriage” habla de…",["El futuro: no será elegante","El pasado: no fue elegante","Ahora: no es elegante"],0,"Won't es will not, el futuro en negativo."],
+ ["Hoy, “I can't afford it” sirve para…",["Pedir un descuento","Decir que no te gusta","Decir que no cabe en tu presupuesto"],2,"Es la frase cortés para decir que algo está fuera de tu bolsillo."]],
+ mel:"D5:2 B4:1 G4:2 E4:1 E4:1 G4:1 G4:1 E4:1 G4:1 D4:3 D4:1 C5:2 A4:1 F4:2 C4:1 D4:1 E4:1 F4:1 G4:1 F4:3 G4:1 C5:1 G4:1 A4:1 B4:1 A4:1 G4:1 E4:2 G4:1 A4:1 G4:1 F4:1 G4:1 F4:1 E4:3 C4:1 E4:1 G4:1 F4:2 C4:1 E4:1 G4:1 F4:2 A4:1 B4:1 C5:1 A4:1 F4:1 G4:1 E4:1 C4:4"},
+{slug:"ballgame",t:"Take Me Out to the Ball Game",by:"Norworth y Von Tilzer",year:"1908",lv:"A2",g:"linear-gradient(140deg,#0a8a68,#055f47 78%)",
+ teach:"I don't care if… y los if reales",tempo:.36,
+ ctx:"Se canta en la séptima entrada de casi todos los juegos de béisbol en Estados Unidos. Si trabajas con clientes de allá, esta la han cantado todos.",
+ lines:[["Take me out to the ball game,","Llévame al juego de pelota,"],
+ ["Take me out with the crowd;","llévame con la multitud;"],
+ ["Buy me some peanuts and Cracker Jack,","cómprame maní y Cracker Jack (palomitas dulces),"],
+ ["I don't care if I never get back.","no me importa si nunca regreso."],
+ ["Let me root, root, root for the home team,","Déjame apoyar, apoyar, apoyar al equipo de casa;"],
+ ["If they don't win, it's a shame.","si no ganan, es una pena."],
+ ["For it's one, two, three strikes, you're out,","Porque es uno, dos, tres strikes, estás fuera,"],
+ ["At the old ball game.","en el viejo juego de pelota."]],
+ ph:[["Take me out to the ball game.","Llévame al juego de pelota.","Take me out es sácame, llévame a pasear. También: Let's go out."],
+ ["I don't care if I never get back.","No me importa si nunca regreso.","I don't care if… es una estructura completa, lista para usar."],
+ ["If they don't win, it's a shame.","Si no ganan, es una pena.","If + presente, presente: el if de las cosas reales."]],
+ voc:[["crowd","multitud"],["peanuts","maní"],["to root for","apoyar a un equipo"],["home team","el equipo de casa"],["strike","strike, el lanzamiento bueno"],["a shame","una pena, qué lástima"]],
+ gap:["Take me out to the ball {game},","Buy me some {peanuts} and Cracker Jack,","I don't {care} if I never get back.","If they don't win, it's a {shame}."],extra:["know","team"],
+ quiz:[["“I don't care if I never get back” quiere decir…",["Me preocupa no regresar","Nunca voy a regresar, ya decidí","No me importa si nunca regreso"],2,"I don't care if es no me importa si: la frase entera va de memoria."],
+ ["En “If they don't win, it's a shame”, el if va con…",["Presente, porque es algo real y posible","Pasado, porque ya perdieron","Will, porque es futuro"],0,"Después de if no va will. If they don't win, y punto."],
+ ["“Root for the home team” es…",["Jugar en el equipo de casa","Apoyar al equipo de casa","Apostar dinero al equipo"],1,"Root for es irle a un equipo: Who are you rooting for?"]],
+ mel:"C4:1 C5:2 A4:1 G4:2 E4:1 G4:2 D4:3 C4:1 C5:2 A4:1 G4:2 E4:1 G4:5"},
+{slug:"grace",t:"Amazing Grace",by:"John Newton",year:"1779",lv:"B1",g:"linear-gradient(140deg,#b06a00,#6e4200 80%)",
+ teach:"was / now: el antes y el ahora",tempo:.42,
+ ctx:"John Newton la escribió después de sobrevivir una tormenta en el mar. Hoy es el himno más conocido en inglés, y su gramática es puro contraste.",
+ lines:[["Amazing grace! How sweet the sound","¡Gracia asombrosa! Qué dulce el sonido"],
+ ["That saved a wretch like me!","que salvó a un perdido como yo."],
+ ["I once was lost, but now am found;","Antes estaba perdido, pero ahora me encontraron;"],
+ ["Was blind, but now I see.","estaba ciego, pero ahora veo."],
+ ["Through many dangers, toils and snares,","Por muchos peligros, trabajos y trampas"],
+ ["I have already come;","ya he pasado hasta aquí;"],
+ ["'Tis grace hath brought me safe thus far,","es la gracia la que me ha traído a salvo hasta ahora,"],
+ ["And grace will lead me home.","y la gracia me guiará a casa."]],
+ ph:[["Amazing grace, how sweet the sound.","Gracia asombrosa, qué dulce el sonido.","How + adjetivo para exclamar: How sweet! How nice!"],
+ ["I once was lost, but now am found.","Antes estaba perdido, pero ahora me encontraron.","Once marca el antes; now, el ahora. La entrevista vive de este contraste."],
+ ["Was blind, but now I see.","Estaba ciego, pero ahora veo.","En la canción falta el I por el ritmo. Hablando, siempre va: I was blind."]],
+ voc:[["grace","gracia"],["wretch","un perdido, un miserable"],["once","antes, en otro tiempo"],["lost","perdido"],["blind","ciego"],["to lead","guiar, llevar"]],
+ gap:["Amazing {grace}! How sweet the sound","I once was {lost}, but now am found;","Was {blind}, but now I see.","And grace will {lead} me home."],extra:["song","take"],
+ quiz:[["¿Cuál es el contraste central de la canción?",["Antes perdido y ciego; ahora encontrado y viendo","Antes pobre; ahora rico","Antes en el mar; ahora en casa"],0,"I once was lost, but now am found: el antes contra el ahora."],
+ ["“I have already come” está en…",["Pasado simple","Futuro con will","Presente perfecto: ya he llegado hasta aquí"],2,"Have + participio conecta lo que pasaste con donde estás hoy."],
+ ["'Tis y hath, hoy, serían…",["This is y had","It is y has","It was y have"],1,"Son formas de 1779. Se entienden, pero no se usan hablando."]],
+ mel:"D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 G4:2 E4:1 D4:3 D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 D5:4 B4:1 D5:2 B4:1 D5:2 B4:1 G4:2 D4:1 E4:1 G4:2 G4:1 E4:1 D4:3 D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 G4:5"},
+{slug:"scarborough",t:"Scarborough Fair",by:"Balada tradicional inglesa",year:"Tradicional",lv:"B1",g:"linear-gradient(140deg,#0b8fa8,#065a6c 80%)",
+ teach:"preguntas y tell her to…",tempo:.4,
+ ctx:"Una balada tradicional inglesa: alguien manda un mensaje a un amor perdido y le pone tareas imposibles. Las cuatro hierbas se te quedan para siempre.",
+ lines:[["Are you going to Scarborough Fair?","¿Vas a la feria de Scarborough?"],
+ ["Parsley, sage, rosemary and thyme.","Perejil, salvia, romero y tomillo."],
+ ["Remember me to one who lives there,","Dale recuerdos míos a alguien que vive allí;"],
+ ["She once was a true love of mine.","ella fue una vez un amor verdadero mío."],
+ ["Tell her to make me a cambric shirt,","Dile que me haga una camisa de tela fina,"],
+ ["Parsley, sage, rosemary and thyme.","perejil, salvia, romero y tomillo."],
+ ["Without any seams or needlework,","Sin costuras y sin trabajo de aguja;"],
+ ["Then she'll be a true love of mine.","entonces será un amor verdadero mío."]],
+ ph:[["Are you going to Scarborough Fair?","¿Vas a la feria de Scarborough?","Are you going to… sirve para planes: Are you going to the game?"],
+ ["Remember me to one who lives there.","Dale recuerdos míos a alguien que vive allí.","Hoy se dice: Say hi to her for me. El who que describe sí sigue vivo."],
+ ["She once was a true love of mine.","Ella fue un amor verdadero mío.","A love of mine, un amigo mío: a friend of mine. No es a my friend."]],
+ voc:[["fair","feria"],["parsley","perejil"],["sage","salvia"],["rosemary","romero"],["thyme","tomillo"],["true love","amor verdadero"]],
+ gap:["Are you going to Scarborough {Fair}?","Parsley, sage, {rosemary} and thyme.","Remember me to one who {lives} there,","She once was a true {love} of mine."],extra:["town","friend"],
+ quiz:[["¿Qué le pide a la persona que va a la feria?",["Que le compre las hierbas","Que le dé recuerdos a alguien que vive allí","Que se quede a vivir allí"],1,"Remember me to one who lives there: dale recuerdos míos."],
+ ["“Tell her to make me a shirt” sigue el patrón…",["Tell to her make…","Say her to make…","Tell + persona + to + verbo"],2,"Tell her to call me. Ese patrón se usa en cada llamada."],
+ ["La camisa sin costuras ni aguja es…",["Una tarea imposible, a propósito","Un regalo barato","La moda de la época"],0,"Toda la canción es eso: tareas que no se pueden cumplir."]],
+ mel:"D4:2 D4:1 A4:2 A4:1 E4:1 F4:1 E4:1 D4:3 A4:2 C5:1 D5:2 C5:1 A4:1 B4:1 G4:1 A4:3 D5:1 D5:1 D5:1 C5:2 A4:1 A4:1 G4:1 F4:1 E4:2 C4:1 D4:2 A4:1 G4:1 F4:1 E4:1 D4:1 C4:1 D4:4"},
+{slug:"auld",t:"Auld Lang Syne",by:"Robert Burns",year:"1788",lv:"B2",g:"linear-gradient(140deg,#4a3577,#241743 80%)",
+ teach:"should, we'll y el inglés de otro siglo",tempo:.38,
+ ctx:"La canción de Año Nuevo en todo el mundo angloparlante. Medio planeta la canta sin saber qué dice; tú sí vas a saber.",
+ lines:[["Should auld acquaintance be forgot,","¿Deberían olvidarse los viejos conocidos,"],
+ ["And never brought to mind?","y no traerlos nunca a la mente?"],
+ ["Should auld acquaintance be forgot,","¿Deberían olvidarse los viejos conocidos,"],
+ ["And auld lang syne?","y los viejos tiempos?"],
+ ["For auld lang syne, my dear,","Por los viejos tiempos, querido mío,"],
+ ["For auld lang syne,","por los viejos tiempos,"],
+ ["We'll take a cup of kindness yet,","todavía tomaremos una copa de cariño,"],
+ ["For auld lang syne.","por los viejos tiempos."]],
+ ph:[["Should auld acquaintance be forgot?","¿Deberían olvidarse los viejos conocidos?","Should + sujeto + be + participio: Should it be done today?"],
+ ["We'll take a cup of kindness yet.","Todavía tomaremos una copa de cariño.","We'll es we will. El yet al final es todavía, aún."],
+ ["For auld lang syne.","Por los viejos tiempos.","La frase que se usa hoy es for old times' sake. Misma idea, inglés de ahora."]],
+ voc:[["acquaintance","conocido"],["forgot","olvidado (hoy: forgotten)"],["to bring to mind","traer a la mente"],["kindness","cariño, amabilidad"],["cup","copa, taza"],["auld lang syne","los viejos tiempos"]],
+ gap:["Should auld {acquaintance} be forgot,","And never brought to {mind}?","We'll take a cup of {kindness} yet,","For auld lang {syne}."],extra:["friends","time"],
+ quiz:[["Auld lang syne, palabra por palabra, es…",["Año nuevo y feliz","Una copa de vino viejo","Viejo, largo, desde: los tiempos de hace mucho"],2,"Auld es old, lang es long y syne es since, en escocés de 1788."],
+ ["“Should auld acquaintance be forgot?” pregunta…",["¿Deberían olvidarse los viejos conocidos?","¿Ya olvidaste a tus conocidos?","¿Vas a olvidar a tus conocidos?"],0,"Should pregunta si algo debería pasar, no si pasó."],
+ ["We'll es la contracción de…",["We would","We will","We all"],1,"We'll take a cup: tomaremos. Futuro, simple."]],
+ mel:"G3:1 C4:1.5 C4:.5 C4:1 E4:1 D4:1.5 C4:.5 D4:1 E4:2 C4:1.5 C4:.5 E4:1 G4:1 A4:4 A4:1 G4:1.5 E4:.5 E4:1 C4:1 D4:1.5 C4:.5 D4:1 E4:2 C4:1.5 A3:.5 A3:1 G3:1 C4:4"}];
+/* La melodía la toca el navegador nota por nota, con dos voces suaves
+   por nota para que suene a piano y no a pito. El contexto se despierta
+   con el toque del usuario, que es lo que iOS exige para no quedarse mudo. */
+let _mel=null;
+function stopMelody(){if(!_mel)return;const m=_mel;_mel=null;clearTimeout(m.timer);
+ try{m.master.gain.setTargetAtTime(0,m.ctx.currentTime,.05);setTimeout(()=>m.master.disconnect(),250)}catch(e){}
+ if(m.vinyl)m.vinyl.classList.remove("spin")}
+function playMelody(i,btn){const s=SONGS[i];
+ if(_mel&&_mel.btn===btn){stopAudio();return}
+ stopAudio();
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ if(!_ctx)_ctx=new AC();if(_ctx.state==="suspended")_ctx.resume();
+ const master=_ctx.createGain();master.gain.value=.9;master.connect(_ctx.destination);
+ const semi={C:0,D:2,E:4,F:5,G:7,A:9,B:11};let t=_ctx.currentTime+.06;
+ s.mel.split(" ").forEach(n=>{const p=n.split(":"),m=p[0].match(/^([A-G])(#|b)?(\d)$/),d=parseFloat(p[1])*s.tempo;
+  const f=440*Math.pow(2,((+m[3]+1)*12+semi[m[1]]+(m[2]==="#"?1:m[2]==="b"?-1:0)-69)/12);
+  [[f,"sine",.5],[f*2,"triangle",.12]].forEach(v=>{const o=_ctx.createOscillator(),g=_ctx.createGain();
+   o.type=v[1];o.frequency.value=v[0];
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v[2],t+.018);
+   g.gain.exponentialRampToValueAtTime(Math.max(.001,v[2]*.25),t+Math.min(d,.5));
+   g.gain.exponentialRampToValueAtTime(.0001,t+d+.35);
+   o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.4)});
+  t+=d});
+ const vinyl=$("#songvinyl");if(vinyl)vinyl.classList.add("spin");
+ showPause(btn);
+ _mel={btn,ctx:_ctx,master,vinyl,timer:setTimeout(()=>stopAudio(),(t-_ctx.currentTime)*1000+200)};
+ }catch(e){toast("Tu navegador no quiso tocar la melodía.")}}
+function songCard(s,i){return `<button class="songcard" onclick="go('songs',${i})">
+ <span class="scover" style="background:${s.g}"><span class="covercat">${s.year} · Dominio público</span><span class="coverlv">${s.lv}</span>
+  <span class="minivinyl"></span><span class="coverline">${esc(s.t)}</span><span class="coverline small">${esc(s.by)}</span></span>
+ <span class="tbody"><p style="flex:1;font-size:13.5px;color:var(--mut);line-height:1.5">${s.ctx}</p>
+ <span class="meta" style="display:flex;align-items:center;gap:7px;margin-top:16px;padding-top:14px;border-top:1px solid #eef2f9;font-size:12px;font-weight:800;color:var(--navy)">${ic("music",15)}${s.teach}<span style="margin-left:auto;color:var(--red);display:flex">${ic("arr",17)}</span></span></span></button>`}
+function songHomeBand(){return `<section class="songband"><span class="vinyl sm"></span>
+ <div style="flex:1;min-width:240px"><span class="eyebrow" style="color:#ff7d92;margin-bottom:6px">Nuevo · Inglés con canciones</span>
+ <h2 class="sec" style="color:#fff;font-size:clamp(22px,3vw,29px)">Escucha, lee, completa la letra</h2>
+ <p>Seis canciones de dominio público, directo al contenido: la melodía, la letra en inglés, la traducción cuando tú la pidas, frases con audio y un quiz. Sin introducciones largas.</p>
+ <div class="songchips">${SONGS.slice(0,4).map((s,i)=>`<button onclick="go('songs',${i})">${ic("play",13)}${esc(s.t)}</button>`).join("")}</div></div>
+ <button class="btn btn-red" onclick="go('songs')">Ver las seis ${ic("arr",16)}</button></section>`}
+function vSongs(arg){
+ if(typeof arg==="number"&&SONGS[arg])return vSong(arg);
+ $("#app").innerHTML=`<div class="view">
+ <section class="songband big"><span class="vinyl"></span>
+  <div style="flex:1;min-width:250px"><span class="eyebrow" style="color:#ff7d92;margin-bottom:7px">Inglés con canciones</span>
+  <h1 style="font-size:clamp(30px,4.4vw,46px);font-weight:800;color:#fff">Directo a la canción.</h1>
+  <p>Primero escuchas la melodía y lees en inglés solo, para entrenar el oído. Después pides la traducción, repites las frases clave con audio propio y completas la letra de memoria.</p>
+  <div class="songsteps"><span><b>1</b>Escucha y lee</span><span><b>2</b>Frases con audio</span><span><b>3</b>Completa y quiz</span></div></div></section>
+ <div class="songgrid">${SONGS.map(songCard).join("")}</div>
+ <p style="font-size:13px;color:var(--mut);line-height:1.6;margin-top:20px;max-width:760px">Todas son tradicionales o de dominio público, en fragmentos cortos para estudiar. Las melodías las toca la página y las frases están grabadas para Practice English, así que no dependes de videos de nadie ni de letras con copyright.</p>
+ </div>`}
+let SG=null,SQ=null;
+function vSong(i){const s=SONGS[i];track("topic",s.t,null);
+ const answers=s.gap.map(l=>l.match(/\{([^}]+)\}/)[1]);
+ SG={i,answers,sel:0,fills:answers.map(()=>null),bank:shuffle([...answers,...s.extra]),checked:false,scored:false};
+ SQ={i,n:0,ok:0,picked:null};
+ $("#app").innerHTML=`<div class="view">
+ <button class="back" onclick="go('songs')">${ic("back")}Todas las canciones</button>
+ <section class="songhead" style="background:${s.g}"><span class="vinyl" id="songvinyl"></span>
+  <div style="flex:1;min-width:240px;position:relative;z-index:1">
+  <div style="display:flex;gap:7px;flex-wrap:wrap"><span class="pill" style="background:#fff;color:var(--navy)">${s.lv}</span><span class="pill" style="background:rgba(255,255,255,.18);color:#fff">${s.year} · Dominio público</span><span class="pill" style="background:rgba(255,255,255,.18);color:#fff">${s.teach}</span></div>
+  <h1>${esc(s.t)}</h1><p><b style="color:#fff">${esc(s.by)}.</b> ${s.ctx}</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+   <button class="btn btn-red" onclick="playMelody(${i},this)">${ic("play",16)}Escuchar la melodía</button>
+   <button class="btn btn-glass" onclick="playAll('song-${s.slug}',${s.ph.length},this)">${ic("vol",16)}Las frases clave seguidas</button></div></div></section>
+
+ <div class="panel" style="margin-top:18px"><h3><span class="cnum">1</span>La letra</h3>
+  <p class="hint">Primera vuelta: escucha la melodía y sigue la letra en inglés, sin traducción. Cuando ya la oigas en tu cabeza, pide el español y comprueba qué captaste.</p>
+  <div class="lyrics hidees" id="lyrics">${s.lines.map(l=>`<div class="lyr"><b>${esc(l[0])}</b><span class="es">${esc(l[1])}</span></div>`).join("")}</div>
+  <button class="btn btn-navy sm" style="margin-top:16px" onclick="toggleEs(this)">${ic("book",15)}<span>Mostrar la traducción</span></button></div>
+
+ <div class="cols"><div>
+  <div class="panel"><h3><span class="cnum">2</span>Frases clave</h3>
+   <p class="hint">Audio propio de Practice English, hablado claro, no cantado: así es como la frase suena en una conversación. Escucha, repite en voz alta y vuelve a escuchar.</p>
+   ${s.ph.map((p,j)=>`<div class="phrase"><button class="play" aria-label="Escuchar la frase ${j+1}" onclick="playA('assets/audio/song-${s.slug}-p${j+1}.mp3',1,this)">${ic("play")}</button>
+    <div><b>${esc(p[0])}</b><span>${esc(p[1])}</span><span class="use">${esc(p[2])}</span></div>
+    <button class="slow" onclick="playA('assets/audio/song-${s.slug}-p${j+1}.mp3',.72,this)">LENTO</button></div>`).join("")}</div>
+ </div><div>
+  <div class="panel"><h3><span class="cnum">3</span>Vocabulario de la canción</h3>
+   <p class="hint">Toca una tarjeta para voltearla. Di la traducción antes de mirar.</p>
+   <div class="vgrid" style="grid-template-columns:repeat(2,1fr)">${s.voc.map(v=>`<button class="vcard" onclick="this.classList.toggle('flip')"><span class="vin">
+    <span class="vf front"><span>English</span><b>${esc(v[0])}</b></span>
+    <span class="vf backf"><span>Español</span><b>${esc(v[1])}</b></span></span></button>`).join("")}</div>
+   <button class="btn btn-ghost sm" style="margin-top:16px" onclick="playA('assets/audio/song-${s.slug}-vocab.mp3',.9,this)">${ic("vol")}Escuchar el vocabulario</button></div>
+ </div></div>
+ <div class="cols"><div><div class="panel" id="songgap"></div></div><div>
+  <div class="panel" id="songquiz"></div>
+  <div class="panel taskpanel"><h3><span class="cnum">6</span>Ahora cántala</h3>
+   <p>Pon la melodía otra vez y canta encima siguiendo la letra. La segunda vez, sin mirar la traducción. Cantar obliga a la boca a unir las palabras como lo hace un nativo, y eso no lo da ningún ejercicio escrito.</p>
+   <button class="btn btn-red sm" style="margin-top:14px" onclick="playMelody(${i},this);window.scrollTo({top:0,behavior:'smooth'})">${ic("music",15)}Melodía otra vez, y a cantar</button></div>
+ </div></div>
+ ${SONGS[i+1]?`<button class="coachband" style="width:100%;text-align:left;cursor:pointer" onclick="go('songs',${i+1})"><span class="sic" style="background:var(--navy);margin:0">${ic("music")}</span>
+  <span style="flex:1;min-width:200px"><b>Siguiente canción: ${esc(SONGS[i+1].t)}</b><p>${SONGS[i+1].lv} · ${SONGS[i+1].teach}</p></span>${ic("arr",18)}</button>`:""}
+ </div>`;
+ renderGap();renderSongQ()}
+function toggleEs(btn){const el=$("#lyrics"),off=el.classList.toggle("hidees");
+ btn.querySelector("span").textContent=off?"Mostrar la traducción":"Ocultar la traducción y probar mi oído"}
+function renderGap(){const el=$("#songgap");if(!el)return;const s=SONGS[SG.i];
+ const used=SG.fills.filter(Boolean),done=SG.fills.every(Boolean);
+ const score=SG.answers.filter((a,j)=>SG.fills[j]===a).length;
+ el.innerHTML=`<h3><span class="cnum">4</span>Completa la letra</h3>
+ <p class="hint">Toca un hueco y después la palabra que va ahí. Hay dos palabras de más, para que no se resuelva solo.</p>
+ <div class="gaplines">${s.gap.map((l,j)=>{const p=l.split(/\{[^}]+\}/),f=SG.fills[j];
+  const cls=SG.checked?(f===SG.answers[j]?"ok":"no"):SG.sel===j?"sel":"";
+  return `<p>${esc(p[0])}<button class="blank ${f?"filled":""} ${cls}" onclick="pickBlank(${j})" aria-label="Hueco ${j+1}${f?": "+esc(f):""}">${f?esc(f):"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"}</button>${esc(p[1]||"")}${SG.checked&&f!==SG.answers[j]?` <span class="gapfix">era <b>${esc(SG.answers[j])}</b></span>`:""}</p>`}).join("")}</div>
+ <div class="wordbank">${SG.bank.map(w=>`<button ${used.includes(w)||SG.checked?"disabled":""} class="${used.includes(w)?"used":""}" onclick="fillWord('${w.replace(/'/g,"\\'")}')">${esc(w)}</button>`).join("")}</div>
+ ${SG.checked?`<div class="explain ${score===SG.answers.length?"ok":"no"}" style="margin-top:16px">${score===SG.answers.length?`<b>Letra completa.</b> Las ${score} de memoria, sin mirar. Así se queda una canción.`:`Acertaste <b>${score} de ${SG.answers.length}</b>. Mira las correcciones, escucha las frases otra vez y reintenta.`}</div>
+  <button class="btn btn-navy sm" onclick="resetGap()">${ic("refresh",15)}Otra vez</button>`
+ :`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-red sm" ${done?"":"disabled"} onclick="checkGap()">${ic("check",15)}Revisar la letra</button>
+   ${used.length?`<button class="btn btn-ghost sm" onclick="resetGap()">Empezar de nuevo</button>`:""}</div>`}`}
+function pickBlank(j){if(SG.checked)return;if(SG.fills[j])SG.fills[j]=null;SG.sel=j;renderGap()}
+function fillWord(w){if(SG.checked)return;
+ let j=SG.sel;if(j===null||SG.fills[j])j=SG.fills.indexOf(null);if(j<0)return;
+ SG.fills[j]=w;SG.sel=SG.fills.indexOf(null);if(SG.sel<0)SG.sel=null;renderGap()}
+function resetGap(){SG.fills=SG.answers.map(()=>null);SG.sel=0;SG.checked=false;SG.bank=shuffle(SG.bank);renderGap()}
+function checkGap(){SG.checked=true;const score=SG.answers.filter((a,j)=>SG.fills[j]===a).length;
+ answerSound(score===SG.answers.length);
+ if(!SG.scored&&score){SG.scored=true;S.xp+=score*4;renderChrome();toast(`<b>+${score*4} XP</b> Letra completada.`)}
+ renderGap()}
+function renderSongQ(){const el=$("#songquiz");if(!el)return;const s=SONGS[SQ.i];
+ if(SQ.n>=s.quiz.length){el.innerHTML=`<h3>${ic("trophy")}Quiz de la canción: ${SQ.ok} de ${s.quiz.length}</h3>
+  <p class="hint" style="font-size:15px;color:var(--ink)">${SQ.ok===s.quiz.length?"Canción entendida, no solo escuchada. Ahora a cantarla sin la traducción.":"Vuelve a las frases clave un minuto y reintenta; las respuestas están ahí."}</p>
+  <button class="btn btn-navy sm" onclick="SQ={i:SQ.i,n:0,ok:0,picked:null};renderSongQ()">${ic("refresh",15)}Otra vez</button>`;return}
+ const q=s.quiz[SQ.n];
+ el.innerHTML=`<h3><span class="cnum">5</span>Quiz <span style="margin-left:auto;font-size:12.5px;color:var(--mut);font-family:var(--body);font-weight:800">${SQ.n+1} / ${s.quiz.length}</span></h3>
+ <div class="prog" style="margin:14px 0 18px"><i style="width:${SQ.n/s.quiz.length*100}%"></i></div>
+ <p style="font-size:16px;font-weight:700;line-height:1.5;margin-bottom:16px">${esc(q[0])}</p>
+ ${q[1].map((o,j)=>`<button class="qopt ${SQ.picked!==null?(j===q[2]?"ok":SQ.picked===j?"no":""):""}" ${SQ.picked!==null?"disabled":""} onclick="pickSongQ(${j})"><span class="L">${"ABC"[j]}</span>${esc(o)}</button>`).join("")}
+ ${SQ.picked!==null?`<div class="explain ${SQ.picked===q[2]?"ok":"no"}">${esc(q[3])}</div>
+  <button class="btn btn-red sm" onclick="SQ.n++;SQ.picked=null;renderSongQ()">${SQ.n+1>=s.quiz.length?"Ver resultado":"Siguiente"} ${ic("arr",15)}</button>`:""}`}
+function pickSongQ(j){const s=SONGS[SQ.i],q=s.quiz[SQ.n];SQ.picked=j;answerSound(j===q[2]);
+ if(j===q[2]){SQ.ok++;S.xp+=5;renderChrome()}else track("error",s.t,false);renderSongQ()}
+
 renderChrome();if(location.hash==="#talentos"){S.view="talent";renderChrome();vTalent()}else if(location.hash==="#terminos"){S.view="terms";renderChrome();vTerms()}else vHome();applyLang();
 </script>
 </body>
