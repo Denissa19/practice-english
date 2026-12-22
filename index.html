@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>document.documentElement.dataset.theme="light"</script>
 <link rel="icon" href="data:,">
@@ -485,7 +485,7 @@ main{padding:14px 14px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bot
 .rnode b{font-size:12.5px;line-height:1.2;color:var(--navy)}
 .rnode span:last-child{font-size:11px;color:var(--mut);font-weight:600}
 .rline{flex:1;height:3px;border-radius:99px;background:#dde4f0;margin-top:29px;min-width:8px}
-.rhythm{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;margin-top:18px}
+.rhythm{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-top:18px}
 .rhythm>div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
 .rhythm b{font-family:var(--disp);font-size:16px}
 .rhythm p{font-size:13.5px;color:var(--mut);line-height:1.6;margin-top:7px}
@@ -1786,6 +1786,16 @@ html[data-theme="dark"] .learncard .wes,html[data-theme="dark"] .bankgrid .wordc
    Nada de play circular grande en una esquina lejana. */
 .wordheadrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .wordheadrow .en{text-transform:none;min-width:0}
+/* Pronunciación por sílabas: la palabra de la ficha se parte en
+   sílabas con un punto suave entre ellas y, al escucharla, cada
+   sílaba se resalta en orden al ritmo del audio. */
+.syl{border-radius:.16em;padding:0 .03em;transition:background .12s ease,color .12s ease}
+.syl.done{background:#ffe3e9;color:var(--red2)}
+.syl.on{background:var(--red);color:#fff}
+.sylsep{color:var(--mut);opacity:.5;font-size:.55em;margin:0 .05em}
+html[data-theme="dark"] .syl.done{background:rgba(232,28,58,.28);color:#ffb3c0}
+html[data-theme="dark"] .syl.on{background:var(--red);color:#fff}
+@media(prefers-reduced-motion:reduce){.syl{transition:none}}
 .wesmain{font-size:clamp(18px,2.6vw,23px);font-weight:700;color:var(--mut);line-height:1.25;margin-top:5px;overflow-wrap:anywhere}
 .wsay.wordspk{width:46px;height:46px;background:transparent;color:var(--red);box-shadow:none}
 .wsay.wordspk:hover{background:#ffeef1;color:var(--red2)}
@@ -1829,6 +1839,18 @@ html[data-theme="dark"] .learnbar{background:rgba(14,29,61,.95)}
 .micpop-btns .btn{flex:1;min-height:54px}
 html[data-theme="dark"] .micpop-card{background:#0e1d3d}
 html[data-theme="dark"] .micpop-card h3{color:#f3f4f6}
+/* Bloqueo móvil: en pantallas táctiles no hay zoom con los dedos
+   (pellizco ni doble toque; solo desplazar) y las imágenes no se
+   pueden guardar ni arrastrar: no reciben el toque, así que la
+   pulsación larga no abre el menú de «guardar imagen» y el toque
+   llega igual a la tarjeta o botón que las contiene. Los campos
+   van a 16px para que iPhone no haga zoom solo al escribir. */
+@media(pointer:coarse){
+html,body,button,a,[data-act]{touch-action:pan-x pan-y}
+input,textarea,select,.search input,textarea.ans,textarea.light,input.light,select.light,.coderow input,.formgrid input,.vsearch input,.homeq input{font-size:16px}
+img,picture,.wart,.wart svg,.wart img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+}
 </style>
 </head>
 <body>
@@ -3194,10 +3216,25 @@ function blockCopy(e){const t=e.target;
  e.preventDefault();toast("El contenido de Practice English no se puede copiar.")}
 document.addEventListener("copy",blockCopy);
 document.addEventListener("cut",blockCopy);
-/* Sin zoom con los dedos en celular: el viewport lo bloquea en Android
-   y estos gestos lo bloquean en iPhone, que ignora user-scalable. */
-document.addEventListener("gesturestart",e=>e.preventDefault());
+/* Bloqueo móvil: sin zoom con los dedos ni descarga de imágenes.
+   El viewport y touch-action:pan-x pan-y lo bloquean en Android;
+   en iPhone, que ignora user-scalable, se cancelan los gestos de
+   pellizco y el doble toque. La pulsación larga y el arrastre sobre
+   imágenes, ilustraciones y video no abren guardar/descargar; los
+   campos de texto y los enlaces quedan fuera para poder pegar y
+   abrir enlaces como siempre. En PC no cambia nada. */
+const _coarseTouch=()=>matchMedia("(pointer:coarse), (hover:none)").matches;
+["gesturestart","gesturechange","gestureend"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener("dblclick",e=>{const t=e.target;
+ if(_coarseTouch()&&!(t&&t.closest&&t.closest("input,textarea,select,[contenteditable='true']")))e.preventDefault()});
+const _mediaSel="img,picture,video,.wart,.hero,.wordcard,.authuser,.whovtip,.scen,.topic,.pathcard,.featcard,.lscard,.listcover,.catcover,.ucover,.convart,.mc-art,.wotd,.qstage,.trhead,.worddetail";
+function _blockMediaSave(e){if(!_coarseTouch())return;const t=e.target;
+ if(!t||!t.closest)return;
+ if(t.closest("input,textarea,select,[contenteditable='true'],a[href]"))return;
+ if(t.closest(_mediaSel))e.preventDefault()}
+document.addEventListener("contextmenu",_blockMediaSave);
+document.addEventListener("dragstart",_blockMediaSave);
 function addXP(n,m){S.xp+=n;renderChrome();toast(`<b>+${n} XP</b> ${m}`)}
 const J=x=>esc(JSON.stringify(x));
 let _audio=null,_audioBtn=null,_seq=null,_pauseState=null;
@@ -3227,7 +3264,7 @@ function stopAudio(){
  if(_seq&&_seq.timer)clearTimeout(_seq.timer);
  _seq=null;
  if(_audio){_audio.onended=null;_audio.onerror=null;_audio.pause();_audio=null}
- hidePause();_audioBtn=null;stopMelody();
+ hidePause();_audioBtn=null;stopMelody();sylCancel();
 }
 
 /* Sonidos de respuesta: dos notas que suben si aciertas, dos notas
@@ -3316,14 +3353,138 @@ function voiceList(){
  while(i<first.length||j<rest.length){if(i<first.length)out.push(first[i++]);
   if(j<rest.length)out.push(rest[j++])}
  return out}
+/* Pronunciación con highlight por sílaba: en la ficha de
+   vocabulario y en «Aprender todo» la palabra se muestra partida
+   en sílabas y, al tocar el altavoz o «Lento», cada sílaba se
+   resalta en orden siguiendo el audio. Con audio propio se sigue
+   su tiempo real (currentTime/duration) repartido entre sílabas
+   según su largo; sin tiempos por sílaba se estima. Con la voz
+   del aparato se estima la duración por sílabas y velocidad, y
+   el fin de la voz cierra el resaltado. */
+const SYL_EXC={people:["peo","ple"],business:["busi","ness"],every:["ev","ery"],
+ science:["sci","ence"],quiet:["qui","et"],diet:["di","et"],real:["re","al"],
+ idea:["i","de","a"],create:["cre","ate"],poem:["po","em"],being:["be","ing"],
+ going:["go","ing"],doing:["do","ing"],area:["ar","e","a"],
+ pronunciation:["pro","nun","ci","a","tion"],evening:["eve","ning"],
+ chocolate:["choc","o","late"],comfortable:["com","fort","a","ble"],
+ hundred:["hun","dred"],recipe:["rec","i","pe"],karate:["ka","ra","te"],
+ schedule:["sched","ule"],english:["eng","lish"]};
+function sylSplit(word){
+ const w=word,low=w.toLowerCase();
+ if(SYL_EXC[low]){let p=0;return SYL_EXC[low].map(s=>{const r=w.slice(p,p+s.length);p+=s.length;return r})}
+ if(w.length<=3)return[w];
+ const isV=i=>{const c=low[i];if("aeiou".includes(c))return true;
+  return c==="y"&&i>0&&!"aeiouy".includes(low[i-1])&&(i===low.length-1||!"aeiou".includes(low[i+1]))};
+ const nuc=[];let i=0;
+ while(i<low.length){
+  if(!isV(i)){i++;continue}
+  let j=i+1;
+  while(j<low.length&&isV(j)){
+   const pair=low.slice(j-1,j+1),prev=low[i-1]||"";
+   if((pair==="ia"||pair==="io"||pair==="iu")&&!"ctsx".includes(prev))break;
+   if(pair==="ua"&&!"gq".includes(prev))break;
+   if(pair==="eo")break;
+   j++}
+  nuc.push([i,j]);i=j}
+ if(nuc.length>1){
+  const last=nuc[nuc.length-1],tail=low.slice(last[0]);
+  if(tail==="e"&&!/[^aeiou]le$/.test(low))nuc.pop();
+  else if(tail==="ed"&&!"td".includes(low[last[0]-1]||"")&&!/(ered|ored|ured)$/.test(low))nuc.pop();
+  else if(tail==="es"&&!/(s|x|z|ch|sh|ces|ges)$/.test(low))nuc.pop()}
+ if(nuc.length<=1)return[w];
+ const onsets=["thr","shr","chr","phr","str","spr","scr","spl","squ","bl","br","cl","cr","dr","fl","fr","gl","gr","pl","pr","tr","tw","dw","qu","ph","ch","sh","th"];
+ const cuts=[];
+ for(let k=0;k<nuc.length-1;k++){
+  const cStart=nuc[k][1],cEnd=nuc[k+1][0],cluster=low.slice(cStart,cEnd);
+  const lastB=k===nuc.length-2;let cut;
+  if(!cluster)cut=cStart;
+  else if(lastB&&/[^aeiou]le$/.test(low)&&low[cEnd-1]==="l"&&cluster.length>=2)cut=cEnd-2;
+  else if(cluster.length===2&&cluster[0]===cluster[1])cut=cStart+1;
+  else if(lastB&&/(ing|ed|es)$/.test(low)&&nuc[k+1][0]>=low.length-3)cut=low.length-(low.endsWith("ing")?3:2);
+  else if(lastB&&/(est|ly)$/.test(low)&&cluster.length>=2&&nuc[k+1][0]>=low.length-3)cut=low.length-(low.endsWith("est")?3:2);
+  else if(k===nuc.length-3&&/(able|ible)$/.test(low)&&cluster.length===1)cut=cEnd;
+  else if(cluster==="x")cut=cEnd;
+  else if(cluster.length===1)cut=cStart;
+  else if(cluster==="ng")cut=cStart+1;
+  else if(/^(tch|dge)$/.test(cluster)||/^(ch|sh|th|ph|ck)$/.test(cluster))cut=cEnd;
+  else if(/^ng[rl]/.test(cluster))cut=cStart+1;
+  else if(cluster.startsWith("ng")&&cluster.length>2)cut=cStart+2;
+  else if(/^(ch|sh|th|ph)/.test(cluster))cut=cStart+2;
+  else{cut=cEnd-1;
+   for(const o of onsets)if(cluster.endsWith(o)){cut=cEnd-o.length;break}}
+  if(cut<=cStart&&cluster.length>1&&!/^(ch|sh|th|ph|ck|ng|tch|dge)$/.test(cluster))cut=cStart;
+  cuts.push(Math.max(1,Math.min(low.length-1,cut)))}
+ const out=[];let prev=0;
+ cuts.forEach(c=>{if(c>prev){out.push(w.slice(prev,c));prev=c}});
+ out.push(w.slice(prev));
+ return out.filter(Boolean)}
+function sylHtml(text){
+ return String(text).split(/(\s+|-)/).map(tok=>{
+  if(!/[a-z]/i.test(tok))return esc(tok);
+  const m=tok.match(/^([^a-z]*)([a-z']+)([^a-z]*)$/i);
+  if(!m)return esc(tok);
+  const core=m[2].replace(/'/g,""),syls=sylSplit(core);
+  return esc(m[1])+syls.map((s,j)=>(j?'<span class="sylsep" aria-hidden="true">·</span>':"")
+   +`<span class="syl">${esc(s)}</span>`).join("")+esc(m[3])}).join("")}
+let _syl=null;
+function sylClear(){if(!_syl)return;const s=_syl;_syl=null;
+ cancelAnimationFrame(s.raf);clearTimeout(s.timer);
+ if(s.el&&s.el.isConnected)s.el.querySelectorAll(".syl").forEach(x=>x.classList.remove("on","done"))}
+function sylCancel(){if(_syl&&!_syl.finished)sylClear()}
+function sylPaint(s,p){
+ let acc=0,idx=s.spans.length-1;
+ for(let i=0;i<s.spans.length;i++){acc+=s.weights[i]/s.total;if(p<acc){idx=i;break}}
+ s.spans.forEach((x,i)=>{x.classList.toggle("on",i===idx&&p<1);
+  x.classList.toggle("done",i<idx||p>=1)})}
+function sylFinish(s){if(_syl!==s||s.finished)return;s.finished=true;
+ cancelAnimationFrame(s.raf);sylPaint(s,1);
+ s.timer=setTimeout(()=>{if(_syl===s)sylClear()},800)}
+function sylStart(el){sylClear();if(!el)return null;
+ const spans=[...el.querySelectorAll(".syl")];if(!spans.length)return null;
+ const weights=spans.map(x=>Math.max(.7,[...x.textContent]
+  .reduce((a,c)=>a+("aeiouy".includes(c.toLowerCase())?1:.45),0)));
+ const s={el,spans,weights,total:weights.reduce((a,b)=>a+b,0),raf:0,timer:0,finished:false};
+ _syl=s;sylPaint(s,0);return s}
+function sylFollowAudio(el,a){const s=sylStart(el);if(!s)return;
+ a.addEventListener("ended",()=>sylFinish(s));
+ const tick=()=>{if(_syl!==s)return;
+  if(!el.isConnected){sylClear();return}
+  const d=a.duration;
+  if(d&&isFinite(d)&&d>0){
+   const p=Math.min(1,Math.max(0,(a.currentTime-d*.03)/(d*.94)));
+   sylPaint(s,p);if(p>=1){sylFinish(s);return}}
+  s.raf=requestAnimationFrame(tick)};
+ tick()}
+function sylFollowTimer(el,ms){const s=sylStart(el);if(!s)return;
+ const t0=performance.now();
+ const tick=()=>{if(_syl!==s)return;
+  if(!el.isConnected){sylClear();return}
+  const p=Math.min(1,(performance.now()-t0)/ms);sylPaint(s,p);
+  if(p>=1){sylFinish(s);return}
+  s.raf=requestAnimationFrame(tick)};
+ tick()}
 function speak(text,rate){
+ /* Si el toque vino del altavoz o de «Lento» de una ficha, la
+    palabra grande de esa ficha es la que se resalta por sílabas.
+    Las frases («Escuchar la frase») no coinciden y no resaltan. */
+ const btn=(this&&this.nodeType===1)?this:null;let hl=null;
+ if(btn){const card=btn.closest(".worddetail,.trcard");
+  const el=card&&card.querySelector(".sylword");
+  if(el&&el.dataset.word&&el.dataset.word.trim().toLowerCase()===String(text).trim().toLowerCase())hl=el}
  const _va=VOCAB_AUDIO[String(text).trim().toLowerCase()];
  if(_va){stopAudio();startAudio(_va,rate&&rate<.7?.65:1,null,()=>stopAudio());
-  if(_audio)_audio.onerror=()=>{stopAudio();speakDevice(text,rate)};return}
- speakDevice(text,rate);
+  if(_audio){if(hl)sylFollowAudio(hl,_audio);
+   _audio.onerror=()=>{stopAudio();speakDevice(text,rate,hl)}}return}
+ speakDevice(text,rate,hl);
 }
-function speakDevice(text,rate){
+function speakDevice(text,rate,hl){
  try{const go2=retry=>{const u=new SpeechSynthesisUtterance(text);u.volume=1;window._utt=u;
+  if(hl){const n=hl.querySelectorAll(".syl").length||1,r=rate||.94;
+   const est=n*(r<=.5?640:r<.8?440:310)+140;
+   sylFollowTimer(hl,est);
+   u.onstart=()=>sylFollowTimer(hl,est);
+   u.onend=()=>{if(_syl&&_syl.el===hl)sylFinish(_syl)}}
+
   if(!_voiceList||!_voiceList.length)_voiceList=voiceList();
   const vs=_voiceList;
   let h=0;for(let i=0;i<text.length;i++)h=(h*31+text.charCodeAt(i))>>>0;
@@ -3351,7 +3512,7 @@ const CONTACT="codedenissa19@gmail.com";
 const I18N={
 "Inicio":"Home","Aprender":"Learn","Mi progreso":"My progress","Sigue con esto":"Keep going with this","Tu siguiente paso, sin pensar":"Your next step, no thinking needed","Repaso de hoy":"Today's review","Repaso":"Review","Canciones":"Songs","Aprende inglés con canciones":"Learn English with songs","La traducción":"The translation","Ver qué significa":"See what it means","Antes de seguir":"Before you go on","Anterior":"Back","La letra":"The lyrics","Frases clave":"Key phrases","Vocabulario de la canción":"Song vocabulary","Completa la letra":"Complete the lyrics","Ahora cántala":"Now sing it","Inglés con canciones":"English with songs","Curso A1 a C2":"A1 to C2 course","Lo que más cuesta":"The hard topics","Entrevista":"Interview","Empleo":"Jobs","Para agentes":"For agents","Mi coach":"My coach","Practíca":"Practice","Mi nivel":"My level","Menú":"Menu","Temas sueltos":"All topics","Tarjetas":"Flashcards","Tu sesión":"Your session","XP ganados":"XP earned","Curso":"Course",
 "La idea":"The idea","Paso a paso":"Step by step","Cómo elegir":"How to choose","Ejemplos en una llamada":"Examples on a call","Errores frecuentes":"Common mistakes","Resumen":"Summary","Qué vas a aprender":"What you'll learn","Los conceptos":"The concepts","Las reglas":"The rules","Escucha y repite":"Listen and repeat","Vocabulario de la unidad":"Unit vocabulary","Vocabulario":"Vocabulary","Tu tarea de speaking":"Your speaking task","Quiz":"Quiz","Quiz de la unidad":"Unit quiz","Quiz terminado":"Quiz done","Video de la lección":"Lesson video","Ver video":"Watch video","Video en camino":"Video on the way","Video listo":"Video ready","En camino":"On the way","Ver el video · 1:08":"Watch the video · 1:08","Practica hablando":"Practice speaking","Este tema en el curso":"This topic in the course","El verbo to be":"The verb to be","Preguntas con do y does":"Questions with do and does","La -s del presente":"The present -s","Los tiempos verbales":"Verb tenses","Pasado simple y presente perfecto":"Past simple and present perfect","Preposiciones":"Prepositions","Comparativos y superlativos":"Comparatives and superlatives","A, an y the":"A, an and the","Las frases con if":"Sentences with if","Lección completa":"Full lesson","Ver los nueve":"See all nine","Volver a los nueve":"Back to the nine","Siguiente":"Next","Otra vez":"Try again","Ver resultado":"See result","Reintentar":"Retry","LENTO":"SLOW","Escuchar":"Listen","Escuchar todas seguidas":"Play them all","Escuchar el vocabulario":"Listen to the vocabulary","Audio propio":"Our own audio","Gramática":"Grammar","Conversación":"Conversation","Trabajo":"Work","Cultura y mundo":"Culture and world",
-"Empezar el curso A1 a C2":"Start the A1 to C2 course","Simular mi entrevista":"Simulate my interview","Los temas que más se usan en una llamada":"The topics you use most on a call","Todos los temas":"All topics","Del curso a la contratación":"From the course to getting hired","Aprende y practica":"Learn and practice","Te referimos, con tu permiso":"We refer you, with your permission","Ver empleo":"See jobs","Entrar al estudio":"Enter the studio","Ver la ruta completa":"See the full path","Ir al curso A1 a C2":"Go to the A1 to C2 course","Seguir el curso":"Continue the course","Marcar como hecha":"Mark as done","Hecha":"Done","Marcar":"Mark","Hacer la lección":"Do the lesson","Repasar la lección":"Review the lesson","Hacer el examen":"Take the exam","Repetir":"Repeat","Cómo estudiarlo":"How to study it","Puedes saltar":"You can skip ahead","Guarda tu avance":"Save your progress","Copiar mi código":"Copy my code","Restaurar":"Restore",
+"Empezar el curso A1 a C2":"Start the A1 to C2 course","Simular mi entrevista":"Simulate my interview","Los temas que más se usan en una llamada":"The topics you use most on a call","Todos los temas":"All topics","Del curso a la contratación":"From the course to getting hired","Aprende y practica":"Learn and practice","Te referimos, con tu permiso":"We refer you, with your permission","Ver empleo":"See jobs","Entrar al estudio":"Enter the studio","Ver la ruta completa":"See the full path","Ir al curso A1 a C2":"Go to the A1 to C2 course","Seguir el curso":"Continue the course","Marcar como hecha":"Mark as done","Hecha":"Done","Marcar":"Mark","Hacer la lección":"Do the lesson","Repasar la lección":"Review the lesson","Hacer el examen":"Take the exam","Repetir":"Repeat","Cómo estudiarlo":"How to study it","Puedes saltar":"You can skip ahead","Guarda tu avance":"Save your progress","Inicia sesión para guardar tu progreso":"Sign in to save your progress","Crea una cuenta para guardar tu progreso.":"Create an account to save your progress.","Por ahora solo cuentas de prueba invitadas.":"For now, invited test accounts only.","¿Sin cuenta? Usa tu código de respaldo":"No account? Use your backup code","Copiar mi código":"Copy my code","Restaurar":"Restore",
 "Las métricas":"The metrics","Ley y beneficios":"Law and benefits","Tu sueldo":"Your pay","Lo que nadie te explica del call center":"What nobody explains about the call center","Las métricas de tu trabajo":"The metrics of your work","Las métricas de la operación":"The operation's metrics","Lo que te da la ley en República Dominicana":"What Dominican law gives you","Los beneficios que sí son extra":"The benefits that are actually extra","Cómo leer una oferta":"How to read an offer","Lo que se está pagando":"What companies are paying","Los rangos que vale la pena defender":"The ranges worth defending","Compara dos ofertas con números":"Compare two offers with numbers","Calculadora de oferta":"Offer calculator","Cómo negociar sin pelear":"How to negotiate without a fight","Frases para decirlo en inglés":"Phrases to say it in English","Ver tu sueldo":"See your pay","Copiar la frase":"Copy the phrase","Copiar":"Copy","Descargar":"Download",
 "Tú nunca pagas por trabajar.":"You never pay to work.","Asesoría en customer service":"Customer service guidance","Prepárate para que te refiramos":"Get ready for a referral","Ranking de agentes":"Agent ranking","Nombre completo":"Full name","Ciudad":"City","Correo":"Email","Teléfono / WhatsApp":"Phone / WhatsApp","Años de experiencia":"Years of experience","Disponibilidad":"Availability","Roles que te interesan":"Roles you're interested in","Generar mi paquete":"Create my package","Mejorar mi speaking primero":"Improve my speaking first","Horarios mañaneros":"Morning shifts","Horarios de mañana y tarde":"Morning and afternoon shifts","Horarios nocturnos (graveyard)":"Night shifts (graveyard)","Flexible, cualquier horario":"Flexible, any schedule","Elige tu disponibilidad":"Choose your availability","¿Buscas talentos? Contáctate con nosotros":"Looking for talent? Contact us","Para call centers":"For call centers","Preparar mi vacante":"Prepare my opening","Empresa":"Company","Puesto y nivel":"Role and level","Horario y modalidad":"Schedule and modality","Contacto":"Contact","Escríbenos":"Write to us",
 "Dictado de llamada":"Call dictation","Consejos para escuchar":"Listening tips","Reproducir":"Play","Lento":"Slow","Otra frase":"Another phrase","Revisar":"Check","Todavía no":"Not yet","La sé":"I know it","Cómo escribir el correo":"How to write the email","Revisar mi correo":"Check my email","Sé honesto contigo":"Be honest with yourself","Repetir examen":"Retake the test","Probar mi speaking":"Test my speaking","Temas hechos para tu nivel":"Topics made for your level","Tu siguiente paso":"Your next step","Todos":"All","Tus gustos":"Your interests","Lo que sé de ti":"What I know about you","Lo que te recomiendo ahora":"What I recommend now","Mira esto en inglés":"Watch this in English","Escucha esto esta semana":"Listen to this this week","Antes de grabar la real":"Before you record the real one","El día que grabes la de verdad":"The day you record the real one","Pregunta por pregunta":"Question by question","Respuesta modelo":"Model answer","Qué corregir":"What to fix","Repetición en voz alta":"Say it out loud","En una llamada":"On a call","En la vida real":"In real life","Vocabulario del puesto":"Job vocabulary","Qué pide cada puesto":"What each role asks for","Respuestas completas":"Complete answers","Historias con final":"Stories with an ending","No es el acento. Es esto.":"It isn't the accent. It's this.","Gratis, completo":"Free, complete","Extras opcionales":"Optional extras","Primeros pasos":"First steps","Te defiendes":"You get by","Conversas de verdad":"You really converse","Listo para trabajar":"Ready to work","Casi nativo":"Almost native","Maestría":"Mastery","Pronunciación":"Pronunciation","Fluidez":"Fluency","Contacto de Practice English":"Practice English contact","Términos y Condiciones":"Terms and Conditions","Lo que sí puedes hacer":"What you can do","Lo que está prohibido":"What isn't allowed","Derechos de autor":"Copyright","Tus datos y tu privacidad":"Your data and privacy","Lo que no prometemos":"What we don't promise","Cómo funciona":"How it works","Qué no hacemos":"What we don't do","Prepara tu vacante":"Prepare your opening","Explorar el vocabulario · Más de 10.000 palabras":"Explore the vocabulary · Over 10,000 words","Practicar vocabulario":"Practice vocabulary","Curso completo · gratis":"Full course · free","Vocabulario · gratis":"Vocabulary · free","Más de 10.000 palabras en tarjetas":"Over 10,000 words as flashcards","Explorar el vocabulario":"Explore the vocabulary","Verla en Vocabulario":"See it in Vocabulary","Temas que se usan mucho":"Topics you will use a lot","Vocabulario: más de 10.000 palabras":"Vocabulary: over 10,000 words","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Toca un nivel y estudia sus palabras en tarjetas.":"Tap a level and study its words as flashcards.","Página":"Page","palabras":"words","Más de 10.000 palabras de A1 a C2":"Over 10,000 words from A1 to C2"};
@@ -3881,7 +4042,7 @@ function syncProgressSoon(){
 }
 setInterval(()=>syncProgress(false),20000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)syncProgress(false)});
-function authBox(){
+function authBox(shortHint){
  if(_authUser){
   const m=_authUser.user_metadata||{};
   const name=m.full_name||m.name||_authUser.email||"Tu cuenta";
@@ -3894,7 +4055,7 @@ function authBox(){
  return `<div class="authbox">
   <button class="btn gbtn" data-act="signInGoogle"><span class="gmark" aria-hidden="true">G</span>Entrar con Google</button>
   <p class="hint" style="margin:8px 0 0">${authReady()
-   ?"Entra y tu avance se guarda solo, sin copiar códigos. Por ahora solo cuentas de prueba invitadas."
+   ?(shortHint?"Por ahora solo cuentas de prueba invitadas.":"Entra y tu avance se guarda solo, sin copiar códigos. Por ahora solo cuentas de prueba invitadas.")
    :"Se está activando: pronto entrarás con Google y tu avance se guardará solo. Por ahora usa tu código de avance."}</p></div>`;
 }
 function vCourse(focus){
@@ -3915,12 +4076,12 @@ function vCourse(focus){
  <div class="rhythm">
   <div><b>10 min al día</b><p>Una lección corta. Nada más.</p>
    <p style="margin-top:10px"><b style="color:var(--red2)">${Object.keys(LESSON_VIDEOS).length} de ${UNITS.length} videos listos.</b></p></div>
-  <div><b>Salta si quieres</b><p>Nada está bloqueado.</p></div>
-  <div><b>Guarda tu avance</b><p>${_authUser?"Ya se guarda solo en tu cuenta.":"Entra con Google y se guarda solo."}</p>
-   ${authBox()}
-   ${_authUser?"":`<div class="coderow"><button class="btn btn-navy sm" data-act="copyProgress">Copiar mi código</button>
+  <div><b>${_authUser?"Guarda tu avance":"Inicia sesión para guardar tu progreso"}</b><p>${_authUser?"Ya se guarda solo en tu cuenta.":"Crea una cuenta para guardar tu progreso."}</p>
+   ${authBox(true)}
+   ${_authUser?"":`<details style="margin-top:12px"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--mut)">¿Sin cuenta? Usa tu código de respaldo</summary>
+   <div class="coderow"><button class="btn btn-ghost sm" data-act="copyProgress">Copiar mi código</button>
    <input id="codein" class="light" placeholder="Pega tu código aquí" aria-label="Código de progreso">
-   <button class="btn btn-ghost sm" data-act="restoreCode">Restaurar</button></div>`}</div>
+   <button class="btn btn-ghost sm" data-act="restoreCode">Restaurar</button></div></details>`}</div>
  </div>
  <div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("bulb")}</span>
   <div style="flex:1;min-width:220px"><b>¿Te trabas siempre en lo mismo?</b></div>
@@ -5214,7 +5375,7 @@ function videoHtml(u,name){const v=lessonVideo(u),n=name||(u?u.es:"esta lección
    <div style="flex:1;min-width:200px"><span class="vstate"><i></i>Video listo</span><b style="display:block">${v.title}</b>
    <p>${v.desc}</p></div>
    <span class="pill" style="background:rgba(255,255,255,.16);color:#fff">${v.durLong}</span></div>
-  <video controls playsinline preload="none" poster="${v.poster}" aria-label="${esc(v.label)}">
+  <video controls controlslist="nodownload" playsinline preload="none" poster="${v.poster}" aria-label="${esc(v.label)}">
    <source src="${v.src}" type="video/mp4">
    Tu navegador no pudo reproducir el video, pero la lección completa sigue abajo.
   </video></div>`;
@@ -6460,7 +6621,7 @@ function trShow(e,all,q){
   <div class="trhead">${wordArt(e.en,e.es[0]||"")}
    <div class="trmain">
     ${q?"":`<span class="eyebrow" style="margin:0">Palabra del día</span>`}
-    <div class="wordheadrow"><div class="en">${esc(e.en)}</div><button class="wsay wordspk" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("vol")}</button></div><div class="wesmain">${esc(capFirst(e.es[0]||""))}</div>
+    <div class="wordheadrow"><div class="en sylword" data-word="${esc(e.en)}" aria-label="${esc(e.en)}">${sylHtml(e.en)}</div><button class="wsay wordspk" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("vol")}</button></div><div class="wesmain">${esc(capFirst(e.es[0]||""))}</div>
     ${/^[a-z]+$/i.test(e.en)&&e.en.length>2?`<div style="color:var(--mut);font-weight:700;margin-top:6px;letter-spacing:.14em">${esc(e.en.toLowerCase().split("").join(" · "))}</div>`:""}
     <div class="trmeta">${e.lvs.map(lv=>`<span class="pill lv">Nivel ${lv}</span>`).join("")}${theme?`<span class="pill" style="background:#e7f8f1;color:#065f46">${esc(theme)}</span>`:""}</div>
     ${trDescHtml(e)}
@@ -7622,7 +7783,7 @@ function bankWordDetail(w){
  return `<article class="trcard worddetail">
   <div class="trhead">${wordArt(e.en,e.es[0]||"")}
    <div class="trmain">
-    <div class="wordheadrow"><div class="en">${esc(e.en)}</div><button class="wsay wordspk" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("vol")}</button></div><div class="wesmain">${esc(capFirst(e.es[0]||""))}</div>
+    <div class="wordheadrow"><div class="en sylword" data-word="${esc(e.en)}" aria-label="${esc(e.en)}">${sylHtml(e.en)}</div><button class="wsay wordspk" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("vol")}</button></div><div class="wesmain">${esc(capFirst(e.es[0]||""))}</div>
     ${/^[a-z]+$/i.test(e.en)&&e.en.length>2?`<div class="trspell">${esc(e.en.toLowerCase().split("").join(" · "))}</div>`:""}
     <div class="trmeta">${e.lvs.map(lv=>`<span class="pill lv">Nivel ${lv}</span>`).join("")}${theme?`<span class="pill" style="background:#e7f8f1;color:#065f46">${esc(theme)}</span>`:""}</div>
     ${trDescHtml(e)}
