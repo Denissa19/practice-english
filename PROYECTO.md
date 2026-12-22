@@ -35,9 +35,9 @@ Descripción oficial: "Un curso completo de A1 a C2 con audio propio en cada lec
 - Sección "Lo que más cuesta, fácil": to be, do/does, la -s, tiempos, pasado vs perfecto, preposiciones, comparativos, a/an/the, if.
 - Correcciones pedidas 21 dic: fuera iconos/fotos de tópicos que no le gustan; decir "La idea" sin "en corto"; mejor desglose entendible; voz femenina para personajes femeninos (Ana), masculina solo para masculinos.
 - Videos por tema: Denis consigue/elige el video de cada tema y Carlos lo coloca en su lección, lo respalda en Drive (carpeta Videos de PracticeEnglish.com) y actualiza este documento + GitHub. Estilo: plano y sobrio, para 9 años en adelante, nada de “amiguito”, no infantil, sin 3D ni efectos exagerados.
-- Video listo 22 dic 2026: **El abecedario** (Letters, unidad 1 de A1), 1:29, dentro de la lección con botón “Ver video” en la lista del curso. Backup en Drive: `a1-abecedario.mp4` en la carpeta Videos. Contador del curso: 1 video listo.
+- Video listo 22 dic 2026: **El abecedario** (Letters, unidad 1 de A1), 0:53, dentro de la lección con botón “Ver video” en la lista del curso. Denis cambió el primer video por otro de cuadrícula azul; Carlos rehízo el audio con su motor de voz, letra por letra sincronizada con el momento en que cada letra se ilumina, y cortó 21 s finales sin contenido. Backup en Drive: `a1-abecedario.mp4` en la carpeta Videos (versión nueva). Contador del curso: 1 video listo.
 - **Siguiente video: unidad 2 de A1, “Numbers, days & colors” (Números, días y colores).**
-- El video anterior de “I am / you are” (verbo to be) se eliminó de la web el 22 dic 2026 por desincronizado; hay un video nuevo del verbo to be generado por Carlos (35.94 s, plano, sin tono infantil) esperando aprobación de Denis antes de colocarlo.
+- El video anterior de “I am / you are” (verbo to be) se eliminó de la web el 22 dic 2026 por desincronizado; hay un video nuevo del verbo to be generado por Carlos (35.94 s, plano, sin tono infantil), pero Denis no lo aprobó: la voz no era el motor de voz de Carlos y decía literalmente “tu be” en vez de pronunciar “to be” (/tu bi/). Hay que rehacerle el audio con el motor de voz de Carlos y la pronunciación correcta antes de colocarlo.
 
 ## Skills creadas
 - practice_english_content, job_offer_review, github_auto_update en ~/workspace/custom-skills/
