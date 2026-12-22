@@ -37,7 +37,7 @@ Descripción oficial: "Un curso completo de A1 a C2 con audio propio en cada lec
 - Videos por tema: Denis consigue/elige el video de cada tema y Carlos lo coloca en su lección, lo respalda en Drive (carpeta Videos de PracticeEnglish.com) y actualiza este documento + GitHub. Estilo: plano y sobrio, para 9 años en adelante, nada de “amiguito”, no infantil, sin 3D ni efectos exagerados.
 - Video listo 22 dic 2026: **El abecedario** (Letters, unidad 1 de A1), 0:53, dentro de la lección con botón “Ver video” en la lista del curso. Denis cambió el primer video por otro de cuadrícula azul; Carlos rehízo el audio con su motor de voz, letra por letra sincronizada con el momento en que cada letra se ilumina, y cortó 21 s finales sin contenido. Backup en Drive: `a1-abecedario.mp4` en la carpeta Videos (versión nueva). Contador del curso: 1 video listo.
 - **Siguiente video: unidad 2 de A1, “Numbers, days & colors” (Números, días y colores).**
-- El video anterior de “I am / you are” (verbo to be) se eliminó de la web el 22 dic 2026 por desincronizado; hay un video nuevo del verbo to be generado por Carlos (35.94 s, plano, sin tono infantil), pero Denis no lo aprobó: la voz no era el motor de voz de Carlos y decía literalmente “tu be” en vez de pronunciar “to be” (/tu bi/). Hay que rehacerle el audio con el motor de voz de Carlos y la pronunciación correcta antes de colocarlo.
+- El video anterior de “I am / you are” (verbo to be) se eliminó de la web el 22 dic 2026 por desincronizado; hay un video nuevo del verbo to be generado por Carlos (35.94 s, plano, sin tono infantil), pero Denis no lo aprobó: la voz no era el motor de voz de Carlos y decía literalmente “tu be” en vez de pronunciar “to be” (/tu bi/). Se le rehízo el audio con el motor de voz de Carlos, pero Denis lo escuchó poco fluido y lo descartó.
 
 ## Skills creadas
 - practice_english_content, job_offer_review, github_auto_update en ~/workspace/custom-skills/
@@ -50,9 +50,17 @@ Descripción oficial: "Un curso completo de A1 a C2 con audio propio en cada lec
 - Lionbridge aplicado 20 dic 2026, revisión diaria de correo.
 - Certificados gratis: EF SET primero, luego Salesforce Service Cloud. Ya tiene HubSpot.
 
+## Cambios 22 dic 2026 (madrugada)
+- Palabra del día en Inicio con imagen pequeña y cuadrada (96×96), sin recuadro celeste detrás de las palabras.
+- En móvil la web usa el mismo menú lateral izquierdo que en escritorio, desplegable; la barra de botones de abajo se quitó de la web y queda para la futura app de Android.
+- Tema por defecto: blanco/claro. Entrar a Ajustes no cambia a oscuro; el oscuro solo con el botón de luna.
+- Sincronización del link público: primero bloqueó la foto `assets/words/knee.jpg` (reemplazada por ilustración de huesos) y luego el límite de 500 archivos publicables (había 643). Las 231 fotos de palabras se consolidaron en 5 hojas de sprites; total aprox. 416 archivos. Falta que Denis toque Sync updates y confirme.
+- El video del verbo to be con audio rehecho por Carlos se descartó: Denis lo escuchó poco fluido y dijo olvidarlo. No colocarlo.
+- Idea a futuro: mover audios/imágenes/videos a Supabase Storage para que el límite de archivos no vuelva a bloquear al subir un video por lección.
+
 ## Pendientes
 - Video siguiente: Números, días y colores (unidad 2 de A1). Luego seguir el orden del curso, un video por tema.
-- Aprobar o descartar el video nuevo del verbo to be generado por Carlos; si se aprueba, colocarlo en su lección y respaldarlo en Drive.
+- Confirmar Sync updates del link público tras bajar a ~416 archivos.
 - Organizar GitHub como portafolio profesional.
 - Computrabajo: novedad agente de ventas, esperando login seguro de Denis.
 - Confirmar hora Hireflix con Gikly y grabar.
