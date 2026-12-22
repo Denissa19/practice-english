@@ -17,6 +17,8 @@ Corrección de Denis: nada de varias palabras en un solo audio. Es **1 MP3 por p
 - [ ] Subir audios y fotos a Drive (carpeta PracticeEnglish.com) y el manifiesto a GitHub. Nada de audios con varias palabras juntas.
 - [ ] Al terminar la tanda 1, dejar `AVANCE-BLUE.md` con conteo real y seguir con la tanda 2 (siguientes 300 A1) si Denis lo aprueba.
 
+- [ ] **Fotos tanda 1 con licencia segura (orden de Denis, 22 dic 2026):** reemplazar las 287 fotos de fuente sin verificar usando solo Pexels: https://www.pexels.com/es-es/buscar/ — buscar cada palabra en español o inglés, descargar foto real 800×600, mismo nombre `palabra.jpg`, y actualizar el manifiesto con la URL de Pexels y licencia “Pexels”. Las 13 que ya son Pexels se quedan. Subir las fotos corregidas a Drive, carpeta `vocabulario-a1-tanda1/foto`, y reportar en `AVANCE-BLUE.md` cuántas quedaron Pexels. De ahora en adelante, todas las fotos de todas las tandas salen de Pexels.
+
 Carlos hace: el hover en PC (al pasar el mouse sobre la palabra sale su imagen y debajo la traducción), conectar audios/fotos a la web y las tandas siguientes que Denis asigne.
 
 ## Reglas rápidas
