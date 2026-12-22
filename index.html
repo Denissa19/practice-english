@@ -38,7 +38,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .navgrp{margin-top:8px;position:relative;z-index:1}
 .navgrp>button{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:13px;font-weight:800;font-size:14.5px;color:#fff;text-align:left;min-height:44px;transition:.18s}
 .navgrp>button:hover{background:rgba(255,255,255,.07)}
-.navgrp>button .ic{color:#8fa3c9}
+.navgrp>button .ic{color:#dbe5f7;width:21px;height:21px}
 .navgrp>button .chev{margin-left:auto;width:17px;height:17px;color:#7288b3;transition:transform .25s}
 .navgrp.open>button .chev{transform:rotate(180deg)}
 .navgrp .gsub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.2,.8,.2,1)}
@@ -753,7 +753,7 @@ span.ucheck:hover{border-color:var(--line);color:var(--mut)}
 .agenttabs button{padding:11px 18px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:800;font-size:14px;min-height:46px;color:var(--navy)}
 .agenttabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .sectabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 20px}
-.sectabs .seclab{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.sectabs .seclab{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-right:4px;display:inline-flex;align-items:center;gap:6px}.sectabs .seclab .ic{width:17px;height:17px;color:var(--navy)}
 .sectabs button{padding:10px 16px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:800;font-size:13.5px;min-height:44px;color:var(--navy)}
 .sectabs button:hover{border-color:var(--navy)}
 .sectabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -2237,6 +2237,7 @@ cards:'<rect x="3" y="6" width="14" height="16" rx="2"/><path d="M7 6V4a2 2 0 0 
 keys:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
 sliders:'<path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/>',
+gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/><circle cx="12" cy="12" r="6.4"/>',
 play:'<path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/>',
 pause:'<rect x="6" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/>',
 vol:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
@@ -2415,13 +2416,13 @@ if("speechSynthesis" in window){speechSynthesis.getVoices();
    que es como se aprende un concepto nuevo. */
 const CONTACT="codedenissa19@gmail.com";
 const I18N={
-"Inicio":"Home","Aprender":"Learn","Mi progreso":"My progress","Sigue con esto":"Keep going with this","Tu siguiente paso, sin pensar":"Your next step, no thinking needed","Repaso de hoy":"Today's review","Repaso":"Review","Canciones":"Songs","Aprende inglés con canciones":"Learn English with songs","La traducción":"The translation","Ver qué significa":"See what it means","Antes de seguir":"Before you go on","Anterior":"Back","La letra":"The lyrics","Frases clave":"Key phrases","Vocabulario de la canción":"Song vocabulary","Completa la letra":"Complete the lyrics","Ahora cántala":"Now sing it","Inglés con canciones":"English with songs","Curso A1 a C2":"A1 to C2 course","Lo que más cuesta":"The hard topics","Entrevista":"Interview","Empleo":"Jobs","Para agentes":"For agents","Mi coach":"My coach","Práctica":"Practice","Mi nivel":"My level","Menú":"Menu","Atajos":"Shortcuts","Temas sueltos":"All topics","Tarjetas":"Flashcards","Tu sesión":"Your session","XP ganados":"XP earned","Curso":"Course",
+"Inicio":"Home","Aprender":"Learn","Mi progreso":"My progress","Sigue con esto":"Keep going with this","Tu siguiente paso, sin pensar":"Your next step, no thinking needed","Repaso de hoy":"Today's review","Repaso":"Review","Canciones":"Songs","Aprende inglés con canciones":"Learn English with songs","La traducción":"The translation","Ver qué significa":"See what it means","Antes de seguir":"Before you go on","Anterior":"Back","La letra":"The lyrics","Frases clave":"Key phrases","Vocabulario de la canción":"Song vocabulary","Completa la letra":"Complete the lyrics","Ahora cántala":"Now sing it","Inglés con canciones":"English with songs","Curso A1 a C2":"A1 to C2 course","Lo que más cuesta":"The hard topics","Entrevista":"Interview","Empleo":"Jobs","Para agentes":"For agents","Mi coach":"My coach","Práctica":"Practice","Mi nivel":"My level","Menú":"Menu","Temas sueltos":"All topics","Tarjetas":"Flashcards","Tu sesión":"Your session","XP ganados":"XP earned","Curso":"Course",
 "La idea":"The idea","Paso a paso":"Step by step","Cómo elegir":"How to choose","Ejemplos en una llamada":"Examples on a call","Errores frecuentes":"Common mistakes","Resumen":"Summary","Qué vas a aprender":"What you'll learn","Los conceptos":"The concepts","Las reglas":"The rules","Escucha y repite":"Listen and repeat","Vocabulario de la unidad":"Unit vocabulary","Vocabulario":"Vocabulary","Tu tarea de speaking":"Your speaking task","Quiz":"Quiz","Quiz de la unidad":"Unit quiz","Quiz terminado":"Quiz done","Video de la lección":"Lesson video","Ver video":"Watch video","Video en camino":"Video on the way","Video listo":"Video ready","En camino":"On the way","Ver el video · 1:08":"Watch the video · 1:08","Practica hablando":"Practice speaking","Este tema en el curso":"This topic in the course","El verbo to be":"The verb to be","Preguntas con do y does":"Questions with do and does","La -s del presente":"The present -s","Los tiempos verbales":"Verb tenses","Pasado simple y presente perfecto":"Past simple and present perfect","Preposiciones":"Prepositions","Comparativos y superlativos":"Comparatives and superlatives","A, an y the":"A, an and the","Las frases con if":"Sentences with if","Lección completa":"Full lesson","Ver los nueve":"See all nine","Volver a los nueve":"Back to the nine","Siguiente":"Next","Otra vez":"Try again","Ver resultado":"See result","Reintentar":"Retry","LENTO":"SLOW","Escuchar":"Listen","Escuchar todas seguidas":"Play them all","Escuchar el vocabulario":"Listen to the vocabulary","Audio propio":"Our own audio","Gramática":"Grammar","Conversación":"Conversation","Trabajo":"Work","Cultura y mundo":"Culture and world",
 "Empezar el curso A1 a C2":"Start the A1 to C2 course","Simular mi entrevista":"Simulate my interview","Los temas que más se usan en una llamada":"The topics you use most on a call","Todos los temas":"All topics","Del curso a la contratación":"From the course to getting hired","Aprende y practica":"Learn and practice","Verifica tu speaking":"Verify your speaking","Te referimos, con tu permiso":"We refer you, with your permission","Ver empleo":"See jobs","Entrar al estudio":"Enter the studio","Ver la ruta completa":"See the full path","Ir al curso A1 a C2":"Go to the A1 to C2 course","Seguir el curso":"Continue the course","Marcar como hecha":"Mark as done","Hecha":"Done","Marcar":"Mark","Hacer la lección":"Do the lesson","Repasar la lección":"Review the lesson","Hacer el examen":"Take the exam","Repetir":"Repeat","Cómo estudiarlo":"How to study it","Puedes saltar":"You can skip ahead","Guarda tu avance":"Save your progress","Copiar mi código":"Copy my code","Restaurar":"Restore",
 "Las métricas":"The metrics","Ley y beneficios":"Law and benefits","Tu sueldo":"Your pay","Lo que nadie te explica del call center":"What nobody explains about the call center","Las métricas de tu trabajo":"The metrics of your work","Las métricas de la operación":"The operation's metrics","Lo que te da la ley en República Dominicana":"What Dominican law gives you","Los beneficios que sí son extra":"The benefits that are actually extra","Cómo leer una oferta":"How to read an offer","Lo que se está pagando":"What companies are paying","Los rangos que vale la pena defender":"The ranges worth defending","Compara dos ofertas con números":"Compare two offers with numbers","Calculadora de oferta":"Offer calculator","Cómo negociar sin pelear":"How to negotiate without a fight","Frases para decirlo en inglés":"Phrases to say it in English","Ver tu sueldo":"See your pay","Copiar la frase":"Copy the phrase","Copiar":"Copy","Descargar":"Download",
 "Tú nunca pagas por trabajar.":"You never pay to work.","Asesoría en customer service":"Customer service guidance","Prepárate para que te refiramos":"Get ready for a referral","Tu verificación de speaking":"Your speaking verification","Ranking de agentes":"Agent ranking","Nombre completo":"Full name","Ciudad":"City","Correo":"Email","Teléfono / WhatsApp":"Phone / WhatsApp","Años de experiencia":"Years of experience","Disponibilidad":"Availability","Roles que te interesan":"Roles you're interested in","Generar mi paquete":"Create my package","Mejorar mi speaking primero":"Improve my speaking first","Horarios mañaneros":"Morning shifts","Horarios de mañana y tarde":"Morning and afternoon shifts","Horarios nocturnos (graveyard)":"Night shifts (graveyard)","Flexible, cualquier horario":"Flexible, any schedule","Elige tu disponibilidad":"Choose your availability","¿Buscas talentos? Contáctate con nosotros":"Looking for talent? Contact us","Para call centers":"For call centers","Preparar mi vacante":"Prepare my opening","Empresa":"Company","Puesto y nivel":"Role and level","Horario y modalidad":"Schedule and modality","Contacto":"Contact","Escríbenos":"Write to us",
-"Dictado de llamada":"Call dictation","Consejos para escuchar":"Listening tips","Reproducir":"Play","Lento":"Slow","Otra frase":"Another phrase","Revisar":"Check","Todavía no":"Not yet","La sé":"I know it","Cómo escribir el correo":"How to write the email","Revisar mi correo":"Check my email","Sé honesto contigo":"Be honest with yourself","Repetir examen":"Retake the test","Probar mi speaking":"Test my speaking","Temas hechos para tu nivel":"Topics made for your level","Tu siguiente paso":"Your next step","Todos":"All","Tus gustos":"Your interests","Lo que sé de ti":"What I know about you","Lo que te recomiendo ahora":"What I recommend now","Mira esto en inglés":"Watch this in English","Escucha esto esta semana":"Listen to this this week","Antes de grabar la real":"Before you record the real one","El día que grabes la de verdad":"The day you record the real one","Pregunta por pregunta":"Question by question","Respuesta modelo":"Model answer","Qué corregir":"What to fix","Repetición en voz alta":"Say it out loud","En una llamada":"On a call","En la vida real":"In real life","Vocabulario del puesto":"Job vocabulary","Qué pide cada puesto":"What each role asks for","Respuestas completas":"Complete answers","Historias con final":"Stories with an ending","No es el acento. Es esto.":"It isn't the accent. It's this.","Aprender inglés aquí es gratis. Siempre.":"Learning English here is free. Always.","Gratis, completo":"Free, complete","Extras opcionales":"Optional extras","Primeros pasos":"First steps","Te defiendes":"You get by","Conversas de verdad":"You really converse","Listo para trabajar":"Ready to work","Casi nativo":"Almost native","Maestría":"Mastery","Pronunciación":"Pronunciation","Fluidez":"Fluency","Contacto de Practice English":"Practice English contact","Términos y Condiciones":"Terms and Conditions","Lo que sí puedes hacer":"What you can do","Lo que está prohibido":"What isn't allowed","Derechos de autor":"Copyright","Tus datos y tu privacidad":"Your data and privacy","Lo que no prometemos":"What we don't promise","Cómo funciona":"How it works","Qué no hacemos":"What we don't do","Prepara tu vacante":"Prepare your opening","Explorar el banco · Más de 10.000 palabras":"Explore the bank · Over 10,000 words","Banco de vocabulario":"Vocabulary bank","Practicar vocabulario":"Practice vocabulary","Curso completo · gratis":"Full course · free","Banco de vocabulario · gratis":"Vocabulary bank · free","Más de 10.000 palabras en tarjetas":"Over 10,000 words as flashcards","Explorar el banco":"Explore the bank","Temas que se usan mucho":"Topics you will use a lot","Vocabulario: más de 10.000 palabras":"Vocabulary: over 10,000 words","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Toca un nivel y estudia sus palabras en tarjetas.":"Tap a level and study its words as flashcards.","Página":"Page","palabras":"words","Más de 10.000 palabras de A1 a C2":"Over 10,000 words from A1 to C2","Niveles: CEFR-J v1.5 (Tono Laboratory, TUFS) y Octanove C1/C2 (CC BY-SA 4.0). Traducciones: FreeDict / WikDict (CC BY-SA 4.0), revisadas a mano en las más frecuentes. Cada tarjeta suena con una voz distinta.":"Levels: CEFR-J v1.5 (Tono Laboratory, TUFS) and Octanove C1/C2 (CC BY-SA 4.0). Translations: FreeDict / WikDict (CC BY-SA 4.0), hand-checked for the most frequent words. Every card speaks with a different voice."};
-Object.assign(I18N,{"Tu camino":"Your path","Lo que sigue para ti":"What is next for you","Temas útiles destacados":"Useful topics to explore","Para leer y practicar hoy":"Read and practice today","Ver los 38 temas":"See all 38 topics","Leer y practicar":"Read and practice","Elige una habilidad y empieza":"Pick a skill and start","Práctica diaria":"Daily practice","Conversación real":"Real conversation","Responde turno a turno, como en la vida real":"Answer turn by turn, like real life","Escuchar y escribir":"Listen and write","Dictado con voz real, a tu ritmo":"Dictation with a real voice, at your pace","Gramática sin enredos":"Grammar without the tangle","Elige la forma correcta y entiende por qué":"Pick the right form and see why","Palabras con imagen":"Words with pictures","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Escribir rápido":"Type faster","Velocidad y precisión para chat":"Speed and accuracy for chat","Chat y correos":"Chat and email","Mensajes de trabajo que suenan bien":"Work messages that sound right","Qué quieres hacer":"What do you want to do","Adivinar significados":"Guess the meanings","Buscar palabras":"Search words","Nivel de las palabras":"Word level","Seguir practicando":"Keep practicing","Adivina el significado y escúchala":"Guess the meaning and hear it","Adivina significados con imagen":"Guess meanings with pictures","Ajustes":"Settings","Mi perfil":"My profile","Configuración":"Configuration","¿Buscas talentos?":"Looking for talent?","Idioma de la interfaz":"Interface language","Tu código de progreso":"Your progress code","Contacto y términos":"Contact and terms","Sin medir":"Not measured yet","Tu nivel todavía":"Your level so far","Empieza el curso":"Start the course"});
+"Dictado de llamada":"Call dictation","Consejos para escuchar":"Listening tips","Reproducir":"Play","Lento":"Slow","Otra frase":"Another phrase","Revisar":"Check","Todavía no":"Not yet","La sé":"I know it","Cómo escribir el correo":"How to write the email","Revisar mi correo":"Check my email","Sé honesto contigo":"Be honest with yourself","Repetir examen":"Retake the test","Probar mi speaking":"Test my speaking","Temas hechos para tu nivel":"Topics made for your level","Tu siguiente paso":"Your next step","Todos":"All","Tus gustos":"Your interests","Lo que sé de ti":"What I know about you","Lo que te recomiendo ahora":"What I recommend now","Mira esto en inglés":"Watch this in English","Escucha esto esta semana":"Listen to this this week","Antes de grabar la real":"Before you record the real one","El día que grabes la de verdad":"The day you record the real one","Pregunta por pregunta":"Question by question","Respuesta modelo":"Model answer","Qué corregir":"What to fix","Repetición en voz alta":"Say it out loud","En una llamada":"On a call","En la vida real":"In real life","Vocabulario del puesto":"Job vocabulary","Qué pide cada puesto":"What each role asks for","Respuestas completas":"Complete answers","Historias con final":"Stories with an ending","No es el acento. Es esto.":"It isn't the accent. It's this.","Gratis, completo":"Free, complete","Extras opcionales":"Optional extras","Primeros pasos":"First steps","Te defiendes":"You get by","Conversas de verdad":"You really converse","Listo para trabajar":"Ready to work","Casi nativo":"Almost native","Maestría":"Mastery","Pronunciación":"Pronunciation","Fluidez":"Fluency","Contacto de Practice English":"Practice English contact","Términos y Condiciones":"Terms and Conditions","Lo que sí puedes hacer":"What you can do","Lo que está prohibido":"What isn't allowed","Derechos de autor":"Copyright","Tus datos y tu privacidad":"Your data and privacy","Lo que no prometemos":"What we don't promise","Cómo funciona":"How it works","Qué no hacemos":"What we don't do","Prepara tu vacante":"Prepare your opening","Explorar el banco · Más de 10.000 palabras":"Explore the bank · Over 10,000 words","Banco de vocabulario":"Vocabulary bank","Practicar vocabulario":"Practice vocabulary","Curso completo · gratis":"Full course · free","Banco de vocabulario · gratis":"Vocabulary bank · free","Más de 10.000 palabras en tarjetas":"Over 10,000 words as flashcards","Explorar el banco":"Explore the bank","Temas que se usan mucho":"Topics you will use a lot","Vocabulario: más de 10.000 palabras":"Vocabulary: over 10,000 words","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Toca un nivel y estudia sus palabras en tarjetas.":"Tap a level and study its words as flashcards.","Página":"Page","palabras":"words","Más de 10.000 palabras de A1 a C2":"Over 10,000 words from A1 to C2","Niveles: CEFR-J v1.5 (Tono Laboratory, TUFS) y Octanove C1/C2 (CC BY-SA 4.0). Traducciones: FreeDict / WikDict (CC BY-SA 4.0), revisadas a mano en las más frecuentes. Cada tarjeta suena con una voz distinta.":"Levels: CEFR-J v1.5 (Tono Laboratory, TUFS) and Octanove C1/C2 (CC BY-SA 4.0). Translations: FreeDict / WikDict (CC BY-SA 4.0), hand-checked for the most frequent words. Every card speaks with a different voice."};
+Object.assign(I18N,{"Tu camino":"Your path","Lo que sigue para ti":"What is next for you","Temas útiles destacados":"Useful topics to explore","Para leer y practicar hoy":"Read and practice today","Ver los 38 temas":"See all 38 topics","Leer y practicar":"Read and practice","Elige una habilidad y empieza":"Pick a skill and start","Práctica diaria":"Daily practice","Conversación real":"Real conversation","Responde turno a turno, como en la vida real":"Answer turn by turn, like real life","Escuchar y escribir":"Listen and write","Dictado con voz real, a tu ritmo":"Dictation with a real voice, at your pace","Gramática sin enredos":"Grammar without the tangle","Elige la forma correcta y entiende por qué":"Pick the right form and see why","Palabras con imagen":"Words with pictures","Vocabulario con imagen y audio":"Vocabulary with pictures and audio","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Escribir rápido":"Type faster","Velocidad y precisión para chat":"Speed and accuracy for chat","Chat y correos":"Chat and email","Mensajes de trabajo que suenan bien":"Work messages that sound right","Qué quieres hacer":"What do you want to do","Adivinar significados":"Guess the meanings","Buscar palabras":"Search words","Nivel de las palabras":"Word level","Seguir practicando":"Keep practicing","Adivina el significado y escúchala":"Guess the meaning and hear it","Adivina significados con imagen":"Guess meanings with pictures","Ajustes":"Settings","Mi perfil":"My profile","Configuración":"Configuration","¿Buscas talentos?":"Looking for talent?","Idioma de la interfaz":"Interface language","Tu código de progreso":"Your progress code","Contacto y términos":"Contact and terms","Sin medir":"Not measured yet","Tu nivel todavía":"Your level so far","Empieza el curso":"Start the course"});
 S.lang="es";
 function setLang(l){S.lang=l;document.documentElement.lang=l;renderChrome();
  const v=S.view;go(v==="lesson"||v==="studio"?"course":v)}
@@ -2452,27 +2453,31 @@ const _langObs=new MutationObserver(()=>{if(!_langBusy)applyLang()});
 _langObs.observe(document.body,{childList:true,subtree:true});
 
 /* Panel en tres grupos y nada más: Aprender, Call center y Ajustes.
-   Dentro de cada uno viven sus pestañas: los temas sueltos y lo que
-   más cuesta dentro del Curso; listening y tarjetas dentro de
-   Práctica; Para agentes y ¿Buscas talentos? dentro de Call center;
-   Mi nivel y Mi coach dentro de Ajustes. El Repaso de hoy no va en
-   el menú: solo sale en Inicio, y solo si hay datos guardados. */
+   No hay categoría de atajos: cada cosa vive en su grupo. El
+   vocabulario (las tarjetas de palabras) va en Aprender, con su
+   propio botón; los temas sueltos y lo que más cuesta, dentro del
+   Curso; Para agentes y ¿Buscas talentos?, dentro de Call center;
+   Mi nivel, Mi coach y la configuración, dentro de Ajustes, que se
+   reconoce por su engranaje. El Repaso de hoy no va en el menú:
+   solo sale en Inicio, y solo si hay datos guardados. */
 const srsCount=()=>Object.keys(S.ai.srs||{}).length;
 const hasHistory=()=>S.done.size>0||S.xp>0||!!S.level||!!S.speaking||srsCount()>0;
 const NAVGRPS=[
- ["Aprender","book",[["course","Curso A1 a C2","trend"],["practice","Práctica","zap"],["songs","Canciones","music"]]],
+ ["Aprender","book",[["course","Curso A1 a C2","trend"],["vocab","Vocabulario","cards"],["practice","Práctica","zap"],["songs","Canciones","music"]]],
  ["Call center","head",[["interview","Entrevista","mic"],["jobs","Empleo","head"]]],
- ["Ajustes","sliders",[["settings","Mi perfil","user","perfil"],["level","Mi nivel","target"],["coach","Mi coach","cpu"],["settings","Configuración","sliders","config"]]]];
+ ["Ajustes","gear",[["settings","Mi perfil","user","perfil"],["level","Mi nivel","target"],["coach","Mi coach","cpu"],["settings","Configuración","gear","config"]]]];
 let NAVOPEN=null;
 function navActive(v,arg){
  if(v==="settings")return S.view==="settings"&&(S.setTab||"perfil")===arg;
  if(v==="course")return ["course","lesson","learn","hard"].includes(S.view);
  if(v==="jobs")return ["jobs","agents","talent"].includes(S.view);
  if(v==="interview")return S.view==="interview"||S.view==="studio";
+ if(v==="vocab")return S.view==="vocab"||(S.view==="practice"&&S.tab==="flash");
+ if(v==="practice")return S.view==="practice"&&S.tab!=="flash";
  return S.view===v}
 function navBadge(v){return v==="course"?'<span class="bdg">66</span>':v==="songs"?'<span class="bdg">6</span>':v==="level"&&S.level?`<span class="bdg">${S.level}</span>`:""}
 function toggleGrp(i){NAVOPEN=NAVOPEN===i?-1:i;renderChrome()}
-const MOBNAV=[["home","Inicio","home"],["course","Curso","trend"],["practice","Práctica","zap"],["interview","Call center","mic"],["settings","Ajustes","sliders","perfil"]];
+const MOBNAV=[["home","Inicio","home"],["course","Curso","trend"],["vocab","Vocabulario","cards"],["interview","Call center","mic"],["settings","Ajustes","gear","perfil"]];
 /* Pestañas dentro de cada sección: lo que no necesita menú propio
    vive aquí adentro, en la misma página de su sección. */
 const SECTABS={
@@ -2480,7 +2485,7 @@ const SECTABS={
  call:["Call center",[["interview","Entrevista"],["jobs","Empleo"],["agents","Para agentes"],["talent","¿Buscas talentos?"]]],
  ajustes:["Ajustes",[["settings","Mi perfil","perfil"],["level","Mi nivel"],["coach","Mi coach"],["settings","Configuración","config"]]]};
 function secTabs(sec,active){const s=SECTABS[sec];
- return `<nav class="sectabs" aria-label="${s[0]}"><span class="seclab">${s[0]}</span>${s[1].map(t=>`<button class="${active===t[0]+(t[2]?":"+t[2]:"")?"on":""}" onclick="go('${t[0]}'${t[2]?`,'${t[2]}'`:""})">${t[1]}</button>`).join("")}</nav>`}
+ return `<nav class="sectabs" aria-label="${s[0]}"><span class="seclab">${sec==="ajustes"?ic("gear"):""}${s[0]}</span>${s[1].map(t=>`<button class="${active===t[0]+(t[2]?":"+t[2]:"")?"on":""}" onclick="go('${t[0]}'${t[2]?`,'${t[2]}'`:""})">${t[1]}</button>`).join("")}</nav>`}
 function renderChrome(){
  const cur=NAVGRPS.findIndex(g=>g[2].some(n=>navActive(n[0])));
  const open=NAVOPEN===null?(cur>=0?cur:0):NAVOPEN;
@@ -2504,7 +2509,7 @@ function nextStepsBand(exclude){
  const cards=[
   ["course","trend","var(--red)",nxt?(S.done.size?"Sigue el curso":"Empieza el curso"):"Curso completo",nxt?esc(nxt.es)+" · Nivel "+nxt.lvl.n:"A1 a C2, gratis",nxt?`openUnit('${nxt.uid}')`:"go('course')"],
   ["listening","ear","var(--navy)","Escuchar y escribir","Dictado con voz real","goPractice('listening')"],
-  ["flash","cards","var(--navy)","Palabras con imagen","Adivina el significado y escúchala","goBankDeck()"],
+  ["flash","cards","var(--navy)","Vocabulario","Adivina el significado y escúchala","goBankDeck()"],
   ["conv","chat","var(--navy)","Conversación","Habla turno a turno, una decisión por pantalla","goConv(0)"],
   ["songs","music","var(--navy)","Canciones","Seis canciones para aprender cantando","go('songs')"],
   ["interview","mic","var(--navy)","Entrevista","7 preguntas, como la real","go('interview')"]];
@@ -2585,7 +2590,7 @@ function featuredBand(){
 
 let timers=[];
 function go(v,arg){timers.forEach(clearInterval);timers=[];try{speechSynthesis.cancel()}catch(e){} stopAudio();stopRec();
- S.view=v;try{history.replaceState(null,"",v==="talent"?"#talentos":v==="terms"?"#terminos":location.pathname+location.search)}catch(e){} renderChrome();({home:vHome,course:()=>vCourse(arg),jobs:vJobs,coach:vCoach,interview:vInterview,learn:vLearn,hard:()=>vHard(arg),songs:()=>vSongs(arg),lesson:()=>vLesson(arg),review:vReview,agents:()=>vAgents(arg),talent:vTalent,terms:vTerms,practice:vPractice,level:vLevel,settings:()=>vSettings(arg),studio:()=>vStudio(arg)}[v]||vHome)();
+ S.view=v;try{history.replaceState(null,"",v==="talent"?"#talentos":v==="terms"?"#terminos":location.pathname+location.search)}catch(e){} renderChrome();({home:vHome,course:()=>vCourse(arg),jobs:vJobs,coach:vCoach,interview:vInterview,learn:vLearn,hard:()=>vHard(arg),songs:()=>vSongs(arg),lesson:()=>vLesson(arg),review:vReview,agents:()=>vAgents(arg),talent:vTalent,terms:vTerms,practice:vPractice,vocab:()=>{S.tab="flash";vPractice()},level:vLevel,settings:()=>vSettings(arg),studio:()=>vStudio(arg)}[v]||vHome)();
  window.scrollTo({top:0,behavior:"instant"})}
 function goPractice(t){S.tab=t;go("practice")}
 /* Secciones por páginas: se avanza con Anterior/Siguiente o tocando
@@ -2617,7 +2622,7 @@ function showSectionPage(key,n,scroll=true){const st=PG[key];if(!st)return;
  if(scroll)window.scrollTo({top:0,behavior:"smooth"})}
 
 /* ================= inicio ================= */
-const SKILLS=[["listening","Escuchar y escribir","Dictado con voz real","ear","#0a1f44"],["grammar","Gramática sin enredos","Reglas que se notan","pen","#0a1f44"],["flash","Palabras con imagen","Más de 10.000 palabras de A1 a C2","cards","#0a1f44"],["conv","Conversación real","Habla turno a turno","chat","#0a1f44"],["writing","Chat y correos","Escribe como profesional","chat","#0a1f44"],["typing","Escribir rápido","Velocidad para chat","keys","#0a1f44"]];
+const SKILLS=[["listening","Escuchar y escribir","Dictado con voz real","ear","#0a1f44"],["grammar","Gramática sin enredos","Reglas que se notan","pen","#0a1f44"],["flash","Vocabulario","Palabras con imagen: más de 10.000, de A1 a C2","cards","#0a1f44"],["conv","Conversación real","Habla turno a turno","chat","#0a1f44"],["writing","Chat y correos","Escribe como profesional","chat","#0a1f44"],["typing","Escribir rápido","Velocidad para chat","keys","#0a1f44"]];
 const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const UNITS=[];COURSE.forEach(l=>l.units.forEach((u,i)=>{const t=u[0]==="d"?topics.find(x=>x.key===u[1]):null,n=u[0]==="n"?NATIVE[u[1]]:null;
  UNITS.push({uid:l.id+"-"+i,lvl:l,idx:UNITS.length,type:u[0],key:u[1],t,n,title:t?t.key:n.t,es:t?t.es:n.es,d:t?t.d:n.d,slug:t?slugify(t.key):u[1],ph:t?t.ph:n.ph,voc:t?t.voc:n.v})}));
@@ -2658,7 +2663,6 @@ function vHome(){
  $("#app").innerHTML=`<div class="view">
  <section class="hero"><img src="assets/hero.webp" alt="Agente con audífonos atendiendo una llamada, rodeada de mensajes y un calendario">
   <div class="hero-in">
-   <span class="k"><i></i> Aprender es gratis. Siempre.</span>
    <h1>Learn English, <em>step by step.</em></h1>
    <p>10 minutos al día. Gratis.</p>
    <div class="hero-cta"><button class="btn btn-red" onclick="go('course')">${ic("trend")}Empezar el curso A1 a C2</button>
@@ -2684,7 +2688,7 @@ function vHome(){
    <span class="go">Buscar palabras ${ic("arr",16)}</span></button>
  </div>
  ${levelStrip()}
- <div class="skills">${SKILLS.map(s=>`<button class="skill" onclick="goPractice('${s[0]}')"><span class="sic" style="background:${s[4]}">${ic(s[3])}</span><b>${s[1]}</b></button>`).join("")}</div>
+ <div class="skills">${SKILLS.map(s=>`<button class="skill" onclick="${s[0]==="flash"?"go('vocab')":`goPractice('${s[0]}')`}"><span class="sic" style="background:${s[4]}">${ic(s[3])}</span><b>${s[1]}</b></button>`).join("")}</div>
 
  ${vocabHomeBand()}
 
@@ -2721,9 +2725,9 @@ function vocabHomeBand(){const w=wordOfDay();return `
     <button class="btn btn-ghost sm" onclick="goBankWord('${esc(w.en)}')">Verla en el banco</button></div>
   </div>
  </section>`}
-function goBank(lv){PR.f={mode:"explore",lv,deck:[],n:0,known:0,flip:false,q:"",page:0,theme:""};S.tab="flash";go("practice")}
-function goBankDeck(){PR.f={mode:"deck",lv:"all",deck:[],n:0,known:0,flip:false,q:"",page:0,theme:""};S.tab="flash";go("practice")}
-function goBankWord(en){PR.f={mode:"explore",lv:"all",deck:[],n:0,known:0,flip:false,q:en,page:0,theme:""};S.tab="flash";go("practice")}
+function goBank(lv){PR.f={mode:"explore",lv,deck:[],n:0,known:0,flip:false,q:"",page:0,theme:""};S.tab="flash";go("vocab")}
+function goBankDeck(){PR.f={mode:"deck",lv:"all",deck:[],n:0,known:0,flip:false,q:"",page:0,theme:""};S.tab="flash";go("vocab")}
+function goBankWord(en){PR.f={mode:"explore",lv:"all",deck:[],n:0,known:0,flip:false,q:en,page:0,theme:""};S.tab="flash";go("vocab")}
 
 function freeSection(){return `
  <section class="freeband">
@@ -4962,11 +4966,12 @@ function finalReport(){
 /* ================= práctica ================= */
 let PR={};
 function vPractice(){
- const tabs=[["conv","Conversación real","Responde turno a turno, como en la vida real","chat"],["listening","Escuchar y escribir","Dictado con voz real, a tu ritmo","ear"],["grammar","Gramática sin enredos","Elige la forma correcta y entiende por qué","pen"],["flash","Palabras con imagen","Más de 10.000 palabras, de A1 a C2","cards"],["typing","Escribir rápido","Velocidad y precisión para chat","keys"],["writing","Chat y correos","Mensajes de trabajo que suenan bien","chat"]];
+ const tabs=[["conv","Conversación real","Responde turno a turno, como en la vida real","chat"],["listening","Escuchar y escribir","Dictado con voz real, a tu ritmo","ear"],["grammar","Gramática sin enredos","Elige la forma correcta y entiende por qué","pen"],["flash","Vocabulario","Palabras con imagen: más de 10.000, de A1 a C2","cards"],["typing","Escribir rápido","Velocidad y precisión para chat","keys"],["writing","Chat y correos","Mensajes de trabajo que suenan bien","chat"]];
+ const esVocab=S.view==="vocab";
  $("#app").innerHTML=`<div class="view">
- <span class="eyebrow">Práctica diaria</span>
- <h2 class="sec" style="font-size:clamp(30px,4vw,44px)">Elige una habilidad y empieza</h2>
- <p style="color:var(--mut);line-height:1.6;margin-top:10px;max-width:640px;font-size:15px">Una cosa a la vez. Toca una tarjeta y practicas eso; la que está en azul es la que tienes abierta.</p>
+ <span class="eyebrow">${esVocab?"Vocabulario":"Práctica diaria"}</span>
+ <h2 class="sec" style="font-size:clamp(30px,4vw,44px)">${esVocab?"Vocabulario con imagen y audio":"Elige una habilidad y empieza"}</h2>
+ <p style="color:var(--mut);line-height:1.6;margin-top:10px;max-width:640px;font-size:15px">${esVocab?"Aquí está el vocabulario: más de 10.000 palabras de A1 a C2 en tarjetas que giran. Adivina el significado o busca la palabra que quieras.":"Una cosa a la vez. Toca una tarjeta y practicas eso; la que está en azul es la que tienes abierta."}</p>
  <div class="pickgrid" role="group" aria-label="Qué quieres practicar">${tabs.map(t=>`<button class="pickcard ${S.tab===t[0]?"on":""}" aria-pressed="${S.tab===t[0]}" onclick="S.tab='${t[0]}';vPractice()"><span class="pic">${ic(t[3])}</span><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="pmark">${ic("check")}</span></button>`).join("")}</div>
  <div id="pr"></div>${pathBand(S.tab)}</div>`;
  timers.forEach(clearInterval);timers=[];
