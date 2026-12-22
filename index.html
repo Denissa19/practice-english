@@ -10,6 +10,38 @@
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
+<style id="pe-loading-css">
+/* Pantalla de carga: tapa el pie y el contenido a medio dibujar
+   mientras llegan los assets; sale con un fundido suave. */
+#pe-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:linear-gradient(160deg,#122c5c,#0a1f44 70%);color:#fff;font-family:system-ui,sans-serif;transition:opacity .45s ease,visibility .45s}
+#pe-loader.off{opacity:0;visibility:hidden;pointer-events:none}
+#pe-loader .pe-logo{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.5px;animation:pe-rise .6s ease both}
+#pe-loader .pe-logo b{color:#fff}#pe-loader .pe-logo span{color:#ff3b57}#pe-loader .pe-logo i{color:#9db4d8;font-style:normal;font-weight:600}
+#pe-loader .pe-bars{display:flex;align-items:center;gap:6px;height:34px}
+#pe-loader .pe-bars i{width:6px;border-radius:99px;background:#fff;animation:pe-wave 1s ease-in-out infinite}
+#pe-loader .pe-bars i:nth-child(1){height:14px;animation-delay:0s}
+#pe-loader .pe-bars i:nth-child(2){height:26px;animation-delay:.15s;background:#ff3b57}
+#pe-loader .pe-bars i:nth-child(3){height:34px;animation-delay:.3s}
+#pe-loader .pe-bars i:nth-child(4){height:26px;animation-delay:.45s;background:#ff3b57}
+#pe-loader .pe-bars i:nth-child(5){height:14px;animation-delay:.6s}
+#pe-loader .pe-track{width:min(220px,60vw);height:4px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+#pe-loader .pe-track i{display:block;height:100%;width:40%;border-radius:99px;background:#ff3b57;animation:pe-slide 1.2s ease-in-out infinite}
+#pe-loader .pe-msg{font-size:14px;font-weight:600;color:#c7d5ee;letter-spacing:.2px}
+@keyframes pe-wave{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes pe-slide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@keyframes pe-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* El contenido entra con fundido, nunca de golpe ni el pie primero */
+body:not(.pe-ready) .shell,body:not(.pe-ready) .sideback,body:not(.pe-ready) .upbtn{visibility:hidden}
+.shell{transition:opacity .4s ease}
+body:not(.pe-ready) .shell{opacity:0}
+/* Barra fina arriba para cargas y cambios de sección */
+#pe-topbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:9998;background:transparent;opacity:0;transition:opacity .25s;pointer-events:none}
+#pe-topbar i{display:block;height:100%;width:35%;background:#e81c3a;border-radius:0 99px 99px 0;animation:pe-slide 1s ease-in-out infinite}
+#pe-topbar.on{opacity:1}
+#app.pe-enter{animation:pe-enter .32s ease both}
+@keyframes pe-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#pe-loader .pe-bars i,#pe-loader .pe-track i,#pe-topbar i,#app.pe-enter{animation:none}}
+</style>
 <!-- Tipografía original de la web, guardada en la propia página: así
      "Learn English" se ve igual que al inicio también en el enlace
      compartido, sin depender de que cargue Google Fonts. -->
@@ -1911,6 +1943,45 @@ html,body{overflow-x:hidden}
 </style>
 </head>
 <body>
+<div id="pe-loader" role="status" aria-live="polite">
+ <div class="pe-logo"><b>Practice</b><span>English</span><i>.com</i></div>
+ <div class="pe-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="pe-track" aria-hidden="true"><i></i></div>
+ <div class="pe-msg" id="pe-msg">Cargando…</div>
+</div>
+<div id="pe-topbar" aria-hidden="true"><i></i></div>
+<script>
+(function(){
+ var en=false;try{en=localStorage.getItem("pe-lang")==="en"}catch(e){}
+ if(en)document.getElementById("pe-msg").textContent="Loading…";
+ var bar=document.getElementById("pe-topbar"),pending=0,showT=0;
+ function barOn(){clearTimeout(showT);showT=setTimeout(function(){bar.classList.add("on")},220)}
+ function barOff(){clearTimeout(showT);bar.classList.remove("on")}
+ window.PELoading={
+  done:function(){requestAnimationFrame(function(){requestAnimationFrame(function(){
+   document.body.classList.add("pe-ready");
+   var l=document.getElementById("pe-loader");if(l)l.classList.add("off");
+   setTimeout(function(){if(l&&l.parentNode)l.parentNode.removeChild(l)},600);
+  })})},
+  bar:function(on){if(on)barOn();else barOff()}
+ };
+ /* Si algo falla cargando, nunca dejar la pantalla pegada */
+ setTimeout(function(){if(!document.body.classList.contains("pe-ready"))window.PELoading.done()},15000);
+ /* Barra fina mientras haya peticiones en curso */
+ if(window.fetch){var _f=window.fetch;window.fetch=function(){pending++;barOn();
+  return _f.apply(this,arguments).then(function(r){if(--pending<=0){pending=0;barOff()}return r},
+   function(e){if(--pending<=0){pending=0;barOff()}throw e});};}
+ /* Cambios de sección: fundido suave + barra breve, sin salto brusco */
+ var NAV={go:1,navGo:1,goLessonTopic:1,goBank:1,goBankDeck:1,goTranslator:1,openUnit:1,openUnitVideo:1,goConv:1,goPractice:1,goLearnCat:1,goSongPage:1,showSectionPage:1,bankOpenWord:1,setLang:1};
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-act]");if(!b||!NAV[b.dataset.act])return;
+  bar.classList.add("on");setTimeout(barOff,500);
+  requestAnimationFrame(function(){var app=document.getElementById("app");if(!app)return;
+   app.classList.remove("pe-enter");void app.offsetWidth;app.classList.add("pe-enter");
+   setTimeout(function(){app.classList.remove("pe-enter")},360);});
+ },true);
+})();
+</script>
 <div class="shell">
  <aside class="side" id="side"></aside>
  <main><div class="wrap">
@@ -9023,7 +9094,7 @@ const _whovObs=new MutationObserver(()=>{
 });
 _whovObs.observe($("#app"),{childList:true,subtree:true});
 
-renderChrome();if(location.hash==="#talentos"){S.view="talent";renderChrome();vTalent()}else if(location.hash==="#terminos"){S.view="terms";renderChrome();vTerms()}else vHome();applyLang();whovScan();initAuth();
+renderChrome();if(location.hash==="#talentos"){S.view="talent";renderChrome();vTalent()}else if(location.hash==="#terminos"){S.view="terms";renderChrome();vTerms()}else vHome();applyLang();whovScan();if(window.PELoading)PELoading.done();initAuth();
 </script>
 </body>
 </html>
