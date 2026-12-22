@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>document.documentElement.dataset.theme="light"</script>
 <link rel="icon" href="data:,">
@@ -1857,30 +1857,52 @@ input,textarea,select,.search input,textarea.ans,textarea.light,input.light,sele
 img,picture,.wart,.wart svg,.wart img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 }
-/* Imagen oculta hasta pasar el cursor (pedido de Denis): en el
-   buscador (sugerencias, «Prueba con» y la foto grande del
-   resultado) y en las listas de palabras de cada sección o
-   unidad, se muestra solo la palabra con un «?» donde va la foto;
-   la foto aparece al pasar el cursor por encima, para adivinarla
-   antes de verla. En táctil se revela al presionar, y con teclado
-   al enfocar o al bajar a la sugerencia marcada. La ficha de
-   vocabulario (.worddetail), las portadas, el quiz y la palabra
-   del día no cambian: el resultado del buscador se distingue por
-   vivir dentro de #trres. */
-.learngrid .wordcard .wart,.bankgrid .wordcard .wart,.vgrid .wordcard .wart,.trsugg .wart,.trtry .wart,#trres .trhead .wart{position:relative;overflow:hidden}
-.learngrid .wordcard .wart::after,.bankgrid .wordcard .wart::after,.vgrid .wordcard .wart::after,.trsugg .wart::after,.trtry .wart::after,#trres .trhead .wart::after{content:"?";position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:#e9edf4;color:#9fb0cc;font-family:var(--disp);font-size:34px;font-weight:800;pointer-events:none;transition:opacity .25s ease}
+/* Imagen oculta hasta pasar el cursor (pedido de Denis): solo en
+   el buscador (sugerencias, «Prueba con» y la foto grande del
+   resultado) y en el vocabulario de las lecciones (.vgrid), se
+   muestra la palabra con un «?» donde va la foto; la foto aparece
+   al pasar el cursor por encima, para adivinarla antes de verla.
+   En táctil se revela al presionar, y con teclado al enfocar o al
+   bajar a la sugerencia marcada. La página de Vocabulario
+   (.bankgrid y .learngrid) muestra la foto visible sin «?», como
+   estaba en el espacio de Carlos (corrección de Denis, 22 dic).
+   La ficha de vocabulario (.worddetail), las portadas, el quiz y
+   la palabra del día no cambian: el resultado del buscador se
+   distingue por vivir dentro de #trres. */
+.vgrid .wordcard .wart,.trsugg .wart,.trtry .wart,#trres .trhead .wart{position:relative;overflow:hidden}
+.vgrid .wordcard .wart::after,.trsugg .wart::after,.trtry .wart::after,#trres .trhead .wart::after{content:"?";position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:#e9edf4;color:#9fb0cc;font-family:var(--disp);font-size:34px;font-weight:800;pointer-events:none;transition:opacity .25s ease}
 .trsugg .wart::after{font-size:22px}
 .trtry .wart::after{font-size:30px}
 #trres .trhead .wart::after{font-size:54px}
-.learngrid .wordcard:hover .wart::after,.bankgrid .wordcard:hover .wart::after,.vgrid .wordcard:hover .wart::after,
-.learngrid .wordcard:focus-within .wart::after,.bankgrid .wordcard:focus-within .wart::after,.vgrid .wordcard:focus-within .wart::after,
-.learngrid .wordcard:active .wart::after,.bankgrid .wordcard:active .wart::after,.vgrid .wordcard:active .wart::after,
+.vgrid .wordcard:hover .wart::after,.vgrid .wordcard:focus-within .wart::after,.vgrid .wordcard:active .wart::after,
 .trsugg button:hover .wart::after,.trsugg button:focus-visible .wart::after,.trsugg button:focus-within .wart::after,.trsugg button.sel .wart::after,.trsugg button:active .wart::after,
 .trtry button:hover .wart::after,.trtry button:focus-visible .wart::after,.trtry button:focus-within .wart::after,.trtry button:active .wart::after,
 #trres .trhead:hover .wart::after,#trres .trhead:focus-within .wart::after,#trres .trhead:active .wart::after{opacity:0}
 .learngrid .wordcard .wlv,.bankgrid .wordcard .wlv,.vgrid .wordcard .wlv{z-index:2}
-html[data-theme="dark"] .learngrid .wordcard .wart::after,html[data-theme="dark"] .bankgrid .wordcard .wart::after,html[data-theme="dark"] .vgrid .wordcard .wart::after,html[data-theme="dark"] .trsugg .wart::after,html[data-theme="dark"] .trtry .wart::after,html[data-theme="dark"] #trres .trhead .wart::after{background:#16294f;color:#5f7bab}
-@media(prefers-reduced-motion:reduce){.learngrid .wordcard .wart::after,.bankgrid .wordcard .wart::after,.vgrid .wordcard .wart::after,.trsugg .wart::after,.trtry .wart::after,#trres .trhead .wart::after{transition:none}}
+html[data-theme="dark"] .vgrid .wordcard .wart::after,html[data-theme="dark"] .trsugg .wart::after,html[data-theme="dark"] .trtry .wart::after,html[data-theme="dark"] #trres .trhead .wart::after{background:#16294f;color:#5f7bab}
+@media(prefers-reduced-motion:reduce){.vgrid .wordcard .wart::after,.trsugg .wart::after,.trtry .wart::after,#trres .trhead .wart::after{transition:none}}
+
+/* Ajuste móvil 22 dic: varias plataformas */
+html,body{overflow-x:hidden}
+@media(max-width:840px){
+ input,textarea,select{font-size:16px!important}
+ .menubtn,.sideclose{width:44px;height:44px}
+ .navgrp .navbtn{min-height:44px}
+ .hero-in{padding:150px 20px 26px}
+ .hero-stats{flex-wrap:wrap;gap:14px 0}
+ .hero-stats div{flex:1 1 33%}
+ .hero-cta .btn{flex:1 1 100%}
+ .search{min-width:0}
+ .btn{white-space:normal;text-align:center}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:420px){
+ main{padding-left:12px;padding-right:12px}
+ .hero-in{padding-top:120px}
+ .skills{grid-template-columns:1fr 1fr;gap:9px}
+ .featcard .wart{width:82px}
+ .mobtop{gap:8px}.mobxp{display:none}
+}
 </style>
 </head>
 <body>
