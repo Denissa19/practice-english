@@ -633,6 +633,16 @@ span.ucheck:hover{border-color:var(--line);color:var(--mut)}
 .lessonvideo .lvhead .pill{margin-left:auto;flex:none}
 .lessonvideo video{display:block;width:100%;aspect-ratio:16/9;background:#f3efe4}
 @media(max-width:640px){.lessonvideo .lvhead{padding:14px 16px}.lessonvideo .lvhead .pill{margin-left:0}}
+.introbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:800px;margin:18px auto 0;padding:14px 18px;border-radius:18px;background:linear-gradient(140deg,#162f63,#0a1f44 78%);color:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.introbar .ibtx{flex:1;min-width:200px}
+.introbar b{font-family:var(--disp);font-size:15px;display:block}
+.introbar p{color:#c6cad1;font-size:13px;line-height:1.5;margin-top:2px}
+.introbar .ibstatus{color:#2ee6a8;font-size:12px;font-weight:700;margin-top:4px;min-height:15px}
+.introbar .btn{flex:none}
+.introbar .ibplay.attn{animation:ibpulse 1.2s ease-in-out 3}
+@keyframes ibpulse{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.introbar .ibplay.attn{animation:none}}
+@media(max-width:640px){.introbar{padding:12px 14px}.introbar .ibtx{min-width:150px}}
 .freeband{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:clamp(22px,3.5vw,38px)}
 .freepill{display:inline-flex;gap:7px;align-items:center;background:#e7f8f1;color:#065f46;font-size:11px;font-weight:800;letter-spacing:.13em;padding:7px 14px;border-radius:99px;margin-bottom:14px}
 .freehead p{color:var(--mut);line-height:1.65;max-width:700px;margin-top:10px;font-size:14.5px}
@@ -2077,6 +2087,7 @@ window.PEAssetFile=function(base){
  if(m=/^vocab-t4-audio-(\d+)\.mp3$/.exec(base))return "assets/embedded-"+(14+ +m[1])+".js";
  if(m=/^vocab-fem1-audio-(\d+)\.mp3$/.exec(base))return "assets/embedded-"+(24+ +m[1])+".js";
  if(base==="vocab-500-audio-0.mp3")return "assets/embedded-1.js";
+ if(m=/^intro-(a1|a2)-(\d+)\.mp3$/.exec(base)){var ix=(m[1]==="a1"?+m[2]-1:13+ +m[2]);return "assets/embedded-"+(28+Math.floor(ix/3))+".js"}
  return null};
 window._peAssetLoads={};
 window.PELoadAsset=function(base,cb){
@@ -2085,7 +2096,7 @@ window.PELoadAsset=function(base,cb){
  if(window._peAssetLoads[src]){window._peAssetLoads[src].push([base,cb]);return}
  window._peAssetLoads[src]=[[base,cb]];
  var sc=document.createElement("script");sc.async=true;
- sc.src=src+"?v="+(+src.match(/embedded-(\d+)\.js/)[1]>=24?"20261222-fem1":"20261222-lazy");
+ sc.src=src+"?v="+(+src.match(/embedded-(\d+)\.js/)[1]>=28?"20261222-intros":+src.match(/embedded-(\d+)\.js/)[1]>=24?"20261222-fem1":"20261222-lazy");
  sc.onload=sc.onerror=function(){var q=window._peAssetLoads[src]||[];delete window._peAssetLoads[src];
   q.forEach(function(pair){pair[1]&&pair[1](!!window.EMBEDDED_ASSETS[pair[0]])})};
  document.head.appendChild(sc)};
@@ -3524,6 +3535,7 @@ function hidePause(){
  if(p.aria===null)p.btn.removeAttribute("aria-label");else p.btn.setAttribute("aria-label",p.aria);
 }
 function stopAudio(){
+ if(typeof stopIntro==="function")stopIntro();
  if(_seq&&_seq.timer)clearTimeout(_seq.timer);
  _seq=null;
  if(_audio){_audio.onended=null;_audio.onerror=null;_audio.pause();_audio=null}
@@ -4136,6 +4148,75 @@ const LESSON_VIDEOS={
  label:"Video de la lección El abecedario: las 26 letras en inglés con su pronunciación"}
 };
 const lessonVideo=u=>u?LESSON_VIDEOS[u.key]||null:null;
+/* Intros de audio A1/A2 (25): suenan al abrir el tema, antes del
+   video/contenido. Clave = lección real (unidad o tema). Temas sin
+   lección propia van en la más cercana y suenan en cola con Saltar:
+   WH Questions en Do/Does, Can en There is/are, Superlatives con
+   Comparatives, Past Continuous en Tenses, Should/Must en modals,
+   Listening Last Weekend en Daily routines. Packs embedded-28..36,
+   solo bajo demanda: no bloquean loading ni se precargan. */
+const LESSON_INTROS={
+ "be":[["intro-a1-01.mp3","To Be"]],
+ "Letters":[["intro-a1-02.mp3","Alphabet"]],
+ "numbers":[["intro-a1-03.mp3","Numbers"]],
+ "How are you":[["intro-a1-04.mp3","Greetings"]],
+ "Nouns":[["intro-a1-05.mp3","Nouns"]],
+ "articles":[["intro-a1-06.mp3","Articles"]],
+ "Pronouns":[["intro-a1-07.mp3","Pronouns"]],
+ "present-simple":[["intro-a1-08.mp3","Present Simple"]],
+ "Do/Does":[["intro-a1-09.mp3","Do / Does Questions"],["intro-a1-12.mp3","WH Questions"]],
+ "there-can":[["intro-a1-10.mp3","There is / There are"],["intro-a1-11.mp3","Can / Can't"]],
+ "Family":[["intro-a1-13.mp3","Home, Food and Family"]],
+ "Daily routines":[["intro-a1-14.mp3","Listening: My Routine"],["intro-a2-11.mp3","Listening: Last Weekend"]],
+ "past-simple":[["intro-a2-01.mp3","Past Simple Regular"],["intro-a2-02.mp3","Past Simple Irregular"]],
+ "Tenses":[["intro-a2-03.mp3","Past Continuous"]],
+ "Comparatives and Superlatives":[["intro-a2-04.mp3","Comparatives"],["intro-a2-05.mp3","Superlatives"]],
+ "future":[["intro-a2-06.mp3","Will vs Going To"]],
+ "Prepositions":[["intro-a2-07.mp3","Prepositions of Place and Time"]],
+ "Countable/Uncountable nouns":[["intro-a2-08.mp3","Countable and Uncountable"]],
+ "modals":[["intro-a2-09.mp3","Should, Must and Have To"]],
+ "Giving directions":[["intro-a2-10.mp3","Directions, Shopping and Cafe"]]};
+let _introAudio=null,_introQueue=[],_introKey=null,_introToken=0;
+const introTx=(es,en)=>S.lang==="en"?en:es;
+function introHtml(key){
+ const list=key?LESSON_INTROS[key]:null;if(!list||!list.length)return "";
+ return `<div class="introbar" id="introbar">
+  <span class="vplay" style="width:42px;height:42px;border-style:solid;flex:none">${ic("vol",19)}</span>
+  <div class="ibtx"><b>${introTx("Intro del tema","Topic intro")}: ${esc(list.map(x=>x[1]).join(" · "))}</b>
+   <p>${introTx("Da click al contenido de abajo para conocer más","Click the content below to learn more")}</p>
+   <div class="ibstatus" id="intro-status" role="status"></div></div>
+  <button class="btn btn-red sm ibplay" id="intro-play" data-act="playIntro" data-a0="s:${esc(key)}">${ic("play",14)}${introTx("Reproducir intro","Play intro")}</button>
+  <button class="btn btn-ghost sm" id="intro-skip" data-act="skipIntro" hidden>${introTx("Saltar","Skip")}</button>
+ </div>`}
+function introStatus(t,attn){const el=document.getElementById("intro-status");if(el)el.textContent=t||"";
+ const b=document.getElementById("intro-play");if(b)b.classList.toggle("attn",!!attn);
+ const sk=document.getElementById("intro-skip");if(sk)sk.hidden=!(_introAudio||_introQueue.length)}
+function stopIntro(){_introToken++;_introQueue=[];_introKey=null;
+ if(_introAudio){_introAudio.onended=null;_introAudio.onerror=null;_introAudio.pause();_introAudio=null}}
+function playIntro(key){const list=LESSON_INTROS[key];if(!list||!list.length)return;
+ stopAudio();_introKey=key;_introQueue=list.slice();introNext()}
+function skipIntro(){if(_introAudio){_introAudio.onended=null;_introAudio.pause();_introAudio=null}introNext()}
+function introNext(){
+ const item=_introQueue.shift();
+ if(!item){_introAudio=null;_introKey=null;introStatus("");return}
+ const token=++_introToken;
+ introStatus(introTx("Cargando intro…","Loading intro…"));
+ const start=src=>{if(token!==_introToken)return;
+  const a=new Audio(src);_introAudio=a;
+  a.onended=()=>{if(token===_introToken){_introAudio=null;introNext()}};
+  a.onerror=()=>{if(token===_introToken){_introAudio=null;introStatus(introTx("No cargó. Toca Reproducir intro.","It did not load. Tap Play intro."),true)}};
+  introStatus(introTx("Sonando: ","Playing: ")+item[1]);
+  const pr=a.play();
+  if(pr&&pr.catch)pr.catch(()=>{if(token===_introToken){_introAudio=null;
+   _introQueue.unshift(item);
+   introStatus(introTx("Toca Reproducir intro para escucharla.","Tap Play intro to listen."),true)}})};
+ if(window.EMBEDDED_ASSETS&&window.EMBEDDED_ASSETS[item[0]])start(window.EMBEDDED_ASSETS[item[0]]);
+ else if(window.PELoadAsset)window.PELoadAsset(item[0],ok=>{if(token!==_introToken)return;
+  if(ok&&window.EMBEDDED_ASSETS[item[0]])start(window.EMBEDDED_ASSETS[item[0]]);
+  else introStatus(introTx("No cargó. Toca Reproducir intro.","It did not load. Tap Play intro."),true)});
+ else introStatus(introTx("Toca Reproducir intro para escucharla.","Tap Play intro to listen."),true)}
+function autoIntro(key){if(!key||!LESSON_INTROS[key])return;
+ setTimeout(()=>{if(document.getElementById("introbar")&&_introKey!==key)playIntro(key)},80)}
 /* Tocar Video en la lista abre la lección ya puesta en el video, y si
    el video existe empieza a sonar. Nadie tiene que bajar a buscarlo. */
 function openUnitVideo(uid){openUnit(uid);setTimeout(()=>{const el=document.getElementById("lesson-video");if(!el)return;
@@ -5737,10 +5818,12 @@ function lessonShell(o){
  <section class="lessonhero compact" style="background:${o.g}">
   <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:12px">${o.chips}</div>
   <h1>${esc(o.title)}</h1><p><b>${esc(o.es)}</b></p></section>
+ ${introHtml(o.introKey)}
  ${videoHtml(o.u)}
  <div class="player" id="player"></div>
  ${o.below||""}</div>`;
  startPlayer(o.steps,o.errKey);
+ autoIntro(o.introKey);
 }
 const lessonChips=(cat,lv)=>`<span class="pill" style="background:rgba(255,255,255,.2);color:#fff">${cat}</span>
  <span class="pill" style="background:#fff;color:var(--navy)">Nivel ${lv}</span>
@@ -5755,7 +5838,7 @@ function vLesson(i){
  lessonShell({
   back:ctx?`go('course','${ctx.lvl.id}')`:"go('learn')",
   backLabel:ctx?"Curso · Nivel "+ctx.lvl.n:"Temas sueltos",
-  g:c.g,chips:lessonChips(c.n,u?u.lvl.n:t.lv),title:t.key,es:t.es,d:t.d,u,
+  g:c.g,chips:lessonChips(c.n,u?u.lvl.n:t.lv),title:t.key,es:t.es,d:t.d,u,introKey:t.key,
   steps:lessonSteps(unit,ex[0],null,ex[1],actions),errKey:t.es,
   below:ctx?`<div style="max-width:800px;margin:18px auto 0">${courseBar(ctx)}</div>`:""
  });
@@ -5765,7 +5848,7 @@ function vNative(u){const n=u.n;
   <button class="btn btn-ghost" data-act="openUnit" data-a0="s:${u.uid}">${ic("refresh",15)}Repetir la lección</button>`;
  lessonShell({
   back:`go('course','${u.lvl.id}')`,backLabel:"Curso · Nivel "+u.lvl.n,
-  g:u.lvl.g,chips:lessonChips("Gramática y uso",u.lvl.n),title:n.t,es:n.es,d:n.d,u,
+  g:u.lvl.g,chips:lessonChips("Gramática y uso",u.lvl.n),title:n.t,es:n.es,d:n.d,u,introKey:u.key,
   steps:lessonSteps(u,n.r,n.q,n.task,actions),errKey:u.es,
   below:`<div style="max-width:800px;margin:18px auto 0">${courseBar(u)}</div>`
  });
@@ -5949,10 +6032,12 @@ function vBe(u){
    <span class="pill" style="background:rgba(255,255,255,.2);color:#fff">Video · pasos cortos · audio propio</span></div>
   <h1>I am · you are · she is</h1>
   <p><b>El verbo to be.</b> Tres bloques, un ejercicio en cada uno y tu presentación al final.</p></section>
+ ${introHtml(u.key)}
  ${videoHtml(u)}
  <div class="player" id="player"></div>
  <div style="max-width:800px;margin:18px auto 0">${courseBar(u)}</div></div>`;
  startPlayer(beSteps(u),"El verbo to be");
+ autoIntro(u.key);
 }
 /* ================= coach interno: aprende en tu navegador ================= */
 function track(kind,key,ok){const a=S.ai;a.events++;
