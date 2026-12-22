@@ -3875,16 +3875,21 @@ function navActive(v,arg){
    entrar era incómodo. Igual en escritorio y en el menú lateral
    desplegable del teléfono, que tampoco se cierra al elegir una
    subsección (se cierra con la X, tocando fuera o con Escape).
-   NAVOPEN null = se abre sola la sección donde estás; -1 = la
-   cerraste a mano tocando su nombre. */
+   NAVOPEN null = se abre sola la sección donde estás. Al tocar
+   a mano pasa a lista de secciones abiertas, máximo 2 a la vez:
+   abrir una tercera cierra la que se abrió primero. */
 let NAVOPEN=null,SIDEOPEN=false;
 function navGrpOpen(i){const has=NAVGRPS[i][2].some(n=>navActive(n[0],n[3]))
   ||(i===0&&["course","lesson","hard","learn","vocab","practice","songs"].includes(S.view));
- return NAVOPEN===null?has:NAVOPEN===i}
-function toggleNavGrp(i){NAVOPEN=navGrpOpen(i)?-1:i;
+ return NAVOPEN===null?has:NAVOPEN.includes(i)}
+function toggleNavGrp(i){
+ let open=NAVOPEN===null?NAVGRPS.map((_,idx)=>idx).filter(idx=>navGrpOpen(idx)):[...NAVOPEN];
+ if(open.includes(i))open=open.filter(x=>x!==i);
+ else{open.push(i);while(open.length>2)open.shift()}
+ NAVOPEN=open;
  const grps=document.querySelectorAll(".navgrp");
  if(!grps.length){renderChrome();return}
- grps.forEach((el,idx)=>{const open=NAVOPEN===idx;
+ grps.forEach((el,idx)=>{const open=NAVOPEN.includes(idx);
   el.classList.toggle("open",open);
   const w=el.querySelector(".gsubwrap");if(w)w.classList.toggle("open",open);
   const h=el.querySelector(".navgrphead");
