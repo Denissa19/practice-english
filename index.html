@@ -1530,21 +1530,29 @@ html[data-theme="dark"] .qpair b{color:#f3f4f6}
 .learnhead h2{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--navy);line-height:1.12;margin-top:6px}
 .learnhead p{color:var(--mut);font-size:14px;line-height:1.55;margin-top:7px}
 .learnstage .prog i{background:var(--red)}
-/* Cuadrícula de palabras: tarjetas pequeñas en varias columnas y
-   filas (10 por tanda), no una sola fila de tarjetas grandes. */
-.learngrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+/* Cuadrícula de palabras: tarjetas pequeñas, 7 por fila en
+   escritorio y todas las filas que hagan falta. En la cuadrícula solo
+   va foto, palabra, audio y traducción corta; la descripción, la
+   frase y las sugerencias salen al tocar la palabra, en su ficha. */
+.learngrid{display:grid;grid-template-columns:repeat(9,1fr);gap:9px}
 .learnfoot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 .learnhint{text-align:center;color:var(--mut);font-size:13px;line-height:1.55;margin:14px auto 0;max-width:560px}
 .bankgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-@media(max-width:1180px){.learngrid{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:860px){.learngrid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.bankgrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px}.learngrid{grid-template-columns:repeat(2,1fr);gap:10px}}
+@media(max-width:1240px){.learngrid{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:1080px){.learngrid{grid-template-columns:repeat(7,1fr)}}
+@media(max-width:980px){.learngrid{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:880px){.learngrid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:840px){.learngrid{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:620px){.learngrid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:560px){.bankgrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px}}
+@media(max-width:500px){.learngrid{grid-template-columns:repeat(4,1fr);gap:8px}}
+@media(max-width:400px){.learngrid{grid-template-columns:repeat(3,1fr);gap:8px}}
 .bankgrid .wordcard,.learngrid .wordcard{border:1px solid #e6e9f0;border-radius:18px;box-shadow:0 1px 2px rgba(10,31,68,.05),0 14px 28px -20px rgba(10,31,68,.38);transition:transform .24s cubic-bezier(.25,.8,.35,1),box-shadow .24s cubic-bezier(.25,.8,.35,1),border-color .24s cubic-bezier(.25,.8,.35,1)}
 .bankgrid .wordcard:hover,.learngrid .wordcard:hover{transform:translateY(-3px);border-color:#c9d3e6;box-shadow:0 2px 4px rgba(10,31,68,.06),0 22px 38px -20px rgba(10,31,68,.42)}
 .bankgrid .wordcard .wart,.learngrid .wordcard .wart{border-bottom:1px solid #eef1f6}
 .bankgrid .wordcard .wlv,.learngrid .wordcard .wlv{top:9px;left:9px;background:rgba(255,255,255,.94);color:var(--navy);font-size:10px;letter-spacing:.08em;padding:3px 9px;box-shadow:0 2px 8px rgba(10,31,68,.18)}
 .bankgrid .wordcard .wrow{padding:9px 11px 0;gap:6px;align-items:flex-start}
-.bankgrid .wordcard .wrow b,.learngrid .wordcard .wrow b{overflow-wrap:normal;word-break:keep-all;hyphens:none;line-height:1.18}
+.bankgrid .wordcard .wrow b{overflow-wrap:normal;word-break:keep-all;hyphens:none;line-height:1.18}
 .bankgrid .wordcard .wrow b{font-size:15px}
 .bankgrid .wordcard .wrow b.wlong{font-size:13px}
 .bankgrid .wsay,.learngrid .wsay{background:var(--navy);color:#fff;box-shadow:0 6px 14px -6px rgba(10,31,68,.55)}
@@ -1553,34 +1561,38 @@ html[data-theme="dark"] .qpair b{color:#f3f4f6}
 .bankgrid .wsay .ic{width:14px;height:14px}
 .bankgrid .wtrans{margin:3px 11px 10px;font-size:12.5px}
 .bankgrid .wordcard .wes{margin:0 11px 11px;font-size:13.5px}
-.learncard .wart{aspect-ratio:16/10}
-.learncard .wrow{padding:10px 12px 0;gap:7px;align-items:flex-start}
-.learncard .wrow b{font-size:17px;letter-spacing:-.01em}
-.learncard .wrow b.wlong{font-size:14.5px}
-.learncard .wsay{width:32px;height:32px;margin-left:auto}
-.learncard .wsay .ic{width:16px;height:16px}
-.lspell{color:var(--mut);font-weight:700;font-size:11px;letter-spacing:.14em;margin:3px 12px 0}
-.learncard .wes{margin:8px 12px 0;padding-top:8px;border-top:1px solid #eef1f6;font-size:15px;color:var(--red2)}
-.lex,.ldesc{margin:7px 12px 0;font-size:12.5px;line-height:1.45;color:var(--mut)}
-.learncard .lex{padding:9px 10px;border-radius:12px;background:#f5f6f8}
-.learncard .lex .en{font-size:12.5px;line-height:1.4}
+.learngrid .wordcard{border-radius:14px}
+.learngrid .wordcard .wlv{top:7px;left:7px;font-size:9px;padding:2px 7px}
+.learncard .lopen{display:block;width:100%;padding:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.learncard .lopen:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+.learncard .wart{aspect-ratio:3/2}
+.lword{display:block;padding:7px 9px 0;font-family:var(--disp);font-size:13.5px;font-weight:800;line-height:1.18;color:var(--navy);word-break:keep-all;overflow-wrap:anywhere}
+.lword.wlong{font-size:11.5px}
+.learncard .wes{margin:2px 9px 9px;padding:0;border:0;font-family:inherit;font-size:12px;font-weight:700;line-height:1.3;color:var(--red2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.learncard .wsay.labsay{position:absolute;top:7px;right:7px;z-index:2;width:28px;height:28px;box-shadow:0 4px 12px -4px rgba(10,31,68,.6)}
+.learncard .wsay .ic{width:14px;height:14px}
+/* Ficha de la palabra (al tocarla en la lista): misma ficha que
+   abría «market» en el traductor, con descripción, frase con la
+   palabra resaltada, deletreo, lento y palabras parecidas. */
+.vsearchrow{position:sticky;top:8px;z-index:40;display:flex;justify-content:flex-end;margin-bottom:14px}
+.vsearchrow .vsearch{width:min(400px,100%)}
+.worddetail{margin-top:14px}
+.worddetail .trhead .wart{width:min(340px,100%)}
+.trspell{color:var(--mut);font-weight:700;font-size:14px;margin-top:6px;letter-spacing:.14em}
+.lex{margin:7px 12px 0;font-size:12.5px;line-height:1.45;color:var(--mut)}
 .lex .lexlab{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:3px}
 .lex b{display:block;color:var(--navy);font-size:12.5px;line-height:1.4}
 .lex small{display:block;margin-top:2px;font-size:12px}
-.lrow{display:flex;gap:6px;flex-wrap:wrap;margin:auto 12px 12px;padding-top:10px}
-.lslow{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-weight:800;font-size:12px;min-height:32px;transition:.22s cubic-bezier(.25,.8,.35,1)}
-.lslow:hover{border-color:var(--navy);transform:translateY(-1px)}
-.lslow .ic{color:var(--red)}
 .catcard{box-shadow:0 1px 2px rgba(10,31,68,.05),0 12px 24px -20px rgba(10,31,68,.35)}
 .catcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(10,31,68,.06),0 18px 32px -20px rgba(10,31,68,.4)}
 @media(prefers-reduced-motion:reduce){.bankgrid .wordcard,.learngrid .wordcard,.catcard{transition:none}.bankgrid .wordcard:hover,.learngrid .wordcard:hover,.catcard:hover{transform:none}}
 html[data-theme="dark"] .learnhead h2{color:#f3f4f6}
 html[data-theme="dark"] .bankgrid .wordcard,html[data-theme="dark"] .learngrid .wordcard{border-color:var(--line)}
 html[data-theme="dark"] .bankgrid .wordcard .wart,html[data-theme="dark"] .learngrid .wordcard .wart{border-bottom-color:var(--line)}
-html[data-theme="dark"] .learncard .wes{border-top-color:var(--line);color:#ff8fa0}
+html[data-theme="dark"] .learncard .wes{color:#ff8fa0}
+html[data-theme="dark"] .lword{color:#f3f4f6}
 html[data-theme="dark"] .lex b{color:#dbe7ff}
 html[data-theme="dark"] .lex .lexlab{color:#ff8fa0}
-html[data-theme="dark"] .lslow{background:#12244a;border-color:var(--line);color:#dbe7ff}
 html[data-theme="dark"] .veyebrow{color:#ff8fa0}
 /* ===== Vocabulario como listas (estructura adaptada, diseño propio) =====
    Resumen honesto, meta diaria, listas destacadas por trabajo, por
@@ -1669,6 +1681,61 @@ button:not(:disabled):not(.upbtn):active,a.btn:active{transform:scale(.97)}
 button.lvlistcard:not(:disabled):active,button.listcard:not(:disabled):active,button.catcard:not(:disabled):active,button.pickcard:not(:disabled):active,button.path:not(:disabled):active,button.role:not(:disabled):active,button.topic:not(:disabled):active,button.hardcard:not(:disabled):active,button.songcard:not(:disabled):active,button.featcard:not(:disabled):active,button.todaycard:not(:disabled):active,button.pathcard:not(:disabled):active,button.trtool:not(:disabled):active,button.interest:not(:disabled):active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){button:not(:disabled):active,a.btn:active{transform:none}}
 
+
+/* ===== Vocabulario limpio, como el ejemplo que trajo Denis =====
+   Tarjeta clara con la foto dentro de un marco blanco redondeado,
+   la palabra en minúscula, la traducción pequeña en gris y el
+   botón circular de reproducir abajo a la derecha, en nuestro
+   rojo. En PC van 7 palabras por fila hacia abajo, en varias
+   filas; en pantallas menores la cuadrícula se va cerrando.
+   Las fotos son las nuestras (Pexels e ilustraciones propias),
+   no las del sitio de ejemplo. */
+.learngrid,.bankgrid{grid-template-columns:repeat(7,1fr);gap:12px}
+@media(max-width:1180px){.learngrid,.bankgrid{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:1020px){.learngrid,.bankgrid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:840px){.learngrid,.bankgrid{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:700px){.learngrid,.bankgrid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:560px){.learngrid,.bankgrid{grid-template-columns:repeat(4,1fr);gap:9px}}
+@media(max-width:430px){.learngrid,.bankgrid{grid-template-columns:repeat(3,1fr);gap:8px}}
+.learngrid .wordcard,.bankgrid .wordcard{background:#f4f6fa;border:1px solid #e8ecf3;border-radius:18px;padding:10px;box-shadow:none}
+.learngrid .wordcard:hover,.bankgrid .wordcard:hover{transform:translateY(-2px);border-color:#c9d3e6;box-shadow:0 16px 30px -22px rgba(10,31,68,.45)}
+.learngrid .wordcard .wart,.bankgrid .wordcard .wart{border:0;border-radius:12px;background:#fff;aspect-ratio:4/3}
+.learngrid .wordcard .wlv,.bankgrid .wordcard .wlv{top:18px;left:18px}
+.learncard .lword{padding:10px 2px 0;font-size:15.5px;text-transform:lowercase;color:var(--ink)}
+.learncard .lword.wlong{font-size:13px}
+.learncard .wes{margin:2px 2px 0;padding:0 42px 2px 0;min-height:34px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.learncard .wsay.labsay{top:auto;bottom:10px;right:10px;width:36px;height:36px;background:var(--red);color:#fff;box-shadow:0 8px 18px -8px rgba(232,28,58,.7)}
+.learncard .wsay.labsay:hover{background:var(--navy)}
+.learncard .wsay .ic{width:16px;height:16px}
+.bankgrid .wordcard .wrow{padding:10px 2px 0}
+.bankgrid .wordcard .wrow b{font-size:15.5px;text-transform:lowercase;color:var(--ink)}
+.bankgrid .wordcard .wrow b.wlong{font-size:13px}
+.bankgrid .wsay{position:absolute;right:10px;bottom:10px;width:36px;height:36px;margin:0;background:var(--red);color:#fff;box-shadow:0 8px 18px -8px rgba(232,28,58,.7)}
+.bankgrid .wsay:hover{background:var(--navy)}
+.bankgrid .wsay .ic{width:16px;height:16px}
+.bankgrid .wordcard .wes{margin:2px 2px 0;padding:0 42px 2px 0;border:0;min-height:34px;font-family:var(--body);font-size:12.5px;font-weight:600;color:var(--mut)}
+@media(max-width:560px){.learngrid .wordcard,.bankgrid .wordcard{padding:8px;border-radius:15px}.learncard .lword,.bankgrid .wordcard .wrow b{font-size:13.5px}.learncard .wsay.labsay,.bankgrid .wsay{width:32px;height:32px;bottom:8px;right:8px}.learngrid .wordcard .wlv,.bankgrid .wordcard .wlv{top:14px;left:14px}}
+html[data-theme="dark"] .learngrid .wordcard,html[data-theme="dark"] .bankgrid .wordcard{background:#0e1d3d;border-color:var(--line)}
+html[data-theme="dark"] .learncard .lword,html[data-theme="dark"] .bankgrid .wordcard .wrow b{color:#f3f4f6}
+html[data-theme="dark"] .learncard .wes,html[data-theme="dark"] .bankgrid .wordcard .wes{color:#9db1d6}
+
+/* ===== Ajustes de Vocabulario pedidos por Denis =====
+   Todas las palabras de la lista en una sola página (7 por fila en
+   PC hacia abajo), buscador centrado como en el Traductor cuando
+   estás dentro de una categoría, punteo en las listas por nivel y
+   botón «Aprender todo» para recorrer la lista palabra por palabra. */
+.lvlistcard::before{background-image:radial-gradient(rgba(255,255,255,.17) 1.6px,transparent 1.9px),radial-gradient(85% 120% at 92% -10%,rgba(255,255,255,.28),transparent 55%),linear-gradient(115deg,rgba(255,255,255,.14),transparent 45%);background-size:18px 18px,auto,auto;background-position:6px 6px,0 0,0 0}
+.vsearchrow{justify-content:center}
+.vsearchrow .vsearch{width:min(800px,100%);padding:6px 6px 6px 22px;box-shadow:0 16px 38px rgba(10,31,68,.13)}
+.vsearchrow .vsearch input{font-size:17px;min-height:52px}
+.vsearchrow .vsearch .vgo{width:54px;height:54px}
+.vsearchrow .vsearch .vgo .ic{width:20px;height:20px}
+@media(max-width:560px){.vsearchrow .vsearch{padding-left:15px}.vsearchrow .vsearch input{font-size:16px;min-height:48px}.vsearchrow .vsearch .vgo{width:48px;height:48px}}
+.listgrid4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:760px){.listgrid4{grid-template-columns:1fr}}
+.learnacts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 18px}
+.bankmore{height:1px}
+.learngrid .wordcard,.bankgrid .wordcard{content-visibility:auto;contain-intrinsic-size:auto 210px}
 </style>
 </head>
 <body>
@@ -1683,6 +1750,7 @@ button.lvlistcard:not(:disabled):active,button.listcard:not(:disabled):active,bu
    <span><b style="color:var(--navy)">© 2026 Practice English.</b></span>
    <span><a href="#terminos" data-act="go" data-a0="s:terms" data-prevent="1">Términos y Condiciones</a></span>
    <span><a href="#talentos" data-act="go" data-a0="s:talent" data-prevent="1">¿Buscas talentos? Contáctate con nosotros</a></span>
+   <span>Fuentes: fotos de <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> · ilustraciones propias de Practice English.</span>
   </footer>
  </div></main>
 </div>
@@ -2534,11 +2602,11 @@ function wordTheme(en,es){return WA_THEME_OF[wordScene(en,es).split(":")[0]]||nu
 /* Tarjeta de palabra: foto, palabra con su altavoz al lado y
    «Mostrar traducción» debajo. En la lección, mostrarla cuenta
    como tarjeta vista. */
-function wordCard(en,es,lv,idx){return `<div class="wordcard">
+function wordCard(en,es,lv,idx,showEs){return `<div class="wordcard">
  ${wordArt(en,es)}${lv?`<span class="wlv">${lv}</span>`:""}
- <div class="wrow"><b class="${en.length>11?"wlong":""}">${esc(capFirst(en))}</b><button class="wsay" data-w="${esc(en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(en)}">${ic("vol")}</button></div>
- <button class="wtrans" data-act="wordTrans" data-a0="t:" ${idx!==undefined&&idx!==null?`data-a1="n:${idx}"`:""} aria-expanded="false">Mostrar traducción</button>
- <div class="wes" hidden>${esc(capFirst(bankCleanEs(es)))}</div></div>`}
+ <div class="wrow"><b class="${en.length>11?"wlong":""}">${esc(capFirst(en))}</b><button class="wsay" data-w="${esc(en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(en)}">${ic("play")}</button></div>
+ ${showEs?"":`<button class="wtrans" data-act="wordTrans" data-a0="t:" ${idx!==undefined&&idx!==null?`data-a1="n:${idx}"`:""} aria-expanded="false">Mostrar traducción</button>`}
+ <div class="wes" ${showEs?"":"hidden"}>${esc(capFirst(bankCleanEs(es)))}</div></div>`}
 function wordTrans(btn,idx){
  const card=btn.closest(".wordcard");if(!card)return;
  const wes=card.querySelector(".wes"),show=wes.hidden;
@@ -2916,7 +2984,8 @@ shirt:'<path d="M20.4 5.6 16 3a4 4 0 0 1-8 0L3.6 5.6a2 2 0 0 0-1.3 2.3L3.7 12l3.
 car:'<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 17v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4"/><path d="M3 17h18M5 17v2M19 17v2"/><circle cx="7.5" cy="14.5" r=".5"/><circle cx="16.5" cy="14.5" r=".5"/>',
 card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
 users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M17.5 15.3c2 .6 3.5 2.2 4 4.7"/>',
-stop:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>'};
+stop:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>',
+body:'<circle cx="12" cy="4.6" r="2.4"/><path d="M12 8.2v5.3M5 10.8h14M12 13.5 8.6 21M12 13.5 15.4 21"/>'};
 const ic=(n,s)=>`<svg class="ic" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:""} aria-hidden="true">${P[n]||""}</svg>`;
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3089,7 +3158,7 @@ const I18N={
 "Tú nunca pagas por trabajar.":"You never pay to work.","Asesoría en customer service":"Customer service guidance","Prepárate para que te refiramos":"Get ready for a referral","Ranking de agentes":"Agent ranking","Nombre completo":"Full name","Ciudad":"City","Correo":"Email","Teléfono / WhatsApp":"Phone / WhatsApp","Años de experiencia":"Years of experience","Disponibilidad":"Availability","Roles que te interesan":"Roles you're interested in","Generar mi paquete":"Create my package","Mejorar mi speaking primero":"Improve my speaking first","Horarios mañaneros":"Morning shifts","Horarios de mañana y tarde":"Morning and afternoon shifts","Horarios nocturnos (graveyard)":"Night shifts (graveyard)","Flexible, cualquier horario":"Flexible, any schedule","Elige tu disponibilidad":"Choose your availability","¿Buscas talentos? Contáctate con nosotros":"Looking for talent? Contact us","Para call centers":"For call centers","Preparar mi vacante":"Prepare my opening","Empresa":"Company","Puesto y nivel":"Role and level","Horario y modalidad":"Schedule and modality","Contacto":"Contact","Escríbenos":"Write to us",
 "Dictado de llamada":"Call dictation","Consejos para escuchar":"Listening tips","Reproducir":"Play","Lento":"Slow","Otra frase":"Another phrase","Revisar":"Check","Todavía no":"Not yet","La sé":"I know it","Cómo escribir el correo":"How to write the email","Revisar mi correo":"Check my email","Sé honesto contigo":"Be honest with yourself","Repetir examen":"Retake the test","Probar mi speaking":"Test my speaking","Temas hechos para tu nivel":"Topics made for your level","Tu siguiente paso":"Your next step","Todos":"All","Tus gustos":"Your interests","Lo que sé de ti":"What I know about you","Lo que te recomiendo ahora":"What I recommend now","Mira esto en inglés":"Watch this in English","Escucha esto esta semana":"Listen to this this week","Antes de grabar la real":"Before you record the real one","El día que grabes la de verdad":"The day you record the real one","Pregunta por pregunta":"Question by question","Respuesta modelo":"Model answer","Qué corregir":"What to fix","Repetición en voz alta":"Say it out loud","En una llamada":"On a call","En la vida real":"In real life","Vocabulario del puesto":"Job vocabulary","Qué pide cada puesto":"What each role asks for","Respuestas completas":"Complete answers","Historias con final":"Stories with an ending","No es el acento. Es esto.":"It isn't the accent. It's this.","Gratis, completo":"Free, complete","Extras opcionales":"Optional extras","Primeros pasos":"First steps","Te defiendes":"You get by","Conversas de verdad":"You really converse","Listo para trabajar":"Ready to work","Casi nativo":"Almost native","Maestría":"Mastery","Pronunciación":"Pronunciation","Fluidez":"Fluency","Contacto de Practice English":"Practice English contact","Términos y Condiciones":"Terms and Conditions","Lo que sí puedes hacer":"What you can do","Lo que está prohibido":"What isn't allowed","Derechos de autor":"Copyright","Tus datos y tu privacidad":"Your data and privacy","Lo que no prometemos":"What we don't promise","Cómo funciona":"How it works","Qué no hacemos":"What we don't do","Prepara tu vacante":"Prepare your opening","Explorar el vocabulario · Más de 10.000 palabras":"Explore the vocabulary · Over 10,000 words","Practicar vocabulario":"Practice vocabulary","Curso completo · gratis":"Full course · free","Vocabulario · gratis":"Vocabulary · free","Más de 10.000 palabras en tarjetas":"Over 10,000 words as flashcards","Explorar el vocabulario":"Explore the vocabulary","Verla en Vocabulario":"See it in Vocabulary","Temas que se usan mucho":"Topics you will use a lot","Vocabulario: más de 10.000 palabras":"Vocabulary: over 10,000 words","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Toca un nivel y estudia sus palabras en tarjetas.":"Tap a level and study its words as flashcards.","Página":"Page","palabras":"words","Más de 10.000 palabras de A1 a C2":"Over 10,000 words from A1 to C2"};
 Object.assign(I18N,{"Tu camino":"Your path","Lo que sigue para ti":"What is next for you","Temas útiles destacados":"Useful topics to explore","Para leer y practicar hoy":"Read and practice today","Ver los 38 temas":"See all 38 topics","Leer y practicar":"Read and practice","Elige una habilidad y empieza":"Pick a skill and start","Practíca diaria":"Daily practice","Conversación real":"Real conversation","Responde turno a turno, como en la vida real":"Answer turn by turn, like real life","Escuchar y escribir":"Listen and write","Dictado con voz real, a tu ritmo":"Dictation with a real voice, at your pace","Gramática sin enredos":"Grammar without the tangle","Elige la forma correcta y entiende por qué":"Pick the right form and see why","Palabras con imagen":"Words with pictures","Vocabulario con imagen y audio":"Vocabulary with pictures and audio","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Escribir rápido":"Type faster","Velocidad y precisión para chat":"Speed and accuracy for chat","Chat y correos":"Chat and email","Mensajes de trabajo que suenan bien":"Work messages that sound right","Qué quieres hacer":"What do you want to do","Adivinar significados":"Guess the meanings","Categorías":"Categories","Elige una categoría":"Choose a category","Cambiar categoría":"Change category","Otras categorías":"Other categories","Comida":"Food","Viaje":"Travel","Trabajo y call center":"Work and call center","Salud":"Health","Casa":"Home","Naturaleza":"Nature","Tecnología":"Technology","Emociones":"Emotions","Personas y familia":"People and family","Tiempo y fechas":"Time and dates","Ropa y moda":"Clothes and fashion","Transporte":"Transport","Escuela":"School","Dinero y compras":"Money and shopping","Elige el significado":"Choose the meaning","Escribe la traducción":"Write the translation","Escucha y escribe":"Listen and write","Aparea las palabras":"Match the words","¿Qué significa? Elige la respuesta.":"What does it mean? Choose the answer.","Escribe qué significa en español.":"Write what it means in Spanish.","Escucha y escribe la palabra en inglés.":"Listen and write the word in English.","Comprobar":"Check","No la sé, muéstramela":"I don't know, show me","Escuchar lento":"Listen slowly","¡Exacto!":"Exactly!","Casi. Era esta:":"Almost. It was this one:","Era esta:":"It was this one:","Buscar palabras":"Search words","Nivel de las palabras":"Word level","Seguir practicando":"Keep practicing","Adivina el significado y escúchala":"Guess the meaning and hear it","Adivina significados con imagen":"Guess meanings with pictures","Ajustes":"Settings","Mi perfil":"My profile","Configuración":"Configuration","¿Buscas talentos?":"Looking for talent?","Idioma de la interfaz":"Interface language","Tu código de progreso":"Your progress code","Contacto y términos":"Contact and terms","Sin medir":"Not measured yet","Tu nivel todavía":"Your level so far","Empieza el curso":"Start the course","Tu nivel, tu XP y tu racha":"Your level, XP and streak","Examen corto de 5 minutos":"Short 5-minute test","Lo que te recomienda estudiar":"What it recommends you study","Idioma y tu código de progreso":"Language and your progress code","Nivel sin medir":"Level not measured yet","Traductor":"Translator","Traductor inglés-español":"English-Spanish translator","Busca una palabra…":"Search a word…","Palabra del día":"Word of the day","Escucharla":"Hear it","Verla":"See it","Buscar":"Search","Inglés → Español":"English → Spanish","Español → Inglés":"Spanish → English","Escuchar":"Listen","Lento":"Slow","Repetir con micrófono":"Repeat with the microphone","En una frase real":"In a real sentence","Palabras parecidas":"Similar words","Prueba con":"Try","Buscadas hace poco":"Recently searched","Significados":"Meanings","Palabra por palabra":"Word by word","¿Quisiste decir…?":"Did you mean…?","Busca cualquier palabra en nuestra base de más de 10.000 palabras de A1 a C2, con significado, nivel, imagen y audio.":"Search any word in our base of over 10,000 words from A1 to C2, with meaning, level, picture and audio.","¿Quieres aprender inglés?":"Do you want to learn English?","¡Aprende inglés gratis, a tu ritmo!":"Learn English free, at your own pace!","Conjugar":"Conjugate","Más de 10.000 palabras en inglés y español, de A1 a C2.":"Over 10,000 words in English and Spanish, from A1 to C2.","Presente, pasado y futuro: I work, I worked, I will work.":"Present, past and future: I work, I worked, I will work.","Aprende vocabulario fácilmente, con imagen y audio.":"Learn vocabulary easily, with pictures and audio.","Elige la forma correcta y entiende por qué.":"Pick the right form and understand why.","Escucha cada palabra y repítela con tu micrófono.":"Hear every word and repeat it with your microphone.","Inglés para tu trabajo":"English for your job","Curso A1 a C2, práctica de entrevista y vocabulario de call center. Gratis, sin registro.":"A1 to C2 course, interview practice and call center vocabulary. Free, no sign-up.","Modo oscuro":"Dark mode","Mostrar traducción":"Show translation","Ocultar traducción":"Hide translation","Modo claro":"Light mode","Apariencia":"Appearance","Coincidencias":"Matches","Comedia":"Comedy","Medicina":"Medicine","Negocios":"Business","Crimen y suspenso":"Crime and suspense","Deportes":"Sports","Tecnología":"Technology","Noticias":"News","Drama":"Drama","Para reír y soltar el oído":"Laugh and loosen up your ear","Hospitales y pacientes":"Hospitals and patients","Oficina y clientes":"Office and customers","Casos que no sueltan":"Cases you cannot drop","Equipos y partidos":"Teams and matches","Apps, datos e ideas":"Apps, data and ideas","El mundo, hoy":"The world, today","Historias que pegan":"Stories that stick"});
-Object.assign(I18N,{"Vocabulario en inglés":"English vocabulary","Aprende palabras con foto, audio y significado, en tandas de 10. Elige una lista por tema o por tu nivel.":"Learn words with pictures, audio and meaning, in sets of 10. Pick a list by topic or by your level.","Resumen":"Summary","Meta diaria":"Daily goal","Mis listas":"My lists","Todas mis palabras":"All my words","Para tu trabajo":"For your job","Listas por nivel":"Lists by level","Temas de todos los días":"Everyday topics","Principiante":"Beginner","Elemental":"Elementary","Intermedio":"Intermediate","Intermedio alto":"Upper intermediate","Avanzado":"Advanced","Empezar la tanda":"Start the set","Aprender de 10 en 10":"Learn 10 at a time","Volver a listas":"Back to lists","Cambiar lista":"Change list","Otras listas":"Other lists","Aprender esta lista":"Learn this list","Listas que coinciden":"Matching lists","¿Qué quieres aprender?":"What do you want to learn?","Busca una palabra o elige una categoría: primero ves las palabras con foto, audio y significado, en tandas de 10.":"Search for a word or pick a category: first you see the words with picture, audio and meaning, in sets of 10.","Aprende palabras de todos los temas, de 10 en 10.":"Learn words from every topic, 10 at a time.","Aprende primero":"Learn first","Comprobar lo aprendido":"Check what you learned","Siguiente tanda":"Next set","Tanda anterior":"Previous set","Repasar esta tanda":"Review this set","En una frase":"In a sentence","Escuchar la frase":"Hear the sentence","Palabras encontradas":"Words found","Aprender palabras":"Learn words","Aprender vocabulario":"Learn vocabulary","Aprende palabras con foto y audio":"Learn words with pictures and audio","Temas que se usan todos los días. Toca uno y aprende solo eso, de 10 en 10.":"Topics you use every day. Tap one and learn just that, 10 at a time.","con imagen y audio":"with pictures and audio","Más de 10.000 palabras de A1 a C2. Busca una palabra o elige una categoría y practica solo ese tema: eliges, escribes, escuchas y apareas. Al responder ves la foto y la traducción.":"Over 10,000 words from A1 to C2. Search for a word or pick a category and practice just that topic: you choose, write, listen and match. When you answer, you see the picture and the translation.","¿Qué quieres practicar?":"What do you want to practice?","Elige una categoría y practica solo palabras de ese tema.":"Pick a category and practice only words from that topic.","Todas las palabras":"All the words","Adivina significados de todos los temas.":"Guess meanings from every topic.","Cambiar categoría":"Change category","Otras categorías":"Other categories","Ver categorías":"See categories","Comida":"Food","Viaje":"Travel","Trabajo y call center":"Work and call center","Salud":"Health","Casa":"Home","Naturaleza":"Nature","Tecnología":"Technology","Emociones":"Emotions","Personas y familia":"People and family","Tiempo y fechas":"Time and dates","Ropa y moda":"Clothes and fashion","Transporte":"Transport","Escuela":"School","Dinero y compras":"Money and shopping","Pedir, cocinar y comer sin señalar el menú.":"Order, cook and eat without pointing at the menu.","Aeropuerto, hotel y moverte en otra ciudad.":"Airport, hotel and getting around another city.","Llamadas, clientes, horarios y cuentas.":"Calls, customers, schedules and accounts.","Citas, síntomas y farmacia sin enredos.":"Appointments, symptoms and the pharmacy, no mix-ups.","Cuartos, muebles y lo de todos los días.":"Rooms, furniture and everyday things.","Clima, animales, plantas y paisajes.":"Weather, animals, plants and landscapes.","Teléfono, computadora, apps y mensajes.":"Phone, computer, apps and messages.","Decir cómo te sientes, con la palabra justa.":"Say how you feel, with just the right word.","Familia, amigos y la gente de tu vida.":"Family, friends and the people in your life.","Horas, días, fechas y horarios.":"Hours, days, dates and schedules.","Tallas, prendas y comprar sin señalar.":"Sizes, clothes and shopping without pointing.","Carro, bus, tren, avión y direcciones.":"Car, bus, train, plane and directions.","Clases, exámenes, libros y tareas.":"Classes, exams, books and homework.","Precios, pagos, bancos y compras.":"Prices, payments, banks and shopping."});
+Object.assign(I18N,{"Vocabulario en inglés":"English vocabulary","Aprende palabras con foto, audio y significado. Elige una lista por tema o por tu nivel y mira todas sus palabras.":"Learn words with pictures, audio and meaning. Pick a list by topic or by your level and see all its words.","Resumen":"Summary","Meta diaria":"Daily goal","Mis listas":"My lists","Todas mis palabras":"All my words","Para todos los días":"For every day","Más temas":"More topics","Uso diario":"Daily use","Partes del cuerpo":"Parts of the body","Listas por nivel":"Lists by level","Principiante":"Beginner","Elemental":"Elementary","Intermedio":"Intermediate","Intermedio alto":"Upper intermediate","Avanzado":"Advanced","Empezar ahora":"Start now","Ver todas las palabras":"See all the words","Aprender todo":"Learn everything","Siguiente palabra":"Next word","Volver a la lista":"Back to the list","Volver a listas":"Back to lists","Cambiar lista":"Change list","Otras listas":"Other lists","Aprender esta lista":"Learn this list","Listas que coinciden":"Matching lists","¿Qué quieres aprender?":"What do you want to learn?","Aprende primero":"Learn first","Comprobar lo aprendido":"Check what you learned","Repasar la lista":"Review the list","En una frase":"In a sentence","Escuchar la frase":"Hear the sentence","Palabras encontradas":"Words found","Aprender palabras":"Learn words","Aprender vocabulario":"Learn vocabulary","Aprende palabras con foto y audio":"Learn words with pictures and audio","Temas que se usan todos los días. Toca uno y aprende solo eso, palabra por palabra.":"Topics you use every day. Tap one and learn just that, word by word.","con imagen y audio":"with pictures and audio","Más de 10.000 palabras de A1 a C2. Busca una palabra o elige una categoría y practica solo ese tema: eliges, escribes, escuchas y apareas. Al responder ves la foto y la traducción.":"Over 10,000 words from A1 to C2. Search for a word or pick a category and practice just that topic: you choose, write, listen and match. When you answer, you see the picture and the translation.","¿Qué quieres practicar?":"What do you want to practice?","Elige una categoría y practica solo palabras de ese tema.":"Pick a category and practice only words from that topic.","Todas las palabras":"All the words","Adivina significados de todos los temas.":"Guess meanings from every topic.","Cambiar categoría":"Change category","Otras categorías":"Other categories","Ver categorías":"See categories","Comida":"Food","Viaje":"Travel","Trabajo y call center":"Work and call center","Salud":"Health","Casa":"Home","Naturaleza":"Nature","Tecnología":"Technology","Emociones":"Emotions","Personas y familia":"People and family","Tiempo y fechas":"Time and dates","Ropa y moda":"Clothes and fashion","Transporte":"Transport","Escuela":"School","Dinero y compras":"Money and shopping","Pedir, cocinar y comer sin señalar el menú.":"Order, cook and eat without pointing at the menu.","Aeropuerto, hotel y moverte en otra ciudad.":"Airport, hotel and getting around another city.","Llamadas, clientes, horarios y cuentas.":"Calls, customers, schedules and accounts.","Citas, síntomas y farmacia sin enredos.":"Appointments, symptoms and the pharmacy, no mix-ups.","Cuartos, muebles y lo de todos los días.":"Rooms, furniture and everyday things.","Clima, animales, plantas y paisajes.":"Weather, animals, plants and landscapes.","Teléfono, computadora, apps y mensajes.":"Phone, computer, apps and messages.","Decir cómo te sientes, con la palabra justa.":"Say how you feel, with just the right word.","Familia, amigos y la gente de tu vida.":"Family, friends and the people in your life.","Horas, días, fechas y horarios.":"Hours, days, dates and schedules.","Tallas, prendas y comprar sin señalar.":"Sizes, clothes and shopping without pointing.","Carro, bus, tren, avión y direcciones.":"Car, bus, train, plane and directions.","Clases, exámenes, libros y tareas.":"Classes, exams, books and homework.","Precios, pagos, bancos y compras.":"Prices, payments, banks and shopping."});
 S.lang="es";
 function setLang(l){S.lang=l;document.documentElement.lang=l;renderChrome();
  const v=S.view;go(v==="lesson"||v==="studio"?"course":v)}
@@ -3431,9 +3500,9 @@ function vocabHomeBand(){return `
   <div class="lvgrid" style="margin-top:16px">${BANK_LV.map(lv=>`<button class="lvcard" data-act="goBank" data-a0="s:${lv}" aria-label="Explorar las palabras ${lv}">
    <b>${lv}</b><span>${masDe(bankPool(lv).length)} palabras</span></button>`).join("")}</div>
  </section>`}
-function goBank(lv){PR.f={mode:"explore",lv,deck:[],n:0,known:0,flip:false,q:"",page:0,theme:"",cat:""};S.tab="flash";go("vocab")}
-function goBankDeck(){PR.f={mode:"learn",lv:"all",deck:[],n:0,known:0,flip:false,q:"",page:0,theme:"",cat:""};S.tab="flash";go("vocab")}
-function goBankWord(en){PR.f={mode:"explore",lv:"all",deck:[],n:0,known:0,flip:false,q:en,page:0,theme:"",cat:""};S.tab="flash";go("vocab")}
+function goBank(lv){PR.f={mode:"explore",lv,deck:[],exList:[],exPool:[],n:0,known:0,q:"",theme:"",cat:"",shown:0,exploreShown:0,exploreList:[],allIdx:0,word:null,wordFrom:"learn"};S.tab="flash";go("vocab")}
+function goBankDeck(){PR.f={mode:"learn",lv:"all",deck:[],exList:[],exPool:[],n:0,known:0,q:"",theme:"",cat:"",shown:0,exploreShown:0,exploreList:[],allIdx:0,word:null,wordFrom:"learn"};S.tab="flash";go("vocab")}
+function goBankWord(en){PR.f={mode:"explore",lv:"all",deck:[],exList:[],exPool:[],n:0,known:0,q:en,theme:"",cat:"",shown:0,exploreShown:0,exploreList:[],allIdx:0,word:null,wordFrom:"learn"};S.tab="flash";go("vocab")}
 
 function freeSection(){return `
  <section class="freeband">
@@ -6058,9 +6127,9 @@ function pGrammar(fresh){
 }
 function pickG(j){PR.g.picked=j;const ok=j===PR.g.qs[PR.g.n].a;answerSound(ok);track("skill","grammar",ok);if(ok){PR.g.ok++;S.xp+=5;renderChrome()}else track("error","Gramática",false);pGrammar()}
 function pFlash(fresh){
- if(!PR.f)PR.f={mode:"cats",lv:"all",deck:[],exList:[],n:0,known:0,q:"",page:0,theme:"",cat:"",batch:0,checkFrom:0,checkTo:0};
+ if(!PR.f)PR.f={mode:"cats",lv:"all",deck:[],exList:[],exPool:[],n:0,known:0,q:"",theme:"",cat:"",shown:0,exploreShown:0,exploreList:[],allIdx:0,checkFrom:0,checkTo:0,word:null,wordFrom:"learn"};
  const F=PR.f;
- if(fresh){F.mode="learn";F.batch=0;bankDeck()}
+ if(fresh){F.mode="learn";bankDeck()}
  else if(!F.deck.length)bankDeck();
  /* Buscador compacto arriba, categorías pequeñas y sugerencias
     de categorías debajo: sin bloque gigante y sin palabras
@@ -6069,14 +6138,38 @@ function pFlash(fresh){
  bankBody();
  if(fresh){const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"})}
 }
-/* Vocabulario es para APRENDER: al entrar a una categoría primero
-   se enseñan las palabras en tandas de 10 (foto, palabra,
-   traducción visible, audio y frase o descripción corta). El quiz
-   de elegir significado queda solo como comprobación opcional al
-   final de cada tanda, con la carta celeste pastel «?» que se
-   voltea revelando la foto. Escribir, escuchar y aparear viven
-   en Práctica. */
-const BANK_BATCH=10;
+/* Vocabulario es para APRENDER: al entrar a una categoría o lista
+   se muestran TODAS sus palabras en una sola página, 7 por fila en
+   PC hacia abajo, en tarjetas pequeñas (foto, palabra, audio y
+   traducción corta). Nada de avanzar por partes con un botón: se
+   baja con el scroll. Las listas muy largas (un nivel entero)
+   cargan el resto solas al bajar, sin tocar nada. Al tocar una
+   palabra se abre su ficha con descripción, frase de ejemplo y
+   sugerencias, como la de «market», y «Aprender todo» recorre la
+   lista palabra por palabra con esa misma ficha. El quiz de elegir
+   significado queda solo como comprobación opcional, con la carta
+   celeste pastel «?» que se voltea revelando la foto. Escribir,
+   escuchar y aparear viven en Práctica. */
+const BANK_CHUNK=140;
+let bankObs=null;
+function bankObsOff(){if(bankObs){bankObs.disconnect();bankObs=null}}
+/* Carga automática al bajar: append() agrega el siguiente bloque y
+   devuelve true si todavía quedan palabras. Sin botón de siguiente. */
+function bankArmMore(append){
+ const s=$("#bankmore");if(!s)return;
+ if(!("IntersectionObserver" in window)){let g=0;while(g++<500&&append()){}return}
+ bankObs=new IntersectionObserver(es=>{
+  if(!es.some(e=>e.isIntersecting))return;
+  let g=0;
+  while(g++<30){
+   const el=$("#bankmore");
+   if(!el){bankObsOff();break}
+   if(el.getBoundingClientRect().top>innerHeight+900)break;
+   if(!append()){bankObsOff();break}
+  }
+ },{rootMargin:"900px"});
+ bankObs.observe(s);
+}
 const BANK_KINDS={pick:["cards","Elige el significado"],write:["pen","Escribe la traducción"],listen:["ear","Escucha y escribe"],match:["refresh","Aparea las palabras"]};
 function bankCleanEs(es){return String(es||"").replace(/\s+/g," ").replace(/=+\s*$/,"").trim()}
 function bankAnsNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim().replace(/^(el|la|los|las|un|una|unos|unas|the|a|an) /,"")}
@@ -6103,6 +6196,10 @@ function bankResetTurn(F){
    vocabulario se puede practicar por tema, como comida o trabajo,
    además de por nivel. */
 const BANK_CATS=[
+{id:"diario",name:"Uso diario",art:["morning","mañana"],scenes:["sun","clock","home","chat"],
+ en:"wake sleep morning afternoon evening night breakfast lunch dinner eat drink shower brush dress walk go come home work school buy pay phone call message read write watch listen speak clean cook wash open close start finish rest tired hungry thirsty ready busy late early today tomorrow yesterday daily routine habit always usually sometimes never often please thank hello goodbye".split(" "),
+ es:"despert dormir manana tarde noche desayun almuerz cena comer beber ducha cepill vestir caminar venir casa trabaj escuela comprar pagar telefono llamar mensaje leer escribir mirar escuchar hablar limpiar cocinar lavar abrir cerrar empezar terminar descans cansado hambri sed listo ocupado temprano hoy ayer diario rutina habito siempre usualmente veces nunca menudo gracias hola adios".split(" "),
+ not:["ransom","pawnshop","douche","elope","italicize","brainwash","comet","orphanage","hail","smart","clever","principal","operate","commerce","portfolio","liaise","gig","latent","cunning","sly","shack","villa","manor","valet","temp","default","lackluster","callous","summon","behold","adieu","tranquilize","gape","clench","skim","invoke","arouse","correspond","readily","stare","attract","shadow","tower","trade","labor","labour","employment","workplace","workaholic","workbench","teamwork","ageless","homely","respite","cleanly","purify","garment","forever","twice","times","latest","currently","provided","closely","so called","owing to","comedy","pen","writer","author"]},
 {id:"comida",name:"Comida",art:["cheese","queso"],scenes:["food","apple","carrot","burger","cake","coffee","drink","wine","cook"],
  en:"food eat breakfast lunch dinner snack meal cook kitchen restaurant menu recipe taste delicious hungry thirsty bread cheese butter milk egg rice chicken fish meat beef pork fruit apple banana orange grape lemon strawberry vegetable potato tomato onion carrot salad soup pizza sandwich sugar salt pepper honey cake cookie chocolate coffee tea juice water beer wine cup plate spoon fork knife bottle glass".split(" "),
  es:"comida comer desayun almuerz cena cocin restaurant sabor delicios hambri sed pan queso mantequill leche huevo arroz pollo pescado carne fruta manzana platano guineo naranja uva limon fresa verdura tomate cebolla zanahoria ensalada sopa azucar sal pimienta miel pastel galleta chocolate cafe jugo agua cerveza vino taza plato cuchara tenedor cuchillo botella vaso".split(" ")},
@@ -6118,6 +6215,12 @@ const BANK_CATS=[
 {id:"casa",name:"Casa",art:["house","casa"],scenes:["home","building","bed","chair","door","window","lamp","box","key","lock","clean"],
  en:"home house apartment room kitchen bathroom bedroom door window wall floor roof stairs garden furniture table chair bed sofa lamp mirror towel soap shower bath toilet key lock clean wash laundry rent neighbor building".split(" "),
  es:"casa apartamento habitacion cocina dormitorio sala puerta ventana pared piso techo escalera jardin mueble mesa silla cama sofa lampara espejo toalla jabon ducha inodoro llave cerradura limpiar lavar alquiler vecino edificio".split(" ")},
+{id:"cuerpo",name:"Partes del cuerpo",art:["hand","mano"],scenes:["face","eye","ear","tooth","hand"],
+ en:"body head face hair eye ear nose mouth tooth teeth tongue neck shoulder arm hand finger chest back stomach leg foot feet knee skin bone heart brain blood muscle thumb elbow wrist ankle toe cheek chin forehead lip eyebrow eyelash beard nail waist hip rib lung liver kidney throat voice breath palm heel sole tiptoe breast bosom bleed muscular respiration frontal barefoot shrug calf jaw spine joint vein artery nerve skull skeleton organ".split(" "),
+ /* En español casi sin semillas: pelo traía pelota, lengua traía
+    lenguaje y muñeca traía la muñeca de juguete. Manda el inglés. */
+ es:"respiracion hueso".split(" "),
+ not:["handle","handbag","handful","handout","handy","headset","footage","facebook","hip hop","chest of drawers","backup","dickhead","chinese","armed","hearty","cheeky","organize","organic","organism","solemn","voice over"]},
 {id:"naturaleza",name:"Naturaleza",art:["flower","flor"],scenes:["tree","flower","sun","rain","snow","cloud","moon","sea","mountain","fire","bolt","leaf","rainbow","umbrella","dog","cat","bird","fish","butterfly","snake","turtle","paw","grow","sunrise"],
  en:"nature tree flower plant leaf grass forest mountain river lake sea ocean beach island sun moon star sky cloud rain snow wind storm thunder lightning fire earth animal dog cat bird fish horse cow sheep bear elephant snake butterfly bee spider garden park weather season spring summer autumn winter".split(" "),
  es:"naturaleza arbol flor planta hoja hierba bosque montana rio lago mar oceano playa isla sol luna estrella cielo nube lluvia nieve viento tormenta trueno relampago fuego tierra animal perro gato pajaro pez caballo vaca oveja oso elefante serpiente mariposa abeja arana jardin parque clima estacion primavera verano otono invierno".split(" ")},
@@ -6147,8 +6250,10 @@ const BANK_CATS=[
  es:"dinero precio costo barato caro comprar vender tienda mercado banco tarjeta efectivo moneda dolar pago pagar cuenta presupuesto ahorrar gastar salario ingreso impuesto descuento oferta venta cliente recibo billetera prestamo deuda credito interes negocio economia".split(" ")}];
 /* Iconos circulares de colores variados por categoría, como la
    paleta inicial que le gustó a Denis; fondo blanco y texto marino. */
-const BANK_CAT_COLOR={comida:"#e8590c",viaje:"#1971c2",trabajo:"#862e9c",salud:"#e81c3a",casa:"#0b7285",naturaleza:"#2b8a3e",tecnologia:"#3b5bdb",emociones:"#e64980",personas:"#1098ad",tiempo:"#f08c00",ropa:"#a61e4d",transporte:"#1864ab",escuela:"#087f5b",dinero:"#97700f"};
+const BANK_CAT_COLOR={diario:"#e67700",cuerpo:"#7048e8",comida:"#e8590c",viaje:"#1971c2",trabajo:"#862e9c",salud:"#e81c3a",casa:"#0b7285",naturaleza:"#2b8a3e",tecnologia:"#3b5bdb",emociones:"#e64980",personas:"#1098ad",tiempo:"#f08c00",ropa:"#a61e4d",transporte:"#1864ab",escuela:"#087f5b",dinero:"#97700f"};
 const BANK_CAT_UI={
+ diario:["sun","Despertar, comer, salir, volver: tu día completo."],
+ cuerpo:["body","Cabeza, manos, pies y todo lo de adentro."],
  comida:["utensils","Pedir, cocinar y comer sin señalar el menú."],
  viaje:["plane","Aeropuerto, hotel y moverte en otra ciudad."],
  trabajo:["head","Llamadas, clientes, horarios y cuentas."],
@@ -6171,11 +6276,16 @@ function bankCatCard(c){
 function bankSearchBar(){
  return `<form class="vsearch" data-submit="bankSearchSubmit" data-a0="q:" role="search">${ic("search")}<input id="bankq" name="q" placeholder="Buscar una palabra o una lista…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar en vocabulario" value="${esc(PR.f.q||"")}" data-input="bankSearch" data-a0="v:"><button class="vgo" type="submit" aria-label="Buscar">${ic("arr")}</button></form>`;
 }
+/* El buscador no desaparece nunca en Vocabulario: dentro de una
+   categoría va centrado y grande, como en el Traductor, fijo
+   arriba de la sección, por si quieres buscar algo fuera de la
+   lista que tienes abierta. Igual en la ficha y la comprobación. */
+function bankSearchRow(){return `<div class="vsearchrow">${bankSearchBar()}</div>`}
 /* Debajo de las categorías no van palabras sueltas: van atajos
    sugeridos de categorías, para empezar por un tema útil. */
 const BANK_SUGG=[["trabajo","Para tu próxima llamada"],["comida","Pedir sin señalar el menú"],["viaje","Aeropuerto y hotel"],["salud","Citas y farmacia"],["dinero","Precios, bancos y compras"],["emociones","Decir cómo te sientes"]];
 function bankSuggestions(){
- return `<div class="vsugg"><h3>Sugerencias para empezar</h3><p>Temas que se usan todos los días. Toca uno y aprende solo eso, de 10 en 10.</p>
+ return `<div class="vsugg"><h3>Sugerencias para empezar</h3><p>Temas que se usan todos los días. Toca uno y aprende solo eso, palabra por palabra.</p>
   <div class="vsuggrow">${BANK_SUGG.map(([id,why])=>{
    const c=BANK_CATS.find(x=>x.id===id),ui=BANK_CAT_UI[id]||["cards",""];
    return `<button class="vsuggchip" data-act="bankSetCat" data-a0="s:${id}" aria-label="Sugerencia: aprender ${esc(c.name)}"><span class="sic" style="background:${BANK_CAT_COLOR[id]||"var(--navy)"}">${ic(ui[0])}</span><span><b>${esc(c.name)}</b><small>${why} · ${bankCount(bankCatPool(id,"all").length)}</small></span><span class="sarr">${ic("arr")}</span></button>`;
@@ -6188,16 +6298,17 @@ function bankWordCats(w){
  const key=w.en+"|"+w.es;
  if(_bankCatCache.has(key))return _bankCatCache.get(key);
  const enT=bankCatNorm(w.en).split(" ").filter(Boolean),esT=bankCatNorm(w.es).split(" ").filter(Boolean);
- const ids=BANK_CATS.filter(c=>bankSeedHit(enT,c.en)||bankSeedHit(esT,c.es)).map(c=>c.id);
+ const ids=BANK_CATS.filter(c=>!(c.not&&c.not.includes(bankCatNorm(w.en)))&&(bankSeedHit(enT,c.en)||bankSeedHit(esT,c.es))).map(c=>c.id);
  _bankCatCache.set(key,ids);return ids;
 }
 function bankCatPool(catId,lv){return bankPool(lv).filter(w=>bankWordCats(w).includes(catId))}
 function bankCatName(catId){const c=BANK_CATS.find(x=>x.id===catId);return c?c.name:""}
 function bankCount(n){return n>=100?masDe(n)+" palabras":n>=20?"Más de "+Math.floor(n/10)*10+" palabras":"Palabras para aprender"}
 
-/* Listas de vocabulario: por tema y por nivel. Cada
-   lista se aprende igual, en tandas de 10, y la comprobación sigue
-   siendo opcional. Los conteos van redondeados con bankCount. */
+/* Listas de vocabulario: por tema y por nivel. Cada lista muestra
+   todas sus palabras en una página y se puede aprender entera,
+   palabra por palabra; la comprobación sigue siendo opcional.
+   Los conteos van redondeados con bankCount. */
 function bankLvLabel(lv){
  if(lv==="all")return "Todas las palabras";
  if(lv==="A")return "Principiante · A1 y A2";
@@ -6208,12 +6319,12 @@ function bankLvLabel(lv){
 function bankListName(){const F=PR.f;return F.cat?bankCatName(F.cat):bankLvLabel(F.lv)}
 function bankSetLevelList(lv){
  clearTimeout(bankTimer);const F=PR.f;
- F.lv=lv;F.cat="";F.q="";F.mode="learn";F.page=0;bankDeck();pFlash();
+ F.lv=lv;F.cat="";F.q="";F.mode="learn";bankDeck();pFlash();
  const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"});
 }
 function bankListCard(c){
  const ui=BANK_CAT_UI[c.id]||["cards",""];
- return `<button class="listcard" data-act="bankSetCat" data-a0="s:${c.id}" aria-label="Aprender la lista ${esc(c.name)}"><span class="tic" style="background:${BANK_CAT_COLOR[c.id]||"var(--navy)"}">${ic(ui[0])}</span><span class="ltx"><b>${esc(c.name)}</b><span class="d">${ui[1]}</span><span class="ccount">${bankCount(bankCatPool(c.id,"all").length)} · de 10 en 10</span></span><span class="larr">${ic("arr")}</span></button>`;
+ return `<button class="listcard" data-act="bankSetCat" data-a0="s:${c.id}" aria-label="Aprender la lista ${esc(c.name)}"><span class="tic" style="background:${BANK_CAT_COLOR[c.id]||"var(--navy)"}">${ic(ui[0])}</span><span class="ltx"><b>${esc(c.name)}</b><span class="d">${ui[1]}</span><span class="ccount">${bankCount(bankCatPool(c.id,"all").length)}</span></span><span class="larr">${ic("arr")}</span></button>`;
 }
 function bankGroupHead(title,desc){
  return `<div class="vgrouphead"><div><h3>${title}</h3><p>${desc}</p></div></div>`;
@@ -6228,11 +6339,11 @@ function bankSummary(){
         :`<span class="vbig">—</span><p>Todavía no has comprobado palabras. Cuando lo hagas, tu avance real saldrá aquí.</p>`}
   </div>
   <div class="vsumcard white"><span class="vlab">${ic("target")}Meta diaria</span>
-   <span class="vbig">10 palabras</span><p>Una tanda corta${metaLv!=="all"?" de tu nivel "+metaLv:""}, con foto y audio. Sin examen para empezar.</p>
-   <button class="vgo2" data-act="bankSetLevelList" data-a0="s:${metaLv}">Empezar la tanda ${ic("arr")}</button></div>
+   <span class="vbig">18 palabras</span><p>Tu meta de hoy${metaLv!=="all"?" con palabras de tu nivel "+metaLv:""}, con foto y audio. Sin examen para empezar.</p>
+   <button class="vgo2" data-act="bankSetLevelList" data-a0="s:${metaLv}">Empezar ahora ${ic("arr")}</button></div>
   <div class="vsumcard mine"><span class="vlab">${ic("cards")}Mis listas</span>
    <span class="vbig">Todas mis palabras</span><p>${bankCount(bankWords().length)} de A1 a C2, todos los temas mezclados.</p>
-   <button class="vgo2" data-act="bankSetLevelList" data-a0="s:all">Aprender de 10 en 10 ${ic("arr")}</button></div>
+   <button class="vgo2" data-act="bankSetLevelList" data-a0="s:all">Ver todas las palabras ${ic("arr")}</button></div>
  </div>`;
 }
 const BANK_LV_UI={
@@ -6253,7 +6364,7 @@ function bankLevelLists(){
 }
 /* Buscar también encuentra listas: por nombre, descripción o alias
    (salud = médico, trabajo = call center…). */
-const BANK_CAT_ALIAS={salud:"medico medicina hospital paciente",trabajo:"call center empleo oficina cliente",dinero:"banco compras precios",comida:"restaurante cocina",viaje:"hotel aeropuerto",casa:"hogar",escuela:"estudiar clases",transporte:"carro bus tren avion",ropa:"moda tallas",personas:"familia gente",tiempo:"fechas horas dias",tecnologia:"computadora telefono apps",naturaleza:"animales clima",emociones:"sentimientos"};
+const BANK_CAT_ALIAS={diario:"rutina dia a dia cotidiano",cuerpo:"cuerpo humano anatomia",salud:"medico medicina hospital paciente",trabajo:"call center empleo oficina cliente",dinero:"banco compras precios",comida:"restaurante cocina",viaje:"hotel aeropuerto",casa:"hogar",escuela:"estudiar clases",transporte:"carro bus tren avion",ropa:"moda tallas",personas:"familia gente",tiempo:"fechas horas dias",tecnologia:"computadora telefono apps",naturaleza:"animales clima",emociones:"sentimientos"};
 function bankMatchingLists(q){
  const nq=bankNorm(q.trim());if(nq.length<2)return[];
  return BANK_CATS.filter(c=>{
@@ -6279,20 +6390,17 @@ function bankDeck(){
  const F=PR.f;
  let pool=F.cat?bankCatPool(F.cat,F.lv):bankPool(F.lv);
  if(F.cat&&pool.length<8)pool=bankCatPool(F.cat,"all");
- const samplePool=pool.length>=12?pool:bankPool(F.lv);
- /* Las palabras salen sobre todo de las que tienen foto real; el
-    resto del nivel completa la ronda. */
- const conFoto=pool.filter(c=>WORD_PHOTO_AT.has(c.en.toLowerCase())),sinFoto=pool.filter(c=>!WORD_PHOTO_AT.has(c.en.toLowerCase()));
- const nFoto=Math.min(14,conFoto.length);
- /* Para aprender, las tandas van de lo fácil a lo difícil:
-    el mazo se ordena por nivel, de A1 a C2. */
- F.deck=shuffle([...shuffle(conFoto).slice(0,nFoto),...shuffle(sinFoto).slice(0,20-nFoto)]).slice(0,20)
-  .sort((a,b)=>BANK_LV.indexOf(a.lv)-BANK_LV.indexOf(b.lv));
- F.n=0;F.known=0;F.batch=0;F.checkFrom=0;F.checkTo=F.deck.length;bankResetTurn(F);
- F.exList=F.deck.map(c=>{
-  const opts=shuffle([bankCleanEs(c.es),...bankSample(samplePool,3,[c.en.toLowerCase()],[bankCleanEs(c.es).toLowerCase()]).map(w=>bankCleanEs(w.es))]);
-  return{type:"pick",opts};
- });
+ /* Todas las palabras de la lista, de lo fácil a lo difícil:
+    ordenadas por nivel, de A1 a C2. Las listas cortas se pintan
+    enteras de una vez; las muy largas cargan el resto solas al
+    bajar, sin botón de siguiente. */
+ F.deck=[...pool].sort((a,b)=>BANK_LV.indexOf(a.lv)-BANK_LV.indexOf(b.lv));
+ F.n=0;F.known=0;F.allIdx=0;F.checkFrom=0;F.checkTo=0;F.word=null;F.wordFrom="learn";
+ F.shown=Math.min(F.deck.length,F.deck.length<=700?F.deck.length:BANK_CHUNK);
+ /* Las preguntas de la comprobación se arman solo al comprobar,
+    no para miles de palabras que quizá ni se comprueben. */
+ F.exList=[];F.exPool=pool.length>=12?pool:bankPool(F.lv);
+ bankResetTurn(F);
 }
 let bankTimer=null;
 function bankFinish(ok,xp,delay){
@@ -6355,20 +6463,20 @@ function bankSetMode(m){
  if(m==="deck")m="learn";
  if(m==="learn"&&F.cat){F.cat="";bankDeck()}
  if(m!=="explore")F.q="";
- F.mode=m;F.page=0;pFlash();
+ F.mode=m;pFlash();
  const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"});
 }
 function bankSetCat(id){
  clearTimeout(bankTimer);const F=PR.f;
- F.cat=id;F.lv="all";F.mode="learn";F.page=0;F.q="";bankDeck();pFlash();
+ F.cat=id;F.lv="all";F.mode="learn";F.q="";bankDeck();pFlash();
  const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"});
 }
 function bankSearchSubmit(q){
  clearTimeout(bankTimer);const F=PR.f;
- F.q=(q||"").trim();F.mode=F.q?"explore":"cats";F.page=0;pFlash();
+ F.q=(q||"").trim();F.mode=F.q?"explore":"cats";pFlash();
  const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"});
 }
-function bankSetLv(lv){clearTimeout(bankTimer);const F=PR.f;F.lv=lv;F.page=0;if(F.mode==="deck")F.mode="learn";if(F.mode!=="cats")bankDeck();pFlash()}
+function bankSetLv(lv){clearTimeout(bankTimer);const F=PR.f;F.lv=lv;if(F.mode==="deck")F.mode="learn";if(F.mode!=="cats")bankDeck();pFlash()}
 function bankFeed(c){
  const F=PR.f,ex=F.exList[F.n];
  if(ex.type==="match"){
@@ -6384,63 +6492,133 @@ function bankFeed(c){
   </div></div>`;
 }
 
-/* Tarjeta para aprender una palabra: foto, palabra protagonista,
-   traducción visible desde el inicio, audio normal y lento, y una
-   frase real si existe o una descripción corta del tema. */
-function bankLearnCard(w){
- const ex=trExample(w.en);
- /* Descripción solo si la palabra en inglés es semilla exacta de
-    una categoría; si no, la tarjeta se queda limpia con su foto,
-    traducción y audio, sin descripciones de otro tema. */
- const cat=BANK_CATS.find(c=>c.en.includes(w.en.toLowerCase()));
- const desc=cat&&BANK_CAT_UI[cat.id]?capFirst(BANK_CAT_UI[cat.id][1]):"";
+/* Tarjeta pequeña de la lista: solo foto, palabra, audio y
+   traducción corta. Todo lo demás (descripción, frase, deletreo,
+   lento y sugerencias) vive en la ficha que se abre al tocarla. */
+function bankLearnCard(w,idx){
+ const short=capFirst(bankEsAlts(w.es)[0]||bankCleanEs(w.es));
  return `<article class="wordcard learncard">
-  ${wordArt(w.en,w.es)}<span class="wlv">${w.lv}</span>
-  <div class="wrow"><b class="${w.en.length>11?"wlong":""}">${esc(capFirst(w.en))}</b><button class="wsay" data-w="${esc(w.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(w.en)}">${ic("vol")}</button></div>
-  ${/^[a-z]+$/i.test(w.en)&&w.en.length>2?`<div class="lspell">${esc(w.en.toLowerCase().split("").join(" · "))}</div>`:""}
-  <div class="wes">${esc(capFirst(bankCleanEs(w.es)))}</div>
-  ${ex?(()=>{const hi=bankHiExample(ex,w.en,w.es);return `<p class="lex"><span class="lexlab">En una frase</span><b class="en">${hi.en}</b><small>${hi.es}</small></p>`})()
-      :(desc?`<p class="ldesc">${esc(desc)}</p>`:"")}
-  <div class="lrow">
-   <button class="lslow" data-w="${esc(w.en)}" data-act="speak" data-a0="d:w" data-a1="n:.45" aria-label="Escuchar ${esc(w.en)} lento">${ic("vol",14)}Lento</button>
-   ${ex?`<button class="lslow" data-w="${esc(ex.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar la frase">${ic("vol",14)}Escuchar la frase</button>`:""}
-  </div></article>`;
+  <button class="lopen" data-act="bankOpenWord" data-a0="n:${idx}" aria-label="Ver la ficha de ${esc(w.en)}: descripción, ejemplo y sugerencias">
+   ${wordArt(w.en,w.es)}<span class="wlv">${w.lv}</span>
+   <span class="lword ${w.en.length>10?"wlong":""}">${esc(capFirst(w.en))}</span>
+   <span class="wes">${esc(short)}</span>
+  </button>
+  <button class="wsay labsay" data-w="${esc(w.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(w.en)}">${ic("play")}</button>
+ </article>`;
+}
+/* Ficha de una palabra, como la que abría «market»: descripción,
+   significados, deletreo, audio normal y lento, frase real con la
+   palabra resaltada, escuchar la frase y palabras parecidas o
+   sugerencias de la lista. Volver regresa a la lista. */
+function bankWordEntry(w){
+ trIndex();
+ const e=_trMap.get(bankNorm(w.en));
+ if(e)return e;
+ const es=bankEsAlts(w.es);
+ return {en:w.en,es:es.length?es:[bankCleanEs(w.es)],lvs:w.lv?[w.lv]:[],nen:bankNorm(w.en)};
+}
+function bankOpenWord(idx){
+ clearTimeout(bankTimer);const F=PR.f,w=F.deck[idx];if(!w)return;
+ F.word=w;F.wordFrom="learn";F.mode="word";bankBody();bankScrollTop();
+}
+function bankOpenRelated(en){
+ clearTimeout(bankTimer);const F=PR.f;
+ const e=trIndex().find(x=>x.nen===bankNorm(en));if(!e)return;
+ F.word={en:e.en,es:e.es.join(", "),lv:e.lvs[0]||""};F.mode="word";
+ bankBody();bankScrollTop();
+}
+function bankBackToList(){
+ clearTimeout(bankTimer);const F=PR.f;
+ F.mode=F.wordFrom==="all"?"all":"learn";F.word=null;bankBody();bankScrollTop();
+}
+function bankWordDetail(w){
+ const F=PR.f,e=bankWordEntry(w),ex=trExample(e.en),theme=wordTheme(e.en,e.es[0]||"");
+ let rel=trRelated(e),relLab="Palabras parecidas";
+ if(!rel.length&&F.deck&&F.deck.length>1){
+  rel=bankSample(F.deck,8,[e.nen],[])
+   .map(x=>({en:x.en,es:[bankEsAlts(x.es)[0]||bankCleanEs(x.es)]}));
+  relLab="Sugerencias de esta lista";
+ }
+ return `<article class="trcard worddetail">
+  <div class="trhead">${wordArt(e.en,e.es[0]||"")}
+   <div class="trmain">
+    <div class="en">${esc(capFirst(e.en))}</div>
+    ${/^[a-z]+$/i.test(e.en)&&e.en.length>2?`<div class="trspell">${esc(e.en.toLowerCase().split("").join(" · "))}</div>`:""}
+    <div class="trmeta">${e.lvs.map(lv=>`<span class="pill lv">Nivel ${lv}</span>`).join("")}${theme?`<span class="pill" style="background:#e7f8f1;color:#065f46">${esc(theme)}</span>`:""}</div>
+    <p class="trdesc">${esc(trDesc(e))}</p>
+    <div class="trmean"><span class="lab" style="font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)">Significados</span>
+     ${e.es.map((m,j)=>`<div><span class="n">${j+1}</span><b>${esc(capFirst(m))}</b></div>`).join("")}</div>
+    <div class="trbtns">
+     <button class="btn btn-red" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w">${ic("vol",17)}Escuchar</button>
+     <button class="btn btn-navy" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" data-a1="n:.45">${ic("vol",17)}Lento</button>
+     <button class="btn btn-ghost" data-w="${esc(e.en)}" data-act="trRepeat" data-a0="t:">${ic("mic",17)}Repetir con micrófono</button>
+    </div>
+    <div class="trfeed" id="trfeed" role="status"></div>
+   </div></div>
+  ${ex?(()=>{const hi=bankHiExample(ex,e.en,e.es.join(", "));return `<div class="trex"><span class="lab">En una frase</span>
+    <p class="en">${hi.en}</p><p class="es">${hi.es}</p>
+    <div class="trbtns"><button class="btn btn-navy sm" data-w="${esc(ex.en)}" data-act="speak" data-a0="d:w">${ic("vol",15)}Escuchar la frase</button>
+    <button class="btn btn-ghost sm" data-w="${esc(ex.en)}" data-act="speak" data-a0="d:w" data-a1="n:.55">${ic("vol",15)}Lento</button></div></div>`})():""}
+  ${rel.length?`<div class="trex"><span class="lab">${relLab}</span><div class="trrel">${rel.map(x=>
+    `<button data-w="${esc(x.en)}" data-act="bankOpenRelated" data-a0="d:w">${esc(capFirst(x.en))} <small>${esc(capFirst(x.es[0]||""))}</small></button>`).join("")}</div></div>`:""}
+ </article>`;
+}
+/* Acciones de la lista: «Aprender todo» la recorre palabra por
+   palabra y comprobar sigue siendo opcional. */
+function bankLearnActions(){
+ return `<button class="btn btn-red" data-act="bankLearnAll">${ic("play",16)}Aprender todo</button>
+    <button class="btn btn-navy" data-act="bankCheckStart">${ic("cards",16)}Comprobar lo aprendido</button>`;
+}
+function bankLearnFoot(){
+ const F=PR.f;
+ return `<div class="learnfoot">${bankLearnActions()}</div>
+   <p class="learnhint">Aprender todo recorre la lista palabra por palabra, con foto, audio, descripción y ejemplo. La comprobación es opcional: ${Math.min(21,F.deck.length)} preguntas cortas de esta lista.</p>`;
 }
 function bankScrollTop(){const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"})}
-function bankLearnNext(){clearTimeout(bankTimer);const F=PR.f;
- if((F.batch+1)*BANK_BATCH<F.deck.length)F.batch++;
- F.mode="learn";bankBody();bankScrollTop()}
-function bankLearnPrev(){clearTimeout(bankTimer);const F=PR.f;
- if(F.batch>0)F.batch--;F.mode="learn";bankBody();bankScrollTop()}
-/* Comprobación opcional de la tanda que acabas de ver: solo esas
-   las palabras de la tanda, con la carta «?» que se voltea al responder. */
+/* Aprender todo: la lista completa, una palabra a la vez, con su
+   foto, audio, traducción, descripción y ejemplo. Si venías de la
+   ficha de una palabra, empieza en esa palabra. */
+function bankLearnAll(){clearTimeout(bankTimer);const F=PR.f;
+ if(!F.deck.length)bankDeck();
+ let idx=0;
+ if(F.word){const j=F.deck.findIndex(w=>bankNorm(w.en)===bankNorm(F.word.en));if(j>=0)idx=j}
+ F.allIdx=idx;F.word=null;F.wordFrom="all";F.mode="all";bankBody();bankScrollTop()}
+function bankLearnAllLv(lv){clearTimeout(bankTimer);const F=PR.f;
+ F.lv=lv;F.cat="";F.q="";bankDeck();F.mode="all";F.allIdx=0;pFlash();bankScrollTop()}
+function bankAllNext(){clearTimeout(bankTimer);const F=PR.f;
+ if(F.allIdx<F.deck.length-1)F.allIdx++;F.mode="all";F.word=null;bankBody();bankScrollTop()}
+function bankAllPrev(){clearTimeout(bankTimer);const F=PR.f;
+ if(F.allIdx>0)F.allIdx--;F.mode="all";F.word=null;bankBody();bankScrollTop()}
+/* Comprobación opcional de la lista: 21 preguntas cortas al azar
+   de sus palabras, con la carta «?» que se voltea al responder. */
 function bankCheckStart(){clearTimeout(bankTimer);const F=PR.f;
- F.checkFrom=F.batch*BANK_BATCH;
- F.checkTo=Math.min(F.deck.length,F.checkFrom+BANK_BATCH);
- F.n=F.checkFrom;F.known=0;F.mode="deck";bankResetTurn(F);
- bankBody();bankScrollTop()}
+ if(!F.deck.length)bankDeck();
+ const size=Math.min(21,F.deck.length);
+ const start=F.deck.length>size?Math.floor(Math.random()*(F.deck.length-size+1)):0;
+ F.word=null;F.checkFrom=start;F.checkTo=start+size;
+ F.n=start;F.known=0;F.mode="deck";F.exList=[];
+ for(let i=start;i<start+size;i++){const c=F.deck[i];
+  F.exList[i]={type:"pick",opts:shuffle([bankCleanEs(c.es),...bankSample(F.exPool&&F.exPool.length?F.exPool:F.deck,3,[c.en.toLowerCase()],[bankCleanEs(c.es).toLowerCase()]).map(w=>bankCleanEs(w.es))])};
+ }
+ bankResetTurn(F);bankBody();bankScrollTop()}
 function bankBackToLearn(){clearTimeout(bankTimer);const F=PR.f;
- F.mode="learn";F.batch=Math.floor((F.checkFrom||0)/BANK_BATCH);
- bankBody();bankScrollTop()}
-function bankAfterCheck(){clearTimeout(bankTimer);const F=PR.f;
- F.mode="learn";
- F.batch=F.checkTo<F.deck.length?Math.floor(F.checkTo/BANK_BATCH):0;
- bankBody();bankScrollTop()}
+ F.mode="learn";F.word=null;bankBody();bankScrollTop()}
 function bankBody(){
  const F=PR.f,el=$("#bankbody");if(!el)return;
+ bankObsOff();
  if(F.mode==="cats"){
-  const work=["trabajo","salud","dinero"].map(id=>BANK_CATS.find(c=>c.id===id)).filter(Boolean);
-  const rest=BANK_CATS.filter(c=>!work.includes(c));
+  const top=["diario","comida","casa","cuerpo"].map(id=>BANK_CATS.find(c=>c.id===id)).filter(Boolean);
+  const rest=BANK_CATS.filter(c=>!top.includes(c));
   el.innerHTML=`<section class="vlearn">
    <div class="vhead vhomehead"><div><span class="veyebrow">Vocabulario</span><h2>Vocabulario en inglés</h2>
-   <p>Aprende palabras con foto, audio y significado, en tandas de 10. Elige una lista por tema o por tu nivel.</p></div>
+   <p>Aprende palabras con foto, audio y significado. Elige una lista por tema o por tu nivel y mira todas sus palabras.</p></div>
    ${bankSearchBar()}</div>
    ${bankSummary()}
-   <div class="vgroup">${bankGroupHead("Para tu trabajo","Las listas que más se usan en llamadas, citas y cuentas.")}
-    <div class="listgrid">${work.map(bankListCard).join("")}</div></div>
-   <div class="vgroup">${bankGroupHead("Listas por nivel","De A1 a C2, según el Marco Común Europeo. Entra a tu nivel y aprende de 10 en 10.")}
+   <div class="vgroup">${bankGroupHead("Para todos los días","Lo primero para moverte en inglés fuera del trabajo.")}
+    <div class="listgrid4">${top.map(bankListCard).join("")}</div></div>
+   <div class="vgroup">${bankGroupHead("Listas por nivel","De A1 a C2, según el Marco Común Europeo. Entra a tu nivel y mira todas las palabras.")}
     ${bankLevelLists()}</div>
-   <div class="vgroup">${bankGroupHead("Temas de todos los días","Listas por tema, con imagen y audio en cada palabra.")}
+   <div class="vgroup">${bankGroupHead("Más temas","Trabajo, salud, viajes y todo lo demás, lista por lista.")}
     <div class="listgrid">${rest.map(bankListCard).join("")}</div></div>
   </section>`;
   return;
@@ -6449,10 +6627,10 @@ function bankBody(){
   const lists=F.q?bankMatchingLists(F.q):[];
   el.innerHTML=`<section class="vlearn">
    <div class="vhead"><div><span class="veyebrow">Vocabulario</span><h2>${F.q?"Palabras encontradas":esc(bankLvLabel(F.lv))}</h2>
-   <p>${F.q?"Resultados para “"+esc(F.q)+"”":bankCount(bankPool(F.lv).length)+" para aprender de 10 en 10, con foto y audio."}</p></div>
+   <p>${F.q?"Resultados para “"+esc(F.q)+"”":bankCount(bankPool(F.lv).length)+" para aprender, con foto y audio."}</p></div>
    ${bankSearchBar()}</div>
    <div class="qcatbar" style="margin:18px 0 12px"><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats" style="margin-left:0">${ic("back",15)}Volver a listas</button>
-   ${!F.q?`<button class="btn btn-red sm" data-act="bankSetLevelList" data-a0="s:${F.lv}">${ic("cards",15)}Aprender esta lista</button>`:""}
+   ${!F.q?`<button class="btn btn-ghost sm" data-act="bankSetLevelList" data-a0="s:${F.lv}">${ic("cards",15)}Ver todas las palabras</button><button class="btn btn-red sm" data-act="bankLearnAllLv" data-a0="s:${F.lv}">${ic("play",15)}Aprender todo</button>`:""}
    <span class="qlv">${esc(bankLvLabel(F.lv))}</span></div>
    ${lists.length?`<div class="vsugg" style="margin:4px 0 18px"><h3>Listas que coinciden</h3>
     <div class="listgrid" style="margin-top:12px">${lists.map(bankListCard).join("")}</div></div>`:""}
@@ -6460,38 +6638,65 @@ function bankBody(){
   bankGrid();return;
  }
  if(!F.deck.length||!F.exList)bankDeck();
- if(F.mode==="learn"){
-  const batches=Math.max(1,Math.ceil(F.deck.length/BANK_BATCH));
-  if(F.batch>=batches)F.batch=batches-1;if(F.batch<0)F.batch=0;
-  const from=F.batch*BANK_BATCH,slice=F.deck.slice(from,from+BANK_BATCH);
-  const last=from+slice.length>=F.deck.length;
+ if(F.mode==="learn"||F.mode==="word"||F.mode==="all"){
+  if(F.mode==="word"&&F.word){
+   el.innerHTML=`<section class="vlearn learnstage">
+   ${bankSearchRow()}
+   <div class="qtop"><button class="btn btn-ghost sm" data-act="bankBackToList" aria-label="Volver a la lista">${ic("back",15)}Volver a la lista</button><span class="qcatchip">${ic("az")}${esc(bankListName())}</span><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats">Cambiar lista</button></div>
+   ${bankWordDetail(F.word)}
+   ${bankLearnFoot()}
+  </section>`;
+   return;
+  }
+  if(F.mode==="all"){
+   if(F.allIdx>=F.deck.length)F.allIdx=F.deck.length-1;if(F.allIdx<0)F.allIdx=0;
+   const w=F.deck[F.allIdx],last=F.allIdx>=F.deck.length-1;
+   el.innerHTML=`<section class="vlearn learnstage">
+   ${bankSearchRow()}
+   <div class="qtop"><button class="btn btn-ghost sm" data-act="bankBackToLearn" aria-label="Volver a la lista completa">${ic("back",15)}Volver a la lista</button><span class="qcatchip">${ic("az")}${esc(bankListName())}</span><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats">Cambiar lista</button></div>
+   <div class="learnhead"><span class="veyebrow">Aprender todo</span>
+    <h2>${esc(bankListName())}</h2>
+    <p>Palabra por palabra: mira la foto, escúchala, lee su descripción y su ejemplo. Avanza cuando quieras.</p></div>
+   <div class="prog" style="margin:16px 0 4px" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((F.allIdx+1)/F.deck.length*100)}" aria-label="Avance en la lista"><i style="width:${(F.allIdx+1)/F.deck.length*100}%"></i></div>
+   ${bankWordDetail(w)}
+   <div class="learnfoot">
+    <button class="btn btn-ghost" data-act="bankAllPrev" ${F.allIdx<=0?"disabled":""}>${ic("back",15)}Anterior</button>
+    <button class="btn btn-navy" data-act="bankCheckStart">${ic("cards",16)}Comprobar lo aprendido</button>
+    ${last?`<button class="btn btn-red" data-act="bankBackToLearn">Terminar y volver a la lista ${ic("arr",16)}</button>`
+          :`<button class="btn btn-red" data-act="bankAllNext">Siguiente palabra ${ic("arr",16)}</button>`}
+   </div>
+  </section>`;
+   return;
+  }
+  if(!F.shown||F.shown>F.deck.length)F.shown=Math.min(F.deck.length,F.deck.length<=700?F.deck.length:BANK_CHUNK);
   el.innerHTML=`<section class="vlearn learnstage">
+   ${bankSearchRow()}
    <div class="qtop"><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats" aria-label="Volver a las listas de vocabulario">${ic("back",15)}Volver</button><span class="qcatchip">${ic("az")}${esc(bankListName())}</span><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats">Cambiar lista</button></div>
    <div class="learnhead"><span class="veyebrow">Aprende primero</span>
-    <h2>Tanda ${F.batch+1} de ${batches}: ${esc(bankListName())}</h2>
-    <p>Mira la foto, escucha cada palabra y lee su significado. Sin examen: primero se aprende.</p></div>
-   <div style="display:flex;align-items:center;gap:14px;margin:16px 0 18px"><div class="prog" style="flex:1"><i style="width:${(from+slice.length)/F.deck.length*100}%"></i></div>
-   <b style="font-size:13px;color:var(--mut)">${from+1}–${from+slice.length} de ${F.deck.length} palabras</b></div>
-   <div class="learngrid">${slice.map(bankLearnCard).join("")}</div>
-   <div class="learnfoot">
-    ${F.batch>0?`<button class="btn btn-ghost" data-act="bankLearnPrev">${ic("back",15)}Tanda anterior</button>`:""}
-    <button class="btn btn-navy" data-act="bankCheckStart">${ic("cards",16)}Comprobar lo aprendido</button>
-    ${last?`<button class="btn btn-red" data-act="pFlash" data-a0="b:true">Aprender otras ${F.deck.length} palabras ${ic("arr",16)}</button>`
-          :`<button class="btn btn-red" data-act="bankLearnNext">Siguiente tanda ${ic("arr",16)}</button>`}
-   </div>
-   <p class="learnhint">La comprobación es opcional: ${slice.length} preguntas cortas solo de esta tanda. Si prefieres, sigue aprendiendo y compruebas después.</p>
+    <h2>${esc(bankListName())}</h2>
+    <p>Todas las palabras de esta lista en una sola página: baja y míralas, escucha cada una y toca la que quieras para ver su descripción y un ejemplo. Sin examen: primero se aprende.</p></div>
+   <div class="learnacts">${bankLearnActions()}</div>
+   <div class="learngrid" id="learngrid">${F.deck.slice(0,F.shown).map((w,j)=>bankLearnCard(w,j)).join("")}</div>
+   ${F.shown<F.deck.length?'<div id="bankmore" class="bankmore" aria-hidden="true"></div>':""}
+   ${bankLearnFoot()}
   </section>`;
+  bankArmMore(()=>{
+   const g=$("#learngrid"),m=$("#bankmore");if(!g||!m)return false;
+   const from=F.shown;F.shown=Math.min(F.deck.length,from+BANK_CHUNK);
+   g.insertAdjacentHTML("beforeend",F.deck.slice(from,F.shown).map((w,j)=>bankLearnCard(w,from+j)).join(""));
+   if(F.shown>=F.deck.length){m.remove();return false}
+   return true;
+  });
   return;
  }
  const checkTo=F.checkTo||F.deck.length,checkFrom=F.checkFrom||0,checkN=checkTo-checkFrom;
- if(F.n>=checkTo){const lastCheck=checkTo>=F.deck.length;
-  el.innerHTML=`<div class="panel flash" style="padding:32px;text-align:center">
-  <h3 style="justify-content:center">${ic("trophy")}Comprobaste la tanda: ${F.known} de ${checkN}</h3>
-  <p class="hint">${F.known>=checkN-1?"Ya las tienes. A usarlas en una frase, que ahí es donde valen.":"Sin drama: repasa la tanda una vez más y se fijan. Aprender primero, comprobar después."}</p>
+ if(F.n>=checkTo){
+  el.innerHTML=bankSearchRow()+`<div class="panel flash" style="padding:32px;text-align:center">
+  <h3 style="justify-content:center">${ic("trophy")}Comprobaste lo aprendido: ${F.known} de ${checkN}</h3>
+  <p class="hint">${F.known>=checkN-1?"Ya las tienes. A usarlas en una frase, que ahí es donde valen.":"Sin drama: repasa la lista una vez más y se fijan. Aprender primero, comprobar después."}</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-   <button class="btn btn-ghost" data-act="bankBackToLearn">Repasar esta tanda</button>
-   ${lastCheck?`<button class="btn btn-red" data-act="pFlash" data-a0="b:true">Aprender otras ${F.deck.length} palabras</button>`
-              :`<button class="btn btn-red" data-act="bankAfterCheck">Siguiente tanda ${ic("arr",16)}</button>`}
+   <button class="btn btn-ghost" data-act="bankBackToLearn">Repasar la lista</button>
+   <button class="btn btn-red" data-act="bankLearnAll">${ic("play",15)}Aprender todo</button>
    <button class="btn btn-ghost" data-act="bankSetMode" data-a0="s:cats">Otras listas</button></div></div>`;return}
  const c=F.deck[F.n],ex=F.exList[F.n],kind=BANK_KINDS[ex.type];
  const photoRow=`<div class="qphoto qflip ${F.answered?"flip":""}"><div class="qflipin"><div class="qface qfront" aria-hidden="true"><span>?</span></div><div class="qface qback" aria-hidden="${!F.answered}">${wordArt(c.en,c.es)}</div></div></div>`;
@@ -6526,8 +6731,8 @@ function bankBody(){
     <div class="matchcol">${ex.right.map(id=>pairBtn("r",id)).join("")}</div>
    </div>`;
  }
- el.innerHTML=`<div class="flash qstage">
-  <div class="qtop"><button class="btn btn-ghost sm" data-act="bankBackToLearn" aria-label="Volver a la tanda que estabas aprendiendo">${ic("back",15)}Volver</button><span class="qcatchip">${ic("az")}${esc(bankListName())}</span><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats">Cambiar lista</button></div>
+ el.innerHTML=bankSearchRow()+`<div class="flash qstage">
+  <div class="qtop"><button class="btn btn-ghost sm" data-act="bankBackToLearn" aria-label="Volver a la lista que estabas aprendiendo">${ic("back",15)}Volver</button><span class="qcatchip">${ic("az")}${esc(bankListName())}</span><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats">Cambiar lista</button></div>
   <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="prog" style="flex:1"><i style="width:${(F.n-checkFrom)/checkN*100}%"></i></div>
   <b style="font-size:13px;color:var(--mut)">${F.n-checkFrom+1} / ${checkN}</b></div>
   <div class="qhead"><span class="qkind">${ic(kind[0])}Comprobar lo aprendido · ${kind[1]}</span><span class="qlv">${c.lv}</span></div>
@@ -6544,29 +6749,35 @@ function bankBody(){
  }
 }
 function bankNorm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
-function bankSearch(v){const F=PR.f;F.q=v;F.page=0;
+function bankSearch(v){const F=PR.f;F.q=v;
  const refocus=()=>{const i=$("#bankq");if(i){i.focus({preventScroll:true});try{i.setSelectionRange(i.value.length,i.value.length)}catch(e){}}};
  if(!v.trim()){if(F.mode==="explore"){F.mode="cats";bankBody();refocus()}return}
  if(F.mode!=="explore"){clearTimeout(bankTimer);F.mode="explore";bankBody();refocus()}else bankGrid()}
-function bankSetTheme(name){PR.f.theme=name;PR.f.page=0;bankBody()}
-function bankPage(d){PR.f.page+=d;bankGrid();const g=$("#bankgrid");if(g)g.scrollIntoView({block:"start",behavior:"smooth"})}
+function bankSetTheme(name){PR.f.theme=name;bankBody()}
+/* Resultados y exploración: todas las palabras en una página,
+   7 por fila en PC hacia abajo, sin paginador. Las listas muy
+   largas cargan el resto solas al bajar. */
 function bankGrid(){
  const F=PR.f,el=$("#bankgrid");if(!el)return;
+ bankObsOff();
  const q=bankNorm(F.q.trim());
  let list=bankPool(F.lv);
  if(F.theme)list=list.filter(w=>bankWordCats(w).includes(F.theme));
  if(q)list=list.filter(w=>bankNorm(w.en).includes(q)||bankNorm(w.es).includes(q));
- const per=48,pages=Math.max(1,Math.ceil(list.length/per));
- if(F.page>=pages)F.page=pages-1;if(F.page<0)F.page=0;
- const slice=list.slice(F.page*per,F.page*per+per);
- el.innerHTML=(list.length?`<div class="bankgrid">${slice.map(w=>wordCard(w.en,w.es,w.lv)).join("")}</div>`
+ F.exploreList=list;
+ F.exploreShown=Math.min(list.length,list.length<=700?list.length:BANK_CHUNK);
+ el.innerHTML=(q&&list.length?`<p style="font-size:13px;font-weight:700;color:var(--mut);margin:0 0 12px">${list.length} ${list.length===1?"palabra":"palabras"}</p>`:"")
+ +(list.length?`<div class="bankgrid" id="exploregrid">${list.slice(0,F.exploreShown).map(w=>wordCard(w.en,w.es,w.lv,null,true)).join("")}</div>`
+   +(F.exploreShown<list.length?'<div id="bankmore" class="bankmore" aria-hidden="true"></div>':"")
  :`<div class="empty">Ninguna palabra coincide con “${esc(F.q)}”. Prueba con otra.</div>`)
- +`<div class="bankpager">
-   <button class="btn btn-ghost sm" ${F.page<=0?"disabled":""} data-act="bankPage" data-a0="n:-1">${ic("back",15)}Anterior</button>
-   <b style="font-size:13px;color:var(--mut)">Página ${F.page+1} de ${pages} · ${bankCount(list.length)}</b>
-   <button class="btn btn-ghost sm" ${F.page>=pages-1?"disabled":""} data-act="bankPage" data-a0="n:1">Siguiente ${ic("arr",15)}</button>
-  </div>`
  +(list.length<=12?bankSuggestions():"");
+ bankArmMore(()=>{
+  const g=$("#exploregrid"),m=$("#bankmore");if(!g||!m)return false;
+  const from=F.exploreShown;F.exploreShown=Math.min(F.exploreList.length,from+BANK_CHUNK);
+  g.insertAdjacentHTML("beforeend",F.exploreList.slice(from,F.exploreShown).map(w=>wordCard(w.en,w.es,w.lv,null,true)).join(""));
+  if(F.exploreShown>=F.exploreList.length){m.remove();return false}
+  return true;
+ });
 }
 function pTyping(fresh){
  if(!PR.t||fresh)PR.t={text:TYPE_TEXTS[Math.floor(Math.random()*TYPE_TEXTS.length)],val:"",start:null,sec:60,done:false};
@@ -7065,7 +7276,7 @@ function songQRetry(){SQ={i:SQ.i,n:0,ok:0,picked:null};renderSongQ()}
 function songQNext(){SQ.n++;SQ.picked=null;renderSongQ()}
 function copyProgress(){copyText(progressCode())}
 function copyLastDoc(){copyText(window._lastDoc)}
-const ACTS={bankAfterCheck,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankLearnNext,bankLearnPrev,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPage,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pListen,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
+const ACTS={bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pListen,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
 function actArg(v,el,e){const t=v.slice(0,2),r=v.slice(2);
  if(t==="s:")return r;
  if(t==="n:")return Number(r);
@@ -7409,7 +7620,7 @@ document.addEventListener("focusout",e=>{
  const el=e.target.closest&&e.target.closest(".whov");
  if(el)whovHide();
 });
-const WHOV_NAV=new Set(["go","navGo","goLessonTopic","goBank","goBankDeck","goBankWord","goTranslator","trPick","openUnit","openUnitVideo","goConv","goPractice","goLearnCat","goSongPage","showSectionPage","bankPage","plNext","plBack","plGo"]);
+const WHOV_NAV=new Set(["go","navGo","goLessonTopic","goBank","goBankDeck","goBankWord","goTranslator","trPick","openUnit","openUnitVideo","goConv","goPractice","goLearnCat","goSongPage","showSectionPage","bankOpenWord","bankOpenRelated","bankBackToList","bankLearnAll","bankLearnAllLv","bankAllNext","bankAllPrev","plNext","plBack","plGo"]);
 document.addEventListener("click",e=>{
  if(!matchMedia("(hover:none), (pointer:coarse)").matches)return;
  const el=e.target.closest&&e.target.closest(".whov");
