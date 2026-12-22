@@ -1993,14 +1993,19 @@ html,body{overflow-x:hidden}
  var en=false;try{en=localStorage.getItem("pe-lang")==="en"}catch(e){}
  if(en)document.getElementById("pe-msg").textContent="Loading…";
  var bar=document.getElementById("pe-topbar"),pending=0,showT=0;
+ var loadStarted=Date.now(),loadDone=false;
  function barOn(){clearTimeout(showT);showT=setTimeout(function(){bar.classList.add("on")},220)}
  function barOff(){clearTimeout(showT);bar.classList.remove("on")}
  window.PELoading={
-  done:function(){requestAnimationFrame(function(){requestAnimationFrame(function(){
+  /* Duración mínima breve: que la animación se aprecie sin hacer esperar de más.
+     Si la carga real tarda más, no se agrega tiempo extra. */
+  done:function(){if(loadDone)return;loadDone=true;
+   var wait=Math.max(0,1300-(Date.now()-loadStarted));
+   setTimeout(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){
    document.body.classList.add("pe-ready");
    var l=document.getElementById("pe-loader");if(l)l.classList.add("off");
    setTimeout(function(){if(l&&l.parentNode)l.parentNode.removeChild(l)},600);
-  })})},
+  })})},wait)},
   bar:function(on){if(on)barOn();else barOff()}
  };
  /* Si algo falla cargando, nunca dejar la pantalla pegada */
