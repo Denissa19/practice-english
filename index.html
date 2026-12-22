@@ -105,7 +105,7 @@ h2.sec{font-size:clamp(24px,3vw,33px);font-weight:800}
 .hero-stats span{font-size:11.5px;color:#9db1d6;font-weight:600}
 .paths{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
 .path{border-radius:26px;padding:28px;position:relative;overflow:hidden;text-align:left;width:100%;transition:.22s cubic-bezier(.25,.8,.35,1)}
-.path:hover{transform:translateY(-1px)}
+.path:hover{border-color:var(--navy)}
 .path.a{background:linear-gradient(125deg,#e81c3a,#a30d27 78%);color:#fff;box-shadow:0 18px 40px rgba(232,28,58,.3)}
 .path.b{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
 .path .ring{position:absolute;right:-60px;top:-60px;width:190px;height:190px;border:26px solid rgba(255,255,255,.13);border-radius:50%}
@@ -121,7 +121,7 @@ h2.sec{font-size:clamp(24px,3vw,33px);font-weight:800}
 .rolechips span{font-size:12px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:99px}
 .skills{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
 .skill{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:left;transition:.22s cubic-bezier(.25,.8,.35,1);box-shadow:var(--shadow)}
-.skill:hover{transform:translateY(-1px)}
+.skill:hover{border-color:var(--navy)}
 .sic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px;color:#fff;flex:none}
 .sic .ic{width:22px;height:22px;display:block;stroke-width:2.1}
 .skill b{font-size:14px;display:block;line-height:1.2}.skill span:not(.sic){font-size:12px;color:var(--mut);display:block;margin-top:4px;line-height:1.35}
@@ -130,7 +130,7 @@ h2.sec{font-size:clamp(24px,3vw,33px);font-weight:800}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:9px;display:block}
 .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .topic{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;text-align:left;transition:.22s cubic-bezier(.25,.8,.35,1);box-shadow:var(--shadow);display:flex;flex-direction:column;width:100%}
-.topic:hover{transform:translateY(-1px)}
+.topic:hover{border-color:var(--navy)}
 .topic .top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
 .mono{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:16px;color:#fff}
 .topic h3{font-size:18.5px;font-weight:700;line-height:1.15}
@@ -213,7 +213,7 @@ h2.sec{font-size:clamp(24px,3vw,33px);font-weight:800}
 @media(max-width:820px){.scengrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.scengrid{grid-template-columns:1fr}}
 .scen{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:13px;text-align:left;box-shadow:var(--shadow);transition:.22s cubic-bezier(.25,.8,.35,1);width:100%}
-.scen:hover{border-color:var(--navy);transform:translateY(-1px)}
+.scen:hover{border-color:var(--navy)}
 .scen .wart{width:min(192px,100%);margin:0 auto;border-radius:14px}
 .scen b{font-family:var(--disp);font-size:18px;color:var(--navy);display:block;margin-top:12px}
 .scen span{font-size:13px;color:var(--mut);font-weight:700;display:block;margin-top:3px;line-height:1.45}
@@ -226,7 +226,7 @@ h2.sec{font-size:clamp(24px,3vw,33px);font-weight:800}
 .vf b{font-size:15.5px;line-height:1.2}
 .vf span{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.55}
 .file{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:14px;border:1.5px solid #e8eaed;margin-bottom:9px;transition:.22s cubic-bezier(.25,.8,.35,1);background:#fff;min-height:56px}
-.file:hover{border-color:var(--red);transform:translateX(1px)}
+.file:hover{border-color:var(--red)}
 .file .fic{width:38px;height:38px;flex:none;border-radius:11px;background:#ffe3e9;color:var(--red2);display:grid;place-items:center;font-size:9px;font-weight:800}
 .file .fic.vid{background:#f3f4f6;color:var(--navy2)}.file .fic.dir{background:#fff3d6;color:#8a5b00}
 .file b{font-size:13px;line-height:1.35;display:block;word-break:break-word}
@@ -243,7 +243,7 @@ h2.sec{font-size:clamp(24px,3vw,33px);font-weight:800}
 .explain.ok{background:#e7f8f1;color:#065f46}.explain.no{background:#ffeef1;color:#8c0b22}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .role{border-radius:22px;padding:24px;color:#fff;text-align:left;position:relative;overflow:hidden;transition:.22s cubic-bezier(.25,.8,.35,1);min-height:200px;display:flex;flex-direction:column;width:100%}
-.role:hover{transform:translateY(-1px)}
+.role:hover{border-color:var(--navy)}
 .role::after{content:"";position:absolute;right:-50px;top:-50px;width:150px;height:150px;border:22px solid rgba(255,255,255,.14);border-radius:50%}
 .role .sic{background:rgba(255,255,255,.18);width:46px;height:46px;border-radius:14px}
 .role h3{font-size:20px;font-weight:800;position:relative}
@@ -268,7 +268,7 @@ h2.sec{font-size:clamp(24px,3vw,33px);font-weight:800}
 @keyframes wv{from{height:7px}to{height:38px}}
 .st-btns{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-top:18px;position:relative}
 .micbtn{width:66px;height:66px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(232,28,58,.45);transition:.22s cubic-bezier(.25,.8,.35,1);flex:none}
-.micbtn:hover{transform:scale(1.03)}.micbtn.on{background:#fff;color:var(--red);animation:pulse 1.4s infinite}
+.micbtn:hover{border-color:var(--navy)}.micbtn.on{background:#fff;color:var(--red);animation:pulse 1.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,28,58,.55)}100%{box-shadow:0 0 0 22px rgba(232,28,58,0)}}
 .micbtn .ic{width:26px;height:26px}
 textarea.ans{width:100%;margin-top:18px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);border-radius:17px;color:#fff;font:inherit;font-size:15.5px;line-height:1.6;padding:17px;min-height:118px;resize:vertical;position:relative}
@@ -323,7 +323,7 @@ textarea.ans::placeholder{color:#7e93bd}textarea.ans:focus{outline:none;border-c
    La elegida se llena de azul y lleva su marca, sin adivinar. */
 .pickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:22px 0 20px}
 .pickcard{display:flex;gap:13px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:19px;padding:16px 17px;box-shadow:var(--shadow);transition:border-color .22s cubic-bezier(.25,.8,.35,1),background .22s cubic-bezier(.25,.8,.35,1),transform .22s cubic-bezier(.25,.8,.35,1);min-height:78px;width:100%}
-.pickcard:hover{border-color:var(--navy);transform:translateY(-1px)}
+.pickcard:hover{border-color:var(--navy)}
 .pickcard .pic{width:42px;height:42px;flex:none;border-radius:50%;background:var(--pic,#f3f4f6);color:#fff;display:grid;place-items:center}
 .pickcard .pic .ic{width:21px;height:21px}
 .pickcard b{font-family:var(--disp);font-size:16.5px;line-height:1.15;display:block;color:var(--navy)}
@@ -360,7 +360,7 @@ textarea.ans::placeholder{color:#7e93bd}textarea.ans:focus{outline:none;border-c
 .lvseg button,.lvcard,.levels div{--a:#122c5c;--b:#0a1f44;--s:rgba(10,31,68,.28);position:relative;overflow:hidden;background:#fff;border-color:var(--line);box-shadow:var(--shadow);transition:transform .22s cubic-bezier(.25,.8,.35,1),box-shadow .22s cubic-bezier(.25,.8,.35,1),border-color .22s cubic-bezier(.25,.8,.35,1)}
 .lvseg button b,.lvcard b,.levels b{position:relative;color:var(--b)}
 .lvseg button span,.lvcard span,.levels span{position:relative;color:var(--mut)}
-.lvseg button:hover,.lvcard:hover{transform:translateY(-1px);border-color:var(--a);box-shadow:0 14px 26px -10px var(--s)}
+.lvseg button:hover,.lvcard:hover{border-color:var(--a);box-shadow:0 14px 26px -10px var(--s)}
 .lvseg button.on,.levels div.you{background:linear-gradient(140deg,var(--a) 0%,var(--b) 88%);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 18px rgba(0,0,0,.18),0 14px 28px -10px var(--s)}
 .lvseg button.on b,.lvseg button.on span,.levels div.you b,.levels div.you span{color:#fff}
 .lvseg button:nth-child(1){--a:#122c5c;--b:#0a1f44;--s:rgba(10,31,68,.28)}
@@ -641,7 +641,7 @@ span.ucheck:hover{border-color:var(--line);color:var(--mut)}
 .bewarn .ic{color:#a86e00;flex:none;margin-top:2px}
 .beopts{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:4px}
 .beopt{font-family:var(--disp);font-size:23px;font-weight:800;padding:18px 8px;border:2px solid var(--line);border-radius:17px;background:#fff;min-height:68px;transition:.22s cubic-bezier(.25,.8,.35,1);color:var(--navy)}
-.beopt:hover{border-color:var(--navy);transform:translateY(-1px)}
+.beopt:hover{border-color:var(--navy)}
 .beopt.ok{border-color:var(--green);background:#e7f8f1;color:#065f46}
 .beopt.no{border-color:var(--red);background:#ffeef1;color:#8c0b22}
 .beopt:disabled{cursor:default;transform:none}
@@ -694,7 +694,7 @@ span.ucheck:hover{border-color:var(--line);color:var(--mut)}
 .hardband{margin-top:46px}
 .hardgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .hardcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;text-align:left;transition:.22s cubic-bezier(.25,.8,.35,1);box-shadow:var(--shadow);display:flex;flex-direction:column;width:100%}
-.hardcard:hover{transform:translateY(-1px);border-color:#c9d6f2}
+.hardcard:hover{border-color:#c9d6f2}
 .hardcard .htop{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:13px}
 .hardcard h3{font-size:18.5px;font-weight:800;line-height:1.15}
 .hardcard .hen{font-family:var(--disp);font-size:14px;font-weight:700;color:var(--red2);margin-top:5px}
@@ -845,14 +845,14 @@ select.light:focus{outline:none;border-color:var(--navy)}
 .songchips button:hover{background:#fff;color:var(--navy)}
 .songgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 .songcard{background:#fff;border:1px solid var(--line);border-radius:20px;text-align:left;transition:.22s cubic-bezier(.25,.8,.35,1);box-shadow:var(--shadow);display:flex;flex-direction:column;width:100%;padding:0;overflow:hidden}
-.songcard:hover{transform:translateY(-1px)}
+.songcard:hover{border-color:var(--navy)}
 .scover{position:relative;min-height:150px;padding:18px 20px 16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;isolation:isolate;overflow:hidden;text-align:left;box-shadow:inset 0 -4px 0 var(--red)}
 .scover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.2) 1.4px,transparent 1.5px);background-size:18px 18px;opacity:.5;z-index:-1}
 .scover .coverline{max-width:78%}
 .minivinyl{position:absolute;right:-34px;top:34px;width:118px;height:118px;border-radius:50%;background:repeating-radial-gradient(circle,#0b1224 0 2px,#232f52 2px 5px);box-shadow:0 12px 28px rgba(0,0,0,.4);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .minivinyl::before{content:"";position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e81c3a,#c40f2c 70%)}
 .minivinyl::after{content:"";position:absolute;inset:46.5%;border-radius:50%;background:#ffffff}
-.songcard:hover .minivinyl{transform:rotate(35deg) translateX(-4px)}
+.songcard:hover .minivinyl{border-color:var(--navy)}
 .songhead{border-radius:28px;color:#fff;padding:clamp(24px,4vw,42px);position:relative;overflow:hidden;display:flex;gap:28px;align-items:center;flex-wrap:wrap;box-shadow:0 24px 60px rgba(7,22,51,.3)}
 .songhead h1{font-size:clamp(29px,4.4vw,47px);font-weight:800;margin-top:16px;line-height:1.05}
 .songhead p{color:rgba(255,255,255,.9);margin-top:12px;max-width:600px;line-height:1.62;font-size:14.5px}
@@ -962,7 +962,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 @keyframes shake{20%{transform:translateX(-3px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}90%{transform:translateX(1px)}}
 .tiles{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .tile{padding:11px 17px;border-radius:13px;background:#fff;border:2px solid var(--navy);box-shadow:0 3px 0 var(--navy);color:var(--navy);font-family:var(--disp);font-weight:800;font-size:15.5px;min-height:48px;transition:.22s cubic-bezier(.25,.8,.35,1)}
-.tile:hover:not(:disabled){transform:translateY(-1px)}
+.tile:hover:not(:disabled){border-color:var(--navy)}
 .tile:disabled{opacity:.18;box-shadow:none;cursor:default}
 .placed{min-height:76px;border:2px dashed #c6cad1;border-radius:18px;background:#ffffff;padding:14px;display:flex;gap:8px;flex-wrap:wrap;align-content:flex-start;margin-top:20px}
 .placed .ph{color:#a9b6cf;font-size:14px;font-weight:700;align-self:center;padding:8px 4px}
@@ -1017,7 +1017,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 .pathband .sechead p{margin-top:4px;font-size:13.5px}
 .pathgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .pathcard{display:flex;gap:12px;align-items:stretch;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:11px;box-shadow:var(--shadow);transition:.22s cubic-bezier(.25,.8,.35,1);width:100%}
-.pathcard:hover{border-color:var(--navy);transform:translateY(-1px)}
+.pathcard:hover{border-color:var(--navy)}
 .pathcard .wart{width:104px;border-radius:13px;align-self:center}
 .pathcard .pmain{flex:1;min-width:0;display:flex;flex-direction:column}
 .pathcard .pcat{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red2)}
@@ -1032,7 +1032,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
    cada una abre su lección de verdad. */
 .featgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .featcard{background:#fff;border:1.5px solid var(--line);border-radius:21px;padding:12px;text-align:left;box-shadow:var(--shadow);transition:.22s cubic-bezier(.25,.8,.35,1);width:100%;display:flex;flex-direction:column}
-.featcard:hover{border-color:var(--navy);transform:translateY(-1px)}
+.featcard:hover{border-color:var(--navy)}
 .featcard .wart{width:min(216px,100%);margin:0 auto;border-radius:15px}
 .featcard .fcat{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-top:13px}
 .featcard b{font-family:var(--disp);font-size:17.5px;line-height:1.22;color:var(--navy);display:block;margin-top:5px;flex:1}
@@ -1049,7 +1049,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 .todayhead h2{margin-top:7px;max-width:560px}
 .todaygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
 .todaycard{border:1.5px solid var(--line);border-radius:19px;padding:18px;text-align:left;background:#ffffff;transition:.22s cubic-bezier(.25,.8,.35,1);display:flex;flex-direction:column;width:100%}
-.todaycard:hover{border-color:var(--navy);transform:translateY(-1px)}
+.todaycard:hover{border-color:var(--navy)}
 .todaycard b{font-size:15.5px;font-family:var(--disp)}
 .todaycard>span:not(.sic):not(.go){font-size:13.5px;color:var(--mut);line-height:1.55;margin-top:6px;flex:1}
 .todaycard .go{display:inline-flex;gap:7px;align-items:center;font-size:12.5px;font-weight:800;color:var(--red2);margin-top:14px}
@@ -1117,7 +1117,7 @@ footer{gap:8px 22px}
 .trtrylab{font-size:12px;font-weight:800;color:var(--mut);margin-top:18px}
 .trtry{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:800px;margin:10px auto 0}
 .trtry button{display:flex;flex-direction:column;gap:8px;align-items:stretch;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:9px;text-align:center;color:var(--navy);font-weight:800;font-size:13.5px;transition:.22s cubic-bezier(.25,.8,.35,1)}
-.trtry button:hover{border-color:var(--navy);transform:translateY(-1px)}
+.trtry button:hover{border-color:var(--navy)}
 .trtry .wart{width:100%;border-radius:10px}
 .trtry small{color:var(--mut);font-weight:700;font-size:11.5px;margin-top:-5px}
 @media(max-width:760px){.trtry{grid-template-columns:repeat(3,1fr)}}
@@ -1150,7 +1150,7 @@ footer{gap:8px 22px}
 .trlearn>p{color:var(--mut);margin-top:9px;font-size:16px}
 .trtools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px;text-align:left}
 .trtool{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);text-align:left;width:100%;transition:.22s cubic-bezier(.25,.8,.35,1)}
-.trtool:hover{border-color:var(--navy);transform:translateY(-1px)}
+.trtool:hover{border-color:var(--navy)}
 .trtool .tic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
 .trtool .tic .ic{width:26px;height:26px}
 .trtool b{font-family:var(--disp);font-size:19px;color:var(--navy);display:block;line-height:1.15}
@@ -1188,7 +1188,7 @@ footer{gap:8px 22px}
 .vsugg>p{color:var(--mut);font-size:12.5px;margin-top:2px}
 .vsuggrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
 .vsuggchip{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:7px 15px 7px 8px;text-align:left;transition:.22s cubic-bezier(.25,.8,.35,1)}
-.vsuggchip:hover{border-color:var(--navy);transform:translateY(-1px)}
+.vsuggchip:hover{border-color:var(--navy)}
 .vsuggchip .sic{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
 .vsuggchip .sic .ic{width:15px;height:15px}
 .vsuggchip b{font-size:13.5px;color:var(--navy);display:block;line-height:1.15}
@@ -1245,7 +1245,7 @@ html[data-theme="dark"] .vsearch input{color:var(--ink)}
 .interestcount{font-size:11.5px;font-weight:800;color:var(--red2);background:#ffeef1;padding:5px 12px;border-radius:99px;white-space:nowrap}
 .interestgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .interest{position:relative;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 15px;border-radius:18px;border:1.5px solid var(--line);background:linear-gradient(150deg,#ffffff 0%,var(--tint) 130%);transition:transform .22s cubic-bezier(.25,.8,.35,1),box-shadow .22s cubic-bezier(.25,.8,.35,1),border-color .22s cubic-bezier(.25,.8,.35,1);min-height:74px;width:100%}
-.interest:hover{transform:translateY(-1px);border-color:var(--g1);box-shadow:0 12px 24px -12px var(--g1)}
+.interest:hover{border-color:var(--g1);box-shadow:0 12px 24px -12px var(--g1)}
 .interest:active{transform:scale(.99)}
 .interest .iic{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--g1),var(--g2));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 16px -8px var(--g1)}
 .interest .iic .ic{width:22px;height:22px}
@@ -1373,7 +1373,7 @@ html[data-theme="dark"] .wotd-home .wes{color:#f3f4f6}
 .routestrip{padding:22px 18px;border-radius:24px}
 .rnode{padding:10px 4px 8px;border-radius:18px;transition:background .22s cubic-bezier(.25,.8,.35,1)}
 .rdot{width:56px;height:56px;background:#fff;color:var(--c);border:2.6px dashed var(--c);box-shadow:none;transition:.22s cubic-bezier(.25,.8,.35,1)}
-.rnode:hover .rdot{transform:translateY(-1px)}
+.rnode:hover .rdot{border-color:var(--navy)}
 .rdot .ic{width:24px;height:24px;stroke-width:3}
 .rdot.passed{background:var(--g);color:#fff;border:2.6px solid transparent;box-shadow:inset 0 2px 3px rgba(255,255,255,.5),inset 0 -9px 15px rgba(0,0,0,.2),0 12px 24px -8px rgba(10,31,68,.45)}
 .rnode.cur{background:#f3f4f6}
@@ -1405,7 +1405,7 @@ html[data-theme="dark"] .rline.done{border-top-color:var(--green)}
 button.whov,a .whov,button .whov{cursor:pointer}
 .whov:hover,.whov:focus-visible,.whov.on{background:#ffeef1;color:var(--red2)}
 .whov:focus-visible{outline:2px solid rgba(232,28,58,.55);outline-offset:2px}
-.whovtip{position:fixed;z-index:120;width:min(220px,calc(100vw - 20px));background:#fff;border:1.5px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(10,31,68,.22),0 3px 10px rgba(10,31,68,.10);padding:10px;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(5px) scale(.98);transform-origin:50% 100%;transition:opacity .2s cubic-bezier(.25,.8,.35,1),transform .22s cubic-bezier(.25,.8,.35,1),visibility 0s linear .22s}
+.whovtip{position:fixed;z-index:35;width:min(220px,calc(100vw - 20px));background:#fff;border:1.5px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(10,31,68,.22),0 3px 10px rgba(10,31,68,.10);padding:10px;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(5px) scale(.98);transform-origin:50% 100%;transition:opacity .2s cubic-bezier(.25,.8,.35,1),transform .22s cubic-bezier(.25,.8,.35,1),visibility 0s linear .22s}
 .whovtip.below{transform:translateY(-5px) scale(.98);transform-origin:50% 0}
 .whovtip.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .whovtip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-7px;width:12px;height:12px;background:#fff;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:translateX(-50%) rotate(45deg)}
@@ -1548,7 +1548,7 @@ html[data-theme="dark"] .qpair b{color:#f3f4f6}
 @media(max-width:500px){.learngrid{grid-template-columns:repeat(4,1fr);gap:8px}}
 @media(max-width:400px){.learngrid{grid-template-columns:repeat(3,1fr);gap:8px}}
 .bankgrid .wordcard,.learngrid .wordcard{border:1px solid #e6e9f0;border-radius:18px;box-shadow:0 1px 2px rgba(10,31,68,.05),0 14px 28px -20px rgba(10,31,68,.38);transition:transform .24s cubic-bezier(.25,.8,.35,1),box-shadow .24s cubic-bezier(.25,.8,.35,1),border-color .24s cubic-bezier(.25,.8,.35,1)}
-.bankgrid .wordcard:hover,.learngrid .wordcard:hover{transform:translateY(-3px);border-color:#c9d3e6;box-shadow:0 2px 4px rgba(10,31,68,.06),0 22px 38px -20px rgba(10,31,68,.42)}
+.bankgrid .wordcard:hover,.learngrid .wordcard:hover{border-color:#c9d3e6;box-shadow:0 2px 4px rgba(10,31,68,.06),0 22px 38px -20px rgba(10,31,68,.42)}
 .bankgrid .wordcard .wart,.learngrid .wordcard .wart{border-bottom:1px solid #eef1f6}
 .bankgrid .wordcard .wlv,.learngrid .wordcard .wlv{top:9px;left:9px;background:rgba(255,255,255,.94);color:var(--navy);font-size:10px;letter-spacing:.08em;padding:3px 9px;box-shadow:0 2px 8px rgba(10,31,68,.18)}
 .bankgrid .wordcard .wrow{padding:9px 11px 0;gap:6px;align-items:flex-start}
@@ -1584,7 +1584,7 @@ html[data-theme="dark"] .qpair b{color:#f3f4f6}
 .lex b{display:block;color:var(--navy);font-size:12.5px;line-height:1.4}
 .lex small{display:block;margin-top:2px;font-size:12px}
 .catcard{box-shadow:0 1px 2px rgba(10,31,68,.05),0 12px 24px -20px rgba(10,31,68,.35)}
-.catcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(10,31,68,.06),0 18px 32px -20px rgba(10,31,68,.4)}
+.catcard:hover{box-shadow:0 2px 4px rgba(10,31,68,.06),0 18px 32px -20px rgba(10,31,68,.4)}
 @media(prefers-reduced-motion:reduce){.bankgrid .wordcard,.learngrid .wordcard,.catcard{transition:none}.bankgrid .wordcard:hover,.learngrid .wordcard:hover,.catcard:hover{transform:none}}
 html[data-theme="dark"] .learnhead h2{color:#f3f4f6}
 html[data-theme="dark"] .bankgrid .wordcard,html[data-theme="dark"] .learngrid .wordcard{border-color:var(--line)}
@@ -1624,7 +1624,7 @@ html[data-theme="dark"] .veyebrow{color:#ff8fa0}
 .vgrouphead p{color:var(--mut);font-size:13px;margin-top:3px;line-height:1.5}
 .listgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .listcard{display:flex;align-items:center;gap:13px;background:#fff;border:1.5px solid var(--line);border-radius:17px;padding:15px 16px;text-align:left;width:100%;box-shadow:0 1px 2px rgba(10,31,68,.05),0 12px 24px -20px rgba(10,31,68,.35);transition:.22s cubic-bezier(.25,.8,.35,1)}
-.listcard:hover{border-color:var(--navy);transform:translateY(-2px) scale(1.008)}
+.listcard:hover{border-color:var(--navy)}
 .listcard .tic{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
 .listcard .tic .ic{width:20px;height:20px}
 .listcard .ltx{flex:1;min-width:0}
@@ -1643,7 +1643,7 @@ html[data-theme="dark"] .veyebrow{color:#ff8fa0}
 .lvlistcard::before{content:"";position:absolute;inset:0;background:radial-gradient(85% 120% at 92% -10%,rgba(255,255,255,.28),transparent 55%),linear-gradient(115deg,rgba(255,255,255,.14),transparent 45%);pointer-events:none}
 .lvlistcard::after{content:"";position:absolute;right:-46px;bottom:-64px;width:150px;height:150px;border-radius:50%;border:26px solid rgba(255,255,255,.10);pointer-events:none}
 .lvlistcard>*{position:relative;z-index:1}
-.lvlistcard:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 24px 44px -18px var(--s)}
+.lvlistcard:hover{box-shadow:0 24px 44px -18px var(--s)}
 .lvlistcard:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .lvlistcard.lv-a1{--a:#0b7a5e;--b:#064e3b;--s:rgba(6,78,59,.55)}
 .lvlistcard.lv-a2{--a:#b45309;--b:#7c2d12;--s:rgba(124,45,18,.55)}
@@ -1656,7 +1656,7 @@ html[data-theme="dark"] .veyebrow{color:#ff8fa0}
 .lvlistcard p{color:rgba(255,255,255,.88);font-size:13px;line-height:1.5;margin-top:7px;min-height:39px}
 .lvlistcard .lvmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font-weight:800;font-size:12.5px;color:#fff}
 .lvlistcard .lvmeta .ic{width:16px;height:16px;flex:none;transition:transform .22s cubic-bezier(.25,.8,.35,1)}
-.lvlistcard:hover .lvmeta .ic{transform:translateX(3px)}
+.lvlistcard:hover .lvmeta .ic{border-color:var(--navy)}
 /* La palabra que estás aprendiendo, resaltada dentro de su frase:
    marcador rojo suave en inglés y azul marino en la traducción. */
 mark.whi{background:linear-gradient(transparent 52%,rgba(232,28,58,.30) 52%);color:var(--red2);font-weight:800;padding:0 2px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -1698,7 +1698,7 @@ button.lvlistcard:not(:disabled):active,button.listcard:not(:disabled):active,bu
 @media(max-width:560px){.learngrid,.bankgrid{grid-template-columns:repeat(4,1fr);gap:9px}}
 @media(max-width:430px){.learngrid,.bankgrid{grid-template-columns:repeat(3,1fr);gap:8px}}
 .learngrid .wordcard,.bankgrid .wordcard{background:#f4f6fa;border:1px solid #e8ecf3;border-radius:18px;padding:10px;box-shadow:none}
-.learngrid .wordcard:hover,.bankgrid .wordcard:hover{transform:translateY(-2px);border-color:#c9d3e6;box-shadow:0 16px 30px -22px rgba(10,31,68,.45)}
+.learngrid .wordcard:hover,.bankgrid .wordcard:hover{border-color:#c9d3e6;box-shadow:0 16px 30px -22px rgba(10,31,68,.45)}
 .learngrid .wordcard .wart,.bankgrid .wordcard .wart{border:0;border-radius:12px;background:#fff;aspect-ratio:4/3}
 .learngrid .wordcard .wlv,.bankgrid .wordcard .wlv{top:18px;left:18px}
 .learncard .lword{padding:10px 2px 0;font-size:15.5px;text-transform:lowercase;color:var(--ink)}
@@ -1736,6 +1736,41 @@ html[data-theme="dark"] .learncard .wes,html[data-theme="dark"] .bankgrid .wordc
 .learnacts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 18px}
 .bankmore{height:1px}
 .learngrid .wordcard,.bankgrid .wordcard{content-visibility:auto;contain-intrinsic-size:auto 210px}
+
+/* ===== Ajustes pedidos por Denis (22 dic) =====
+   Sin levante al pasar el cursor: las tarjetas se quedan quietas y
+   solo se encogen un poco al presionarlas. Ficha con palabra,
+   traducción y botón play circular rojo grande a la derecha, como
+   su foto de «eat / Comer». Botones de aprender fijos abajo. */
+.wordheadrow{display:flex;align-items:center;gap:16px}
+.wordheadtx{flex:1;min-width:0}
+.wordheadtx .en{text-transform:none}
+.wesmain{font-size:clamp(18px,2.6vw,23px);font-weight:700;color:var(--mut);line-height:1.25;margin-top:5px;overflow-wrap:anywhere}
+.wordplay{width:68px;height:68px;flex:none;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(232,28,58,.65)}
+.wordplay:hover{background:var(--red2)}
+.wordplay .ic{width:30px;height:30px;margin-left:3px}
+@media(max-width:560px){.wordplay{width:60px;height:60px}.wordplay .ic{width:27px;height:27px}}
+.trdesc .desc-en{font-size:16.5px;font-weight:700;color:var(--navy);line-height:1.5}
+.trdesc .desc-es{font-size:14px;color:var(--mut);line-height:1.5;margin-top:3px}
+html[data-theme="dark"] .trdesc .desc-en{color:#f3f4f6}
+.learnallstage{display:flex;flex-direction:column;min-height:calc(100dvh - 150px)}
+.learnbar{position:sticky;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:45;display:grid;grid-template-columns:1fr 1.05fr 1.35fr;gap:10px;margin-top:auto;padding:10px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 42px rgba(10,31,68,.20)}
+.learnbar::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.learnbar .btn{min-height:64px;font-size:16.5px;font-weight:800;padding:14px 14px;border-radius:16px;white-space:normal;line-height:1.15;text-align:center}
+.learnbar .btn .ic{width:19px;height:19px;flex:none}
+@media(max-width:560px){.learnbar{gap:8px;padding:8px;border-radius:19px}.learnbar .btn{min-height:60px;font-size:14.5px;padding:12px 8px}.learnbar .btn .ic{display:none}}
+html[data-theme="dark"] .learnbar{background:rgba(14,29,61,.95)}
+.micpop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;background:rgba(7,22,51,.58)}
+.micpop-card{background:#fff;color:var(--ink);border-radius:24px;max-width:440px;width:100%;padding:26px;box-shadow:0 30px 70px rgba(7,22,51,.45);animation:cardIn .28s cubic-bezier(.25,.8,.35,1) both}
+.micpop-card .micpop-ic{width:58px;height:58px;border-radius:50%;background:#ffeef1;color:var(--red2);display:grid;place-items:center;margin-bottom:15px}
+.micpop-card .micpop-ic .ic{width:28px;height:28px}
+.micpop-card h3{font-size:22px;font-weight:800;color:var(--navy);line-height:1.15}
+.micpop-card p{color:var(--mut);font-size:14.5px;line-height:1.6;margin-top:10px}
+.micpop-card ol{margin:13px 0 0 20px;color:var(--ink);font-size:14.5px;line-height:1.65}
+.micpop-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.micpop-btns .btn{flex:1;min-height:54px}
+html[data-theme="dark"] .micpop-card{background:#0e1d3d}
+html[data-theme="dark"] .micpop-card h3{color:#f3f4f6}
 </style>
 </head>
 <body>
@@ -2993,6 +3028,56 @@ const topics=TOPICS.map((t,i)=>({i,key:t[0],es:t[1],cat:t[2],lv:t[3],d:t[4],voc:
 let S={view:"home",xp:0,level:null,cat:"all",q:"",tab:"listening",setTab:"perfil",done:new Set(),ctx:null,speaking:null,ai:{topics:{},errors:{},skills:{},interests:[],events:0,exams:{},interviews:[]}};
 COMMON.forEach((q,i)=>q.aid="iv-common-"+i);ROLES.forEach(r=>r.qs.forEach((q,i)=>q.aid="iv-"+r.id+"-"+i));
 let toastT;
+
+/* Micrófono: al tocarlo se pide el permiso con el popup del
+   navegador (getUserMedia), no se espera a que falle el
+   reconocimiento. Si la persona lo deniega o ya estaba bloqueado,
+   sale una ventana clara con cómo activarlo y un botón para
+   intentarlo otra vez, que vuelve a llamar el popup. */
+let _micOk=false,_micRetry=null;
+function micClosePop(){const p=document.getElementById("micpop");if(p)p.remove();_micRetry=null}
+function micDeniedPop(retry){
+ _micRetry=typeof retry==="function"?retry:null;
+ micClosePopKeep();
+ const d=document.createElement("div");
+ d.className="micpop";d.id="micpop";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Permiso del micrófono");
+ d.innerHTML=`<div class="micpop-card">
+  <span class="micpop-ic">${ic("mic")}</span>
+  <h3>Necesito permiso del micrófono para escucharte</h3>
+  <p>Sin ese permiso no puedo oír tu pronunciación. Actívalo así:</p>
+  <ol>
+   <li>Toca el candado o el icono de ajustes junto a la dirección de la página.</li>
+   <li>Busca <b>Micrófono</b> y elige <b>Permitir</b>.</li>
+   <li>Vuelve aquí y toca <b>Intentar otra vez</b>.</li>
+  </ol>
+  <div class="micpop-btns">
+   <button class="btn btn-ghost" type="button" id="micpop-close">Ahora no</button>
+   <button class="btn btn-red" type="button" id="micpop-retry">${ic("mic",17)}Intentar otra vez</button>
+  </div></div>`;
+ document.body.appendChild(d);
+ d.addEventListener("click",ev=>{if(ev.target===d)micClosePop()});
+ document.getElementById("micpop-close").addEventListener("click",micClosePop);
+ const rb=document.getElementById("micpop-retry");
+ rb.addEventListener("click",()=>{const r=_micRetry;micClosePop();if(r)r()});
+ rb.focus();
+}
+function micClosePopKeep(){const p=document.getElementById("micpop");if(p)p.remove()}
+function withMic(start,onDenied){
+ if(_micOk){start();return}
+ const md=navigator.mediaDevices;
+ if(!md||!md.getUserMedia){start();return}
+ md.getUserMedia({audio:true}).then(stream=>{
+  stream.getTracks().forEach(t=>t.stop());_micOk=true;start();
+ }).catch(()=>{
+  if(onDenied)onDenied();
+  micDeniedPop(()=>withMic(start,onDenied));
+ });
+}
+function micNotAllowed(retry,onDenied){
+ _micOk=false;
+ if(onDenied)onDenied();
+ micDeniedPop(()=>withMic(retry,onDenied));
+}
 function toast(m){const t=$("#toast");t.innerHTML=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
 /* El contenido no se copia al portapapeles. Sí se puede copiar lo que
    la persona escribe en un campo y su código de avance, que la propia
@@ -4188,11 +4273,16 @@ function plMic(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){s.msg="Este navegador no escucha voz. Dila en voz alta igual para practicar, y salta el ejercicio: sin oírte, la web no lo cuenta como hecho.";renderPlayer(false);return}
  stopAudio();
+ withMic(()=>plMicStart(s),()=>{s.msg="No tengo permiso del micrófono. Actívalo en la ventana que salió y toca el micrófono otra vez.";if(plStep()===s)renderPlayer(false)});return;
+}
+function plMicStart(s){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  _plRec=new SR();_plRec.lang="en-US";_plRec.continuous=false;_plRec.interimResults=false;
  let got="";
  _plRec.onresult=e=>{got=Array.from(e.results).map(r=>r[0].transcript).join(" ")};
  _plRec.onerror=e=>{s.listening=false;_plRec=null;
-  s.msg=e.error==="not-allowed"?"No tengo permiso del micrófono. Sin oírte no puedo contar el ejercicio: dale permiso o sáltalo.":"No te oí bien. Acércate un poco e inténtalo otra vez.";
+  if(e.error==="not-allowed"){micNotAllowed(()=>plMicStart(s),()=>{s.msg="No tengo permiso del micrófono. Actívalo en la ventana que salió o salta el ejercicio.";if(plStep()===s)renderPlayer(false)});return}
+  s.msg="No te oí bien. Acércate un poco e inténtalo otra vez.";
   if(plStep()===s)renderPlayer(false)};
  _plRec.onend=()=>{
   s.listening=false;_plRec=null;
@@ -4345,12 +4435,16 @@ function plFreeMic(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){s.msg="Este navegador no escucha voz. Habla en voz alta igual para practicar, y salta el ejercicio: sin oírte, la web no lo cuenta como hecho.";renderPlayer(false);return}
  stopAudio();
+ withMic(()=>plFreeMicStart(s),()=>{s.msg="No tengo permiso del micrófono. Actívalo en la ventana que salió y toca el micrófono otra vez.";renderPlayer(false)});return;
+}
+function plFreeMicStart(s){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  _plRec=new SR();_plRec.lang="en-US";_plRec.continuous=true;_plRec.interimResults=true;
  let got="",sec=0;
  const clock=setInterval(()=>{sec++;const el=$("#plclock");if(el)el.textContent=sec;if(sec>=90)plStopRec()},1000);
  timers.push(clock);
  _plRec.onresult=e=>{got=Array.from(e.results).map(r=>r[0].transcript).join(" ").trim()};
- _plRec.onerror=e=>{s.msg=e.error==="not-allowed"?"No tengo permiso del micrófono. Habla en voz alta igual, que tu boca no necesita permiso.":null};
+ _plRec.onerror=e=>{if(e.error==="not-allowed")micNotAllowed(()=>plFreeMicStart(s),()=>{s.msg="No tengo permiso del micrófono. Actívalo en la ventana que salió y toca el micrófono otra vez.";renderPlayer(false)});else s.msg=null};
  _plRec.onend=()=>{
   clearInterval(clock);s.listening=false;_plRec=null;
   if(plStep()!==s)return;
@@ -5642,12 +5736,17 @@ function toggleMic(){
  if(IV.listening){stopRec();$("#wave").classList.remove("live");renderStudioBtns();return}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){toast("Este navegador no transcribe voz. Escribe tu respuesta abajo.");const a=$("#ans");if(a)a.focus();return}
+ withMic(()=>toggleMicStart(),()=>toast("Necesito permiso del micrófono para escucharte."));return;
+}
+function toggleMicStart(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  recog=new SR();recog.lang="en-US";recog.continuous=true;recog.interimResults=true;
  let base=IV.ans?IV.ans.trim()+" ":"";
  recog.onresult=e=>{let fin="",tmp="";for(const r of e.results){if(r.isFinal)fin+=r[0].transcript+" ";else tmp+=r[0].transcript}
   IV.ans=(base+fin+tmp).replace(/\s+/g," ");const a=$("#ans");if(a){a.value=IV.ans;wc()}};
  recog.onerror=e=>{IV.listening=false;const w=$("#wave");if(w)w.classList.remove("live");
-  toast(e.error==="not-allowed"?"Necesito permiso del micrófono para escucharte.":"No te escuché bien. Inténtalo otra vez o escribe.");renderStudioBtns()};
+  if(e.error==="not-allowed"){micNotAllowed(()=>toggleMicStart(),()=>toast("Necesito permiso del micrófono para escucharte."));renderStudioBtns();return}
+  toast("No te escuché bien. Inténtalo otra vez o escribe.");renderStudioBtns()};
  recog.onend=()=>{if(IV&&IV.listening){try{recog.start()}catch(e){}}};
  try{recog.start();IV.listening=true;$("#wave").classList.add("live");renderStudioBtns();
   const w=$("#wave");if(w)w.classList.add("live")}catch(e){toast("No pude abrir el micrófono.")}
@@ -5810,15 +5909,252 @@ function trWordBy(q){trIndex();return q.trim().split(/\s+/).map(tok=>{
  return{tok,e}})}
 /* Primera letra en mayúscula en los títulos y textos de la ficha. */
 function capFirst(s){s=String(s||"").trim();return s?s[0].toLocaleUpperCase("es")+s.slice(1):s}
-/* Descripción corta de la palabra al abrir su ficha: de qué tema
-   es, su nivel y qué significa, con los datos que ya tiene. */
-function trDesc(e){
- const cats=bankWordCats({en:e.en,es:e.es.join(", ")}).slice(0,2);
- const mean=bankCleanEs(e.es[0]||"").toLowerCase(),lv=e.lvs[0]||"";
- if(cats.length){const ui=BANK_CAT_UI[cats[0]];
-  return `Palabra de ${cats.map(id=>bankCatName(id).toLowerCase()).join(" y ")}${lv?`, de nivel ${lv}`:""}.${ui?" "+capFirst(ui[1]):""} En español significa «${mean}».`}
- return `Palabra${lv?` de nivel ${lv}`:""} para ampliar tu vocabulario en inglés. En español significa «${mean}».`;
+/* Descripción corta y real de la palabra, en inglés simple, como
+   «eat: The action of eating something.» Nada de «palabra de uso
+   diario y comida de nivel…». Las palabras más comunes traen su
+   descripción escrita; el resto se arma con su significado: si es
+   acción, «The action of…»; si describe, «A word that describes…»;
+   si es persona, comida, parte del cuerpo, etc., eso mismo. Debajo
+   va la misma idea en español, corta. */
+const WORD_DESC={
+eat:["The action of eating something.","La acción de comer algo."],
+drink:["The action of drinking something, like water or juice.","La acción de beber algo, como agua o jugo."],
+market:["A place where people buy and sell things.","Un lugar donde la gente compra y vende cosas."],
+shop:["A place where you buy things.","Un lugar donde compras cosas."],
+store:["A place where you buy things.","Un lugar donde compras cosas."],
+buy:["The action of paying money for something.","La acción de pagar dinero por algo."],
+sell:["The action of giving something for money.","La acción de dar algo a cambio de dinero."],
+pay:["The action of giving money for something.","La acción de dar dinero por algo."],
+money:["Coins and bills you use to buy things.","Monedas y billetes que usas para comprar cosas."],
+price:["How much money something costs.","Cuánto dinero cuesta algo."],
+food:["Things you eat, like bread, rice or fruit.","Cosas que comes, como pan, arroz o fruta."],
+water:["The clear liquid you drink every day.","El líquido claro que bebes todos los días."],
+bread:["A food made from flour. You eat it with many meals.","Un alimento hecho de harina. Se come con muchas comidas."],
+rice:["Small white grains you cook and eat.","Granos blancos pequeños que cocinas y comes."],
+apple:["A round fruit that grows on a tree. You can eat it.","Una fruta redonda que crece en un árbol. Se puede comer."],
+banana:["A long yellow fruit. You peel it and eat it.","Una fruta larga y amarilla. La pelas y la comes."],
+orange:["A round orange fruit with juice inside.","Una fruta redonda y anaranjada con jugo adentro."],
+egg:["An oval food from a chicken. You cook it and eat it.","Un alimento ovalado de la gallina. Se cocina y se come."],
+cheese:["A food made from milk, often yellow.","Un alimento hecho de leche, muchas veces amarillo."],
+milk:["A white drink that comes from a cow.","Una bebida blanca que viene de la vaca."],
+coffee:["A hot dark drink that helps you wake up.","Una bebida caliente y oscura que te ayuda a despertar."],
+tea:["A hot drink made with leaves and water.","Una bebida caliente hecha con hojas y agua."],
+sugar:["Something sweet you put in coffee or food.","Algo dulce que pones en el café o la comida."],
+salt:["Something white you put on food to give it flavor.","Algo blanco que pones en la comida para darle sabor."],
+meat:["Food that comes from an animal.","Comida que viene de un animal."],
+chicken:["A bird people keep for eggs and meat.","Un ave que la gente cría por huevos y carne."],
+fish:["An animal that lives and swims in water.","Un animal que vive y nada en el agua."],
+fruit:["Sweet food that grows on plants and trees.","Comida dulce que crece en plantas y árboles."],
+vegetable:["A plant you eat, like a carrot or a potato.","Una planta que comes, como la zanahoria o la papa."],
+breakfast:["The first meal of the day, in the morning.","La primera comida del día, en la mañana."],
+lunch:["The meal you eat in the middle of the day.","La comida que comes al mediodía."],
+dinner:["The meal you eat in the evening.","La comida que comes en la noche."],
+hungry:["When your body needs food.","Cuando tu cuerpo necesita comida."],
+thirsty:["When your body needs water or a drink.","Cuando tu cuerpo necesita agua o una bebida."],
+cook:["The action of making food with heat.","La acción de preparar comida con calor."],
+kitchen:["The room where you cook food.","El cuarto donde cocinas la comida."],
+house:["A building where people live.","Un edificio donde vive la gente."],
+home:["The place where you live.","El lugar donde vives."],
+room:["A part of a house with walls and a door.","Una parte de la casa con paredes y puerta."],
+bedroom:["The room where you sleep.","El cuarto donde duermes."],
+bathroom:["The room with a toilet and a shower.","El cuarto con inodoro y ducha."],
+bed:["The furniture you sleep on.","El mueble donde duermes."],
+chair:["Furniture you sit on.","Un mueble para sentarse."],
+table:["Furniture with a flat top. You eat or work on it.","Un mueble con superficie plana. Comes o trabajas en él."],
+door:["You open and close it to go in or out of a room.","La abres y la cierras para entrar o salir de un cuarto."],
+window:["An opening in a wall with glass. Light comes in.","Una abertura en la pared con vidrio. Entra la luz."],
+key:["A small metal thing you use to open a lock.","Una cosa pequeña de metal para abrir una cerradura."],
+phone:["A device you use to talk, write and take photos.","Un aparato para hablar, escribir y tomar fotos."],
+computer:["A machine you use to work, write and go online.","Una máquina para trabajar, escribir y entrar a internet."],
+book:["Pages with words that you read.","Páginas con palabras que lees."],
+car:["A vehicle with four wheels that people drive.","Un vehículo de cuatro ruedas que la gente maneja."],
+bus:["A big vehicle that carries many people in a city.","Un vehículo grande que lleva a mucha gente en la ciudad."],
+street:["A road in a city, with houses and shops.","Una vía en la ciudad, con casas y tiendas."],
+city:["A big place where many people live and work.","Un lugar grande donde vive y trabaja mucha gente."],
+school:["A place where children and students learn.","Un lugar donde aprenden los niños y estudiantes."],
+teacher:["A person who helps students learn.","Una persona que ayuda a los estudiantes a aprender."],
+student:["A person who is learning at school.","Una persona que está aprendiendo en la escuela."],
+doctor:["A person who helps sick people get better.","Una persona que ayuda a la gente enferma a sanar."],
+nurse:["A person who cares for sick people in a hospital.","Una persona que cuida a los enfermos en un hospital."],
+hospital:["A place where sick people get care.","Un lugar donde atienden a la gente enferma."],
+friend:["A person you like and spend time with.","Una persona que quieres y con quien pasas tiempo."],
+family:["The people close to you: parents, children, brothers and sisters.","La gente cercana a ti: padres, hijos y hermanos."],
+mother:["A woman who has a child.","Una mujer que tiene un hijo."],
+father:["A man who has a child.","Un hombre que tiene un hijo."],
+baby:["A very young child.","Un niño muy pequeño."],
+child:["A young person, not an adult yet.","Una persona joven, todavía no adulta."],
+man:["An adult male person.","Una persona adulta de sexo masculino."],
+woman:["An adult female person.","Una persona adulta de sexo femenino."],
+people:["More than one person.","Más de una persona."],
+person:["One human being.","Un ser humano."],
+body:["All of you: head, arms, legs and everything inside.","Todo tú: cabeza, brazos, piernas y todo lo de adentro."],
+head:["The top part of your body, with your face and brain.","La parte de arriba de tu cuerpo, con la cara y el cerebro."],
+face:["The front of your head: eyes, nose and mouth.","El frente de tu cabeza: ojos, nariz y boca."],
+eye:["The part of your face you see with.","La parte de tu cara con la que ves."],
+ear:["The part of your head you hear with.","La parte de tu cabeza con la que oyes."],
+nose:["The part of your face you smell with.","La parte de tu cara con la que hueles."],
+mouth:["The part of your face you eat and talk with.","La parte de tu cara con la que comes y hablas."],
+hand:["The part at the end of your arm. You hold things with it.","La parte al final de tu brazo. Agarras cosas con ella."],
+arm:["The long part from your shoulder to your hand.","La parte larga desde tu hombro hasta tu mano."],
+leg:["The long part you walk and stand on.","La parte larga con la que caminas y te paras."],
+foot:["The part at the end of your leg. You stand on it.","La parte al final de tu pierna. Te paras sobre ella."],
+hair:["What grows on your head.","Lo que crece en tu cabeza."],
+heart:["The part inside your chest that moves your blood.","La parte dentro de tu pecho que mueve tu sangre."],
+go:["The action of moving to a place.","La acción de ir a un lugar."],
+come:["The action of moving here, to this place.","La acción de venir aquí, a este lugar."],
+walk:["The action of moving on your feet, step by step.","La acción de moverte con los pies, paso a paso."],
+run:["The action of moving fast on your feet.","La acción de moverte rápido con los pies."],
+sleep:["The action of resting with your eyes closed at night.","La acción de descansar con los ojos cerrados en la noche."],
+wake:["The action of stopping sleeping and opening your eyes.","La acción de dejar de dormir y abrir los ojos."],
+work:["The action of doing a job.","La acción de hacer un trabajo."],
+job:["Work you do to earn money.","Trabajo que haces para ganar dinero."],
+learn:["The action of getting new knowledge or a new skill.","La acción de obtener conocimiento o una habilidad nueva."],
+teach:["The action of helping someone learn.","La acción de ayudar a alguien a aprender."],
+read:["The action of looking at words and understanding them.","La acción de mirar palabras y entenderlas."],
+write:["The action of putting words on paper or a screen.","La acción de poner palabras en papel o en una pantalla."],
+speak:["The action of saying words with your voice.","La acción de decir palabras con tu voz."],
+talk:["The action of speaking with someone.","La acción de hablar con alguien."],
+listen:["The action of hearing something with attention.","La acción de oír algo con atención."],
+hear:["The action of receiving sounds with your ears.","La acción de recibir sonidos con tus oídos."],
+see:["The action of using your eyes.","La acción de usar tus ojos."],
+look:["The action of turning your eyes to something.","La acción de dirigir tus ojos a algo."],
+watch:["The action of looking at something for a time.","La acción de mirar algo por un rato."],
+help:["The action of doing something for someone who needs it.","La acción de hacer algo por alguien que lo necesita."],
+make:["The action of creating or preparing something.","La acción de crear o preparar algo."],
+take:["The action of picking something up or carrying it away.","La acción de agarrar algo o llevárselo."],
+give:["The action of putting something in someone's hands.","La acción de poner algo en las manos de alguien."],
+open:["The action of moving a door or lid so you can go in or see inside.","La acción de mover una puerta o tapa para entrar o ver adentro."],
+close:["The action of shutting a door, window or book.","La acción de cerrar una puerta, ventana o libro."],
+start:["The action of beginning something.","La acción de comenzar algo."],
+finish:["The action of ending something completely.","La acción de terminar algo por completo."],
+play:["The action of having fun with a game or a toy.","La acción de divertirse con un juego o un juguete."],
+love:["A very strong feeling of liking someone or something.","Un sentimiento muy fuerte de querer a alguien o algo."],
+like:["The action of enjoying something or someone.","La acción de disfrutar algo o a alguien."],
+want:["The action of wishing to have or do something.","La acción de desear tener o hacer algo."],
+need:["The action of having to have something.","La acción de tener que tener algo."],
+know:["The action of having information in your mind.","La acción de tener información en tu mente."],
+think:["The action of using your mind to have ideas.","La acción de usar tu mente para tener ideas."],
+feel:["The action of having an emotion or a sensation.","La acción de tener una emoción o una sensación."],
+happy:["Feeling good and pleased.","Sentirse bien y contento."],
+sad:["Feeling unhappy, like you want to cry.","Sentirse infeliz, como con ganas de llorar."],
+tired:["Feeling like you need to rest or sleep.","Sentir que necesitas descansar o dormir."],
+sick:["Not well in your body.","No estar bien del cuerpo."],
+big:["Large in size.","Grande en tamaño."],
+small:["Little in size.","Pequeño en tamaño."],
+good:["Of high quality, or right and pleasant.","De buena calidad, o correcto y agradable."],
+bad:["Of low quality, or not right.","De mala calidad, o incorrecto."],
+new:["Not old. Made or seen for the first time.","No viejo. Hecho o visto por primera vez."],
+old:["Not new. From a long time ago, or many years of age.","No nuevo. De hace mucho tiempo, o de muchos años."],
+hot:["With a high temperature.","Con temperatura alta."],
+cold:["With a low temperature.","Con temperatura baja."],
+fast:["Moving or happening in a short time.","Que se mueve o pasa en poco tiempo."],
+slow:["Moving or happening in a long time.","Que se mueve o pasa en mucho tiempo."],
+easy:["Not difficult to do or understand.","No difícil de hacer o entender."],
+difficult:["Hard to do or understand.","Difícil de hacer o entender."],
+day:["The time when the sun is up, or 24 hours.","El tiempo con sol, o 24 horas."],
+night:["The dark time when most people sleep.","El tiempo oscuro cuando la mayoría duerme."],
+morning:["The first part of the day, after you wake up.","La primera parte del día, después de despertar."],
+today:["This day, not yesterday or tomorrow.","Este día, no ayer ni mañana."],
+tomorrow:["The day after today.","El día después de hoy."],
+yesterday:["The day before today.","El día antes de hoy."],
+time:["Hours, minutes and days. What a clock shows.","Horas, minutos y días. Lo que muestra un reloj."],
+week:["Seven days, from Monday to Sunday.","Siete días, de lunes a domingo."],
+month:["About 30 days. A year has twelve months.","Unos 30 días. Un año tiene doce meses."],
+year:["Twelve months, or 365 days.","Doce meses, o 365 días."],
+sun:["The bright star that gives us light and heat.","La estrella brillante que nos da luz y calor."],
+moon:["The round light you see in the sky at night.","La luz redonda que ves en el cielo de noche."],
+rain:["Water that falls from clouds in the sky.","Agua que cae de las nubes del cielo."],
+dog:["An animal people keep at home. It barks.","Un animal que la gente tiene en casa. Ladra."],
+cat:["A small animal people keep at home. It says meow.","Un animal pequeño que la gente tiene en casa. Dice miau."],
+bird:["An animal with wings that can fly.","Un animal con alas que puede volar."],
+tree:["A tall plant with a trunk, branches and leaves.","Una planta alta con tronco, ramas y hojas."],
+flower:["The colorful part of a plant.","La parte de colores de una planta."],
+beach:["Sand next to the sea where people swim and rest.","Arena junto al mar donde la gente nada y descansa."],
+sea:["A very large area of salt water.","Una zona muy grande de agua salada."],
+river:["Water that flows across the land to the sea.","Agua que fluye por la tierra hasta el mar."],
+mountain:["A very high part of the land.","Una parte muy alta de la tierra."],
+name:["The word people call you by.","La palabra con la que te llama la gente."],
+question:["Words you say when you want an answer.","Palabras que dices cuando quieres una respuesta."],
+answer:["Words you say back to a question.","Palabras que respondes a una pregunta."],
+word:["A unit of language with a meaning, like “house”.","Una unidad del idioma con significado, como «casa»."],
+language:["Words people use to talk, like English or Spanish.","Palabras que usa la gente para hablar, como inglés o español."],
+music:["Sounds and songs people listen to and enjoy.","Sonidos y canciones que la gente escucha y disfruta."],
+song:["Music with words that a person sings.","Música con palabras que canta una persona."],
+movie:["A story you watch on a screen.","Una historia que miras en una pantalla."],
+picture:["An image you see, like a photo or a drawing.","Una imagen que ves, como una foto o un dibujo."],
+photo:["An image taken with a camera.","Una imagen tomada con una cámara."],
+bag:["Something you carry your things in.","Algo donde llevas tus cosas."],
+clothes:["Things you wear on your body: shirts, pants, dresses.","Cosas que te pones en el cuerpo: camisas, pantalones, vestidos."],
+shirt:["Clothing you wear on the top part of your body.","Ropa que te pones en la parte de arriba del cuerpo."],
+shoe:["What you wear on your foot.","Lo que te pones en el pie."],
+hat:["What you wear on your head.","Lo que te pones en la cabeza."],
+glasses:["Glass you wear on your eyes to see better.","Vidrios que te pones en los ojos para ver mejor."],
+watch:["A small clock you wear on your arm.","Un reloj pequeño que llevas en el brazo."],
+clock:["Something that shows the time.","Algo que muestra la hora."],
+ticket:["A paper or code that lets you enter or travel.","Un papel o código que te deja entrar o viajar."],
+passport:["A document that says who you are when you travel to another country.","Un documento que dice quién eres cuando viajas a otro país."],
+airport:["A place where airplanes arrive and leave.","Un lugar donde llegan y salen los aviones."],
+hotel:["A place where travelers pay to sleep.","Un lugar donde los viajeros pagan para dormir."],
+restaurant:["A place where you pay to eat a meal.","Un lugar donde pagas para comer."],
+bank:["A place where people keep and move money.","Un lugar donde la gente guarda y mueve dinero."],
+office:["A place where people work at desks and computers.","Un lugar donde la gente trabaja en escritorios y computadoras."],
+customer:["A person who buys something or pays for a service.","Una persona que compra algo o paga por un servicio."],
+appointment:["A planned meeting at a specific time.","Una reunión planeada a una hora específica."],
+schedule:["A plan that shows times for activities.","Un plan que muestra los horarios de las actividades."],
+account:["Your personal record with a bank or a service.","Tu registro personal en un banco o un servicio."],
+password:["A secret word or code only you should know.","Una palabra o código secreto que solo tú debes saber."],
+message:["Words you send to someone by phone or computer.","Palabras que envías a alguien por teléfono o computadora."],
+call:["The action of talking to someone by phone.","La acción de hablar con alguien por teléfono."],
+wait:["The action of staying until something happens.","La acción de quedarse hasta que algo pase."],
+send:["The action of making something go to another person.","La acción de hacer que algo llegue a otra persona."],
+receive:["The action of getting something someone sends you.","La acción de obtener algo que alguien te envía."],
+check:["The action of looking at something to be sure it is right.","La acción de revisar algo para estar seguro de que está bien."],
+problem:["Something difficult that you need to solve.","Algo difícil que necesitas resolver."],
+help:["The action of doing something for someone who needs it.","La acción de hacer algo por alguien que lo necesita."]
+};
+function descGerund(en){
+ const irr={be:"being",have:"having",do:"doing",go:"going",see:"seeing",die:"dying",lie:"lying",tie:"tying",run:"running",swim:"swimming",sit:"sitting",get:"getting",put:"putting",cut:"cutting",set:"setting",win:"winning",stop:"stopping",plan:"planning",shop:"shopping",begin:"beginning",forget:"forgetting",travel:"traveling"};
+ if(irr[en])return irr[en];
+ if(/ie$/.test(en))return en.slice(0,-2)+"ying";
+ if(/[^aeiou]e$/.test(en)&&en.length>2)return en.slice(0,-1)+"ing";
+ if(/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(en)&&en.length<=4)return en+en.slice(-1)+"ing";
+ return en+"ing";
 }
+function trDescParts(e){
+ const en=String(e.en||"").trim().toLowerCase(),mean=bankCleanEs(e.es[0]||"");
+ const meanLow=mean.toLowerCase();
+ if(WORD_DESC[en])return WORD_DESC[en];
+ if(typeof WA_COLORS!=="undefined"&&WA_COLORS[en])return [`A color: ${en}.`,`Un color: ${meanLow}.`];
+ if(typeof WA_NUM!=="undefined"&&WA_NUM[en]!==undefined)return [`The number ${WA_NUM[en]}.`,`El número ${meanLow}.`];
+ const firstEs=meanLow.split(/[\s,;]+/).filter(Boolean)[0]||"";
+ const notVerb=new Set(["lugar","mar","hogar","ayer","mujer","color","dolor","amor","valor","sabor","olor","calor","mejor","peor","mayor","menor","interior","exterior","superior","inferior","anterior","posterior","particular","popular","regular","similar","familiar"]);
+ const isVerb=/(ar|er|ir|arse|erse|irse)$/.test(firstEs)&&firstEs.length>3&&!notVerb.has(firstEs);
+ if(isVerb&&/^[a-z][a-z'-]*$/.test(en)){
+  const trans={buy:1,sell:1,make:1,build:1,open:1,close:1,read:1,write:1,watch:1,find:1,keep:1,bring:1,carry:1,choose:1,change:1,fix:1,clean:1,cook:1,draw:1,paint:1,send:1,show:1,use:1,wear:1,win:1,lose:1,meet:1,visit:1,call:1,help:1,teach:1,ask:1,answer:1,remember:1,forget:1,understand:1,learn:1,study:1,practice:1,prepare:1,check:1,describe:1,explain:1,repeat:1,spell:1,pronounce:1};
+  const obj=trans[en]?" something":"";
+  return [`The action of ${descGerund(en)}${obj}.`,`La acción de ${meanLow}.`];
+ }
+ if(/ly$/.test(en)||/mente$/.test(firstEs))
+  return [`A word that describes how or when something happens: “${meanLow}” in Spanish.`,`Una palabra que describe cómo o cuándo pasa algo.`];
+ if(/(ful|less|ous|ive|able|ible|ish)$/.test(en)||/(ble|oso|osa|ivo|iva|ante|ente)$/.test(firstEs))
+  return [`A word that describes a person or a thing: “${meanLow}” in Spanish.`,`Una palabra que describe a una persona o una cosa.`];
+ if(/(er|or|ist|ian|ee)$/.test(en)&&en.length>4||/(ista|dor|dora|ero|era)$/.test(firstEs))
+  return [`A person: “${meanLow}” in Spanish.`,`Una persona: ${meanLow}.`];
+ if(/(tion|sion|ness|ity|ment|ance|ence|ship|dom|ism|hood)$/.test(en)||/(ción|sión|miento|ismo|dad|eza|ura)$/.test(firstEs))
+  return [`An idea, feeling or quality: “${meanLow}” in Spanish.`,`Una idea, un sentimiento o una cualidad: ${meanLow}.`];
+ const cats=bankWordCats({en:e.en,es:e.es.join(", ")});
+ if(cats.includes("comida"))return [`Something you eat or drink: “${meanLow}” in Spanish.`,`Algo que comes o bebes: ${meanLow}.`];
+ if(cats.includes("cuerpo"))return [`A part of the body: “${meanLow}” in Spanish.`,`Una parte del cuerpo: ${meanLow}.`];
+ if(cats.includes("casa"))return [`Something you find or use at home: “${meanLow}” in Spanish.`,`Algo que encuentras o usas en casa: ${meanLow}.`];
+ if(cats.includes("salud"))return [`Something related to health: “${meanLow}” in Spanish.`,`Algo relacionado con la salud: ${meanLow}.`];
+ if(cats.includes("personas"))return [`A person in your family or close to you: “${meanLow}” in Spanish.`,`Una persona de tu familia o cercana a ti: ${meanLow}.`];
+ if(cats.includes("naturaleza"))return [`Something from nature: “${meanLow}” in Spanish.`,`Algo de la naturaleza: ${meanLow}.`];
+ if(cats.includes("transporte"))return [`Something related to travel and transport: “${meanLow}” in Spanish.`,`Algo relacionado con viajes y transporte: ${meanLow}.`];
+ if(cats.includes("ropa"))return [`Something you wear: “${meanLow}” in Spanish.`,`Algo que te pones: ${meanLow}.`];
+ return [`A thing, person or idea: “${meanLow}” in Spanish.`,`Una cosa, persona o idea: ${meanLow}.`];
+}
+function trDesc(e){return trDescParts(e)[0]}
+function trDescHtml(e){const d=trDescParts(e);return `<div class="trdesc"><p class="desc-en">${esc(d[0])}</p><p class="desc-es">${esc(d[1])}</p></div>`}
 function trShow(e,all,q){
  const box=$("#trres");if(!box)return;
  if(!e){const close=trSearch(q.slice(0,Math.max(3,q.length-2)),8);
@@ -5836,14 +6172,13 @@ function trShow(e,all,q){
   <div class="trhead">${wordArt(e.en,e.es[0]||"")}
    <div class="trmain">
     ${q?"":`<span class="eyebrow" style="margin:0">Palabra del día</span>`}
-    <div class="en">${esc(capFirst(e.en))}</div>
+    <div class="wordheadrow"><div class="wordheadtx"><div class="en">${esc(e.en)}</div><div class="wesmain">${esc(capFirst(e.es[0]||""))}</div></div><button class="wordplay" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("play")}</button></div>
     ${/^[a-z]+$/i.test(e.en)&&e.en.length>2?`<div style="color:var(--mut);font-weight:700;margin-top:6px;letter-spacing:.14em">${esc(e.en.toLowerCase().split("").join(" · "))}</div>`:""}
     <div class="trmeta">${e.lvs.map(lv=>`<span class="pill lv">Nivel ${lv}</span>`).join("")}${theme?`<span class="pill" style="background:#e7f8f1;color:#065f46">${esc(theme)}</span>`:""}</div>
-    <p class="trdesc">${esc(trDesc(e))}</p>
+    ${trDescHtml(e)}
     <div class="trmean"><span class="lab" style="font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)">Significados</span>
      ${e.es.map((m,j)=>`<div><span class="n">${j+1}</span><b>${esc(capFirst(m))}</b></div>`).join("")}</div>
     <div class="trbtns">
-     <button class="btn btn-red" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w">${ic("vol",17)}Escuchar</button>
      <button class="btn btn-navy" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" data-a1="n:.45">${ic("vol",17)}Lento</button>
      <button class="btn btn-ghost" data-w="${esc(e.en)}" data-act="trRepeat" data-a0="t:">${ic("mic",17)}Repetir con micrófono</button>
      <button class="btn btn-ghost" data-w="${esc(e.en)}" data-act="goBankWord" data-a0="d:w">${ic("az",17)}Verla en Vocabulario</button>
@@ -5863,6 +6198,10 @@ function trRepeat(btn){const word=btn.dataset.w,feed=$("#trfeed");
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){if(feed){feed.className="trfeed no";feed.textContent="Este navegador no escucha micrófono. Escúchala en lento y repítela en voz alta tres veces."}return}
  try{speechSynthesis.cancel()}catch(e){}
+ withMic(()=>trRepeatStart(word,feed),()=>{if(feed){feed.className="trfeed no";feed.textContent="Necesito permiso del micrófono para escucharte. Actívalo en la ventana que salió."}});return;
+}
+function trRepeatStart(word,feed){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  recog=new SR();recog.lang="en-US";recog.interimResults=false;recog.maxAlternatives=3;
  if(feed){feed.className="trfeed";feed.textContent="Te escucho… di: "+word}
  recog.onresult=ev=>{const alts=[...ev.results[0]].map(r=>bankNorm(r.transcript).replace(/[^a-z ]/g,"").trim());
@@ -5872,17 +6211,21 @@ function trRepeat(btn){const word=btn.dataset.w,feed=$("#trfeed");
   if(feed){feed.className="trfeed "+(ok?"ok":"no");
    feed.textContent=ok?"¡Eso es! Se te entendió “"+word+"” perfecto.":"Escuché “"+(alts[0]||"…")+"”. Escúchala en lento y repítela otra vez."}
   if(ok&&!TR.said[word]){TR.said[word]=1;addXP(3,"Pronunciación practicada.")}};
- recog.onerror=ev=>{if(feed){feed.className="trfeed no";
-  feed.textContent=ev.error==="not-allowed"?"Necesito permiso del micrófono para escucharte.":"No te escuché bien. Inténtalo otra vez."}};
+ recog.onerror=ev=>{if(ev.error==="not-allowed"){micNotAllowed(()=>trRepeatStart(word,feed),()=>{if(feed){feed.className="trfeed no";feed.textContent="Necesito permiso del micrófono para escucharte. Actívalo en la ventana que salió."}});return}
+  if(feed){feed.className="trfeed no";feed.textContent="No te escuché bien. Inténtalo otra vez."}};
  try{recog.start()}catch(e){if(feed){feed.className="trfeed no";feed.textContent="No pude abrir el micrófono."}}}
 function trDictate(){const btn=$("#trmic");
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){toast("Este navegador no transcribe voz. Escribe la palabra.");return}
+ withMic(()=>trDictateStart(btn),()=>toast("Necesito permiso del micrófono para escucharte."));return;
+}
+function trDictateStart(btn){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  recog=new SR();recog.lang=TR.dir==="es"?"es-ES":"en-US";recog.interimResults=false;
  if(btn)btn.classList.add("on");
  recog.onresult=ev=>{const t=ev.results[0][0].transcript.trim().replace(/[.?¡!]/g,"");
   if(t)trPick(t)};
- recog.onerror=ev=>toast(ev.error==="not-allowed"?"Necesito permiso del micrófono para escucharte.":"No te escuché bien. Inténtalo otra vez.");
+ recog.onerror=ev=>{if(ev.error==="not-allowed")micNotAllowed(()=>trDictateStart(btn),()=>toast("Necesito permiso del micrófono para escucharte."));else toast("No te escuché bien. Inténtalo otra vez.")};
  recog.onend=()=>{if(btn)btn.classList.remove("on")};
  try{recog.start()}catch(e){if(btn)btn.classList.remove("on");toast("No pude abrir el micrófono.")}}
 function vTranslator(arg){if(typeof arg==="string")TR.q=arg;
@@ -6542,14 +6885,13 @@ function bankWordDetail(w){
  return `<article class="trcard worddetail">
   <div class="trhead">${wordArt(e.en,e.es[0]||"")}
    <div class="trmain">
-    <div class="en">${esc(capFirst(e.en))}</div>
+    <div class="wordheadrow"><div class="wordheadtx"><div class="en">${esc(e.en)}</div><div class="wesmain">${esc(capFirst(e.es[0]||""))}</div></div><button class="wordplay" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("play")}</button></div>
     ${/^[a-z]+$/i.test(e.en)&&e.en.length>2?`<div class="trspell">${esc(e.en.toLowerCase().split("").join(" · "))}</div>`:""}
     <div class="trmeta">${e.lvs.map(lv=>`<span class="pill lv">Nivel ${lv}</span>`).join("")}${theme?`<span class="pill" style="background:#e7f8f1;color:#065f46">${esc(theme)}</span>`:""}</div>
-    <p class="trdesc">${esc(trDesc(e))}</p>
+    ${trDescHtml(e)}
     <div class="trmean"><span class="lab" style="font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)">Significados</span>
      ${e.es.map((m,j)=>`<div><span class="n">${j+1}</span><b>${esc(capFirst(m))}</b></div>`).join("")}</div>
     <div class="trbtns">
-     <button class="btn btn-red" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w">${ic("vol",17)}Escuchar</button>
      <button class="btn btn-navy" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" data-a1="n:.45">${ic("vol",17)}Lento</button>
      <button class="btn btn-ghost" data-w="${esc(e.en)}" data-act="trRepeat" data-a0="t:">${ic("mic",17)}Repetir con micrófono</button>
     </div>
@@ -6651,7 +6993,7 @@ function bankBody(){
   if(F.mode==="all"){
    if(F.allIdx>=F.deck.length)F.allIdx=F.deck.length-1;if(F.allIdx<0)F.allIdx=0;
    const w=F.deck[F.allIdx],last=F.allIdx>=F.deck.length-1;
-   el.innerHTML=`<section class="vlearn learnstage">
+   el.innerHTML=`<section class="vlearn learnstage learnallstage">
    ${bankSearchRow()}
    <div class="qtop"><button class="btn btn-ghost sm" data-act="bankBackToLearn" aria-label="Volver a la lista completa">${ic("back",15)}Volver a la lista</button><span class="qcatchip">${ic("az")}${esc(bankListName())}</span><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats">Cambiar lista</button></div>
    <div class="learnhead"><span class="veyebrow">Aprender todo</span>
@@ -6659,12 +7001,12 @@ function bankBody(){
     <p>Palabra por palabra: mira la foto, escúchala, lee su descripción y su ejemplo. Avanza cuando quieras.</p></div>
    <div class="prog" style="margin:16px 0 4px" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((F.allIdx+1)/F.deck.length*100)}" aria-label="Avance en la lista"><i style="width:${(F.allIdx+1)/F.deck.length*100}%"></i></div>
    ${bankWordDetail(w)}
-   <div class="learnfoot">
-    <button class="btn btn-ghost" data-act="bankAllPrev" ${F.allIdx<=0?"disabled":""}>${ic("back",15)}Anterior</button>
-    <button class="btn btn-navy" data-act="bankCheckStart">${ic("cards",16)}Comprobar lo aprendido</button>
-    ${last?`<button class="btn btn-red" data-act="bankBackToLearn">Terminar y volver a la lista ${ic("arr",16)}</button>`
-          :`<button class="btn btn-red" data-act="bankAllNext">Siguiente palabra ${ic("arr",16)}</button>`}
-   </div>
+   <nav class="learnbar" aria-label="Anterior, comprobar y siguiente palabra">
+    <button class="btn btn-ghost" data-act="bankAllPrev" ${F.allIdx<=0?"disabled":""} aria-label="Palabra anterior">${ic("back",18)}Anterior</button>
+    <button class="btn btn-navy" data-act="bankCheckStart" aria-label="Comprobar lo aprendido">${ic("cards",18)}Comprobar</button>
+    ${last?`<button class="btn btn-red" data-act="bankBackToLearn">Terminar ${ic("arr",18)}</button>`
+          :`<button class="btn btn-red" data-act="bankAllNext" aria-label="Siguiente palabra">Siguiente palabra ${ic("arr",18)}</button>`}
+   </nav>
   </section>`;
    return;
   }
@@ -7414,20 +7756,6 @@ function whovMark(el,en,es,lv,word){
  return true;
 }
 function whovExplicit(root){
- root.querySelectorAll(".wordcard .wrow b").forEach(b=>{
-  if(b.dataset.whov)return;
-  const card=b.closest(".wordcard"),en=b.textContent.trim(),look=whovLookup(en);
-  const wes=card.querySelector(".wes"),wlv=card.querySelector(".wlv");
-  const es=wes?wes.textContent:"",lv=wlv?wlv.textContent:"";
-  whovMark(b,en,es||(look&&look.es),lv||(look&&look.lv),true);
- });
- root.querySelectorAll(".trmain .en").forEach(el=>{
-  if(el.dataset.whov)return;
-  const card=el.closest(".trcard"),en=el.textContent.trim(),look=whovLookup(en);
-  const es=card?[...card.querySelectorAll(".trmean b")].map(x=>x.textContent.trim()).filter(Boolean).join(", "):"";
-  const pill=card?card.querySelector(".trmeta .pill"):null;
-  whovMark(el,en,es||(look&&look.es),(pill?pill.textContent.replace(/^Nivel\s*/,""):"")||(look&&look.lv),true);
- });
  root.querySelectorAll(".trwordby > div > b").forEach(b=>{
   if(b.dataset.whov)return;
   const span=b.parentElement?b.parentElement.querySelector("span"):null;
@@ -7446,19 +7774,6 @@ function whovExplicit(root){
   const en=(btn.childNodes[0]?btn.childNodes[0].textContent:"").trim();
   const look=whovLookup(en);
   whovMark(btn,en,small?small.textContent:(look&&look.es),look&&look.lv,false);
- });
- root.querySelectorAll(".trsugg button").forEach(btn=>{
-  if(btn.dataset.whov)return;
-  const look=whovLookup(btn.dataset.w||"");
-  if(look)whovMark(btn,look.en,look.es,look.lv,false);
- });
- root.querySelectorAll(".trtry button").forEach(btn=>{
-  if(btn.dataset.whov)return;
-  const span=btn.querySelector("span:not(.wart)"),small=btn.querySelector("small");
-  if(!span||!small)return;
-  const a=span.textContent.trim(),b=small.textContent.trim();
-  if(whovLookup(a))whovMark(btn,a,b,(whovLookup(a)||{}).lv,false);
-  else if(whovLookup(b))whovMark(btn,b,a,(whovLookup(b)||{}).lv,false);
  });
  root.querySelectorAll(".trtool .wlink").forEach(el=>{
   if(el.dataset.whov)return;
@@ -7512,7 +7827,10 @@ function whovWrapText(node,quotedOnly){
  if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
  node.parentNode.replaceChild(frag,node);
 }
-const WHOV_TEXT_SEL=".enhover,.dayband b.en,.lex .en,.speakwords,.phrase b,.trex p.en,.bubble .en,.convprev div,.lyr b,.hero h1,.lessonhero h1,.topic h3,.unitrow b,.scen b,.coverline,.hardcard .hen,.songhead h1,.role h3,.script p:not(.es),.cex b,.beblock .big,.bepart .w,.becell span,.becell b,.beformrow b,.bemaps .en2,.rule p i,.convopt .pick:disabled,.lq";
+/* Solo texto corrido de lecciones y frases, donde la palabra no
+   tiene su imagen visible. Nada de hover en la ficha ni en
+   Aprender todo: ahí la palabra ya trae su imagen grande. */
+const WHOV_TEXT_SEL=".enhover,.lex .en,.speakwords,.phrase b,.trex p.en,.bubble .en,.convprev div,.lyr b,.script p:not(.es),.cex b,.rule p i,.convopt .pick:disabled,.lq";
 function whovText(root){
  root.querySelectorAll(WHOV_TEXT_SEL).forEach(el=>{
   if(el.dataset.whovDone)return;
@@ -7560,6 +7878,8 @@ function whovShow(el){
  /* Durante el quiz de vocabulario sin responder, el hover no regala
     la foto ni la traducción de la palabra en juego. */
  if(el.closest(".qstage")&&typeof PR!=="undefined"&&PR.f&&PR.f.mode==="deck"&&!PR.f.answered)return;
+ /* Donde la palabra ya tiene su imagen grande no sale la tarjetita. */
+ if(el.closest(".wordcard,.trmain,.trsugg,.trtry,.worddetail .wordheadrow"))return;
  clearTimeout(_whovTimer);
  const en=el.dataset.whovEn,es=el.dataset.whovEs,lv=el.dataset.whovLv;
  if(!en||!es)return;
@@ -7574,7 +7894,12 @@ function whovShow(el){
  const vw=document.documentElement.clientWidth,vh=window.innerHeight;
  const left=Math.min(Math.max(8,r.left+r.width/2-w/2),Math.max(8,vw-w-8));
  let top=r.top-h-10,below=false;
- if(top<8){
+ /* Nunca tapar el buscador fijo ni el título de la lista: si la
+    tarjetita quedaría sobre el buscador, sale debajo de la palabra. */
+ const searchEl=document.querySelector(".vsearchrow .vsearch,.trsearch");
+ if(searchEl){const sr=searchEl.getBoundingClientRect();
+  if(sr.height&&top<sr.bottom+8&&r.bottom+10+h<=vh-8){top=r.bottom+10;below=true}}
+ if(top<8&&!below){
   top=r.bottom+10;below=true;
   if(top+h>vh-8&&r.top-h-10>=8){top=r.top-h-10;below=false}
  }
