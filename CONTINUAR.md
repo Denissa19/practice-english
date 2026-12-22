@@ -14,7 +14,8 @@ Si Carlos no responde, Blue lleva el mando de la web con estas reglas. Leer PROY
 - Cada cambio: subir a GitHub y pasar links rotulados y verificados.
 
 ## Estado
-- Tandas 1 y 2 de vocabulario verificadas; tanda 3 autorizada por Denis.
-- Conectar audios y fotos de tandas a la web: pendiente.
+- Tandas 1 y 2 de vocabulario verificadas y conectadas por Carlos a la web.
+- Tanda 3 A1 601-900 terminada y verificada 22 dic 2026 2:35 p. m. AST: 300/300 MP3 voz de Blue, 300/300 fotos Pexels, manifiesto `vocabulario-a1-tanda3.csv` en GitHub, archivos en Drive privado (no enlazar).
+- Carlos sin tokens; Denis autorizó a Blue retomar. Conectar audios/fotos tanda 3 a la web: pendiente del Space de Carlos o Supabase Storage.
 - Piloto de video a2-01 v2 esperando aprobación de Denis; sin su visto bueno no rehacer los demás.
 - Supabase: archivos separados, cuentas aún sin conectar.
