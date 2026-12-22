@@ -70,7 +70,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;touch-
 :focus-visible{outline:3px solid rgba(232,28,58,.5);outline-offset:2px}
 svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#0c2450,#071633 70%);color:#dbe5f7;padding:20px 16px 16px;display:flex;flex-direction:column;gap:3px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+/* Menú lateral: al deslizar no se corta. Los hijos no se encogen
+   (flex:none) para que el scroll alcance todo, la altura usa dvh
+   (100vh cortaba con la barra del navegador) y el espacio final
+   va como margen de la caja de sesión, porque el padding inferior
+   de un contenedor flex con scroll se pierde en algunos navegadores. */
+.side{position:sticky;top:0;height:100vh;height:100dvh;background:linear-gradient(180deg,#0c2450,#071633 70%);color:#dbe5f7;padding:20px 16px 0;display:flex;flex-direction:column;gap:3px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.side>*{flex:none}
 .side::after{content:"";position:absolute;right:-90px;bottom:-90px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(232,28,58,.35),transparent 65%);pointer-events:none}
 .logo{font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.02em;color:#fff;padding:2px 10px 4px;line-height:1;text-align:left;border-radius:10px}
 .logo b{color:#e81c3a}.logo small{display:block;font-family:var(--body);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8fa3c9;margin-top:7px}
@@ -97,7 +103,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 /* Iconos del menú lateral: contorno blanco, sin relleno */
 .side .navbtn .ic,.side .navgrphead .ic,.side .themebtn .ic{color:#fff;stroke:#fff;fill:none}
 .side .navbtn.on .ic{color:var(--navy);stroke:var(--navy);fill:none}
-.sidefoot{margin-top:auto;position:relative;z-index:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 13px}
+.sidefoot{margin-top:auto;margin-bottom:16px;position:relative;z-index:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 13px}
 .sidefoot .t{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8fa3c9}
 .xprow{display:flex;align-items:baseline;gap:7px;margin-top:5px}.xprow b{font-family:var(--disp);font-size:21px;color:#fff}.xprow span{font-size:11px;color:#9db1d6;font-weight:600}
 .xpbar{height:7px;background:rgba(255,255,255,.14);border-radius:99px;margin-top:9px;overflow:hidden}
@@ -475,8 +481,9 @@ footer a{font-weight:700;color:var(--navy)}
    escritorio, desplegable desde la izquierda con el botón de
    menú; sin barra de botones abajo (esa queda para la app). */
 .shell{grid-template-columns:1fr}
-.side{display:none;transform:translateX(-105%);transition:transform .32s cubic-bezier(.25,.8,.35,1);position:fixed;left:0;top:0;bottom:0;width:min(280px,84vw);height:100dvh;z-index:80;box-shadow:24px 0 60px rgba(7,22,51,.45);padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.side{display:none;transform:translateX(-105%);transition:transform .32s cubic-bezier(.25,.8,.35,1);position:fixed;left:0;top:0;bottom:0;width:min(280px,84vw);height:100dvh;z-index:80;box-shadow:24px 0 60px rgba(7,22,51,.45);padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:0}
 body.sideopen .side{display:flex;transform:none;animation:sidein .32s cubic-bezier(.25,.8,.35,1) both}
+.sidefoot{margin-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body.sideclosing .side{display:flex;transform:translateX(-105%)}
 @keyframes sidein{from{transform:translateX(-105%)}to{transform:none}}
 body.sideopen{overflow:hidden}
