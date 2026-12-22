@@ -13,6 +13,8 @@
 <!-- Tipografía original de la web, guardada en la propia página: así
      "Learn English" se ve igual que al inicio también en el enlace
      compartido, sin depender de que cargue Google Fonts. -->
+<link rel="preconnect" href="https://okssqqowsjricmsfdkbh.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="https://okssqqowsjricmsfdkbh.supabase.co">
 <link rel="preload" href="https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1336,7 +1338,7 @@ html[data-theme="dark"] .placed{border-color:#35549c}
 /* Palabras con foto real cuando la hay: foto arriba, la palabra con
    su altavoz al lado y «Mostrar traducción» con puntos debajo, en
    nuestra paleta (azul marino y rojo). */
-.wphoto svg{width:100%;height:100%;display:block}
+.wphoto{background:#e9edf4}.wphoto svg{width:100%;height:100%;display:block}.wphoto image{opacity:0;transition:opacity .25s ease}.wphoto.on image{opacity:1}html[data-theme="dark"] .wphoto{background:#16294f}
 .wordcard{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);text-align:left;display:flex;flex-direction:column}
 .wordcard .wart{width:100%;border-radius:0}
 .wordcard .wlv{position:absolute;top:10px;left:10px;background:rgba(10,31,68,.88);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:99px}
@@ -1739,17 +1741,32 @@ html[data-theme="dark"] .learncard .wes,html[data-theme="dark"] .bankgrid .wordc
 
 /* ===== Ajustes pedidos por Denis (22 dic) =====
    Sin levante al pasar el cursor: las tarjetas se quedan quietas y
-   solo se encogen un poco al presionarlas. Ficha con palabra,
-   traducción y botón play circular rojo grande a la derecha, como
-   su foto de «eat / Comer». Botones de aprender fijos abajo. */
-.wordheadrow{display:flex;align-items:center;gap:16px}
-.wordheadtx{flex:1;min-width:0}
-.wordheadtx .en{text-transform:none}
+   solo se encogen un poco al presionarlas. Como su foto de
+   «market»: la palabra subrayada se toca para abrir su ficha y el
+   altavoz rojo va pegado a su derecha, en la tarjeta y en la ficha.
+   Nada de play circular grande en una esquina lejana. */
+.wordheadrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wordheadrow .en{text-transform:none;min-width:0}
 .wesmain{font-size:clamp(18px,2.6vw,23px);font-weight:700;color:var(--mut);line-height:1.25;margin-top:5px;overflow-wrap:anywhere}
-.wordplay{width:68px;height:68px;flex:none;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(232,28,58,.65)}
-.wordplay:hover{background:var(--red2)}
-.wordplay .ic{width:30px;height:30px;margin-left:3px}
-@media(max-width:560px){.wordplay{width:60px;height:60px}.wordplay .ic{width:27px;height:27px}}
+.wsay.wordspk{width:46px;height:46px;background:transparent;color:var(--red);box-shadow:none}
+.wsay.wordspk:hover{background:#ffeef1;color:var(--red2)}
+.wsay.wordspk .ic{width:31px;height:31px}
+html[data-theme="dark"] .wsay.wordspk{background:transparent;color:#ff8fa0}
+html[data-theme="dark"] .wsay.wordspk:hover{background:rgba(232,28,58,.18);color:#fff}
+.learncard .lrow{display:flex;align-items:center;gap:2px;padding:8px 2px 0}
+.learncard .lword{padding:2px 0;min-width:0;min-height:32px;text-align:left;text-decoration:underline;text-decoration-thickness:1.8px;text-underline-offset:4px}
+.learncard .wsay.labsay,.bankgrid .wsay,.vgrid .wsay{position:static;width:30px;height:30px;margin:0;background:transparent;color:var(--red);box-shadow:none;flex:none}
+.learncard .wsay.labsay:hover,.bankgrid .wsay:hover,.vgrid .wsay:hover{background:#ffeef1;color:var(--red2)}
+.learncard .wsay .ic,.bankgrid .wsay .ic,.vgrid .wsay .ic{width:20px;height:20px}
+html[data-theme="dark"] .learncard .wsay.labsay,html[data-theme="dark"] .bankgrid .wsay,html[data-theme="dark"] .vgrid .wsay{background:transparent;color:#ff8fa0}
+.learncard .wes,.bankgrid .wordcard .wes{padding-right:2px}
+@media(max-width:560px){.learncard .wsay.labsay,.bankgrid .wsay{width:30px;height:30px}}
+/* «Aprender todo» y «Comprobar lo aprendido» arriba a la derecha,
+   alineados con el título de la lista, sin texto largo debajo. */
+.learnheadrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 22px;flex-wrap:wrap;margin-top:6px;margin-bottom:18px}
+.learnheadrow .learnhead{margin-top:0;max-width:560px}
+.learnheadacts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+@media(max-width:760px){.learnheadacts{margin-left:0;width:100%;flex-wrap:nowrap}.learnheadacts .btn{flex:1 1 0;min-height:52px;padding:10px 8px;font-size:13.5px;white-space:normal;text-align:center;line-height:1.15}}
 .trdesc .desc-en{font-size:16.5px;font-weight:700;color:var(--navy);line-height:1.5}
 .trdesc .desc-es{font-size:14px;color:var(--mut);line-height:1.5;margin-top:3px}
 html[data-theme="dark"] .trdesc .desc-en{color:#f3f4f6}
@@ -2620,7 +2637,27 @@ function wordArt(en,es,cls){
  const pk=String(en).toLowerCase().trim();
  const pi=WORD_PHOTO_AT.get(pk);
  if(pi!==undefined){const sheet=Math.floor(pi/48)+1,col=(pi%48)%6,row=Math.floor((pi%48)/6);
-  return `<span class="wart wphoto ${cls||""}" role="img" aria-label="Foto de ${esc(es||en)}"><svg viewBox="${col*480} ${row*320} 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/words-${sheet}.jpg" width="2880" height="2560"/></svg></span>`}
+  return `<span class="wart wphoto ${cls||""}" role="img" aria-label="Foto de ${esc(es||en)}"><svg viewBox="${col*480} ${row*320} 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image data-src="https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/words-${sheet}.jpg" width="2880" height="2560"/></svg></span>`}
+/* Carga diferida de fotos: cada hoja de sprites pesa más de 1 MB,
+   así que solo se descarga cuando una tarjeta que la usa está por
+   entrar en pantalla (700px antes). Las que no se ven no pesan, la
+   calidad es la misma y el desplazamiento no se traba decodificando
+   cientos de fotos de golpe. */
+const _sheetIO=("IntersectionObserver" in window)?new IntersectionObserver(es=>{
+ es.forEach(e=>{if(e.isIntersecting){_loadSheet(e.target);_sheetIO.unobserve(e.target)}});
+},{rootMargin:"700px 0px"}):null;
+function _loadSheet(img){
+ const src=img.getAttribute("data-src");if(!src)return;
+ img.removeAttribute("data-src");
+ img.addEventListener("load",()=>{const w=img.closest(".wphoto");if(w)w.classList.add("on")},{once:true});
+ img.setAttribute("href",src);
+}
+function _armSheets(root){
+ if(!root||root.nodeType!==1||!root.querySelectorAll)return;
+ root.querySelectorAll(".wphoto image[data-src]").forEach(img=>_sheetIO?_sheetIO.observe(img):_loadSheet(img));
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(_armSheets)))
+ .observe(document.body,{childList:true,subtree:true});
  const scene=wordScene(en,es);
  let h=0;const s=String(en);for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
  const [bg,m,a]=WA_PAL[h%WA_PAL.length];
@@ -2639,7 +2676,7 @@ function wordTheme(en,es){return WA_THEME_OF[wordScene(en,es).split(":")[0]]||nu
    como tarjeta vista. */
 function wordCard(en,es,lv,idx,showEs){return `<div class="wordcard">
  ${wordArt(en,es)}${lv?`<span class="wlv">${lv}</span>`:""}
- <div class="wrow"><b class="${en.length>11?"wlong":""}">${esc(capFirst(en))}</b><button class="wsay" data-w="${esc(en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(en)}">${ic("play")}</button></div>
+ <div class="wrow"><b class="${en.length>11?"wlong":""}">${esc(capFirst(en))}</b><button class="wsay" data-w="${esc(en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(en)}">${ic("vol")}</button></div>
  ${showEs?"":`<button class="wtrans" data-act="wordTrans" data-a0="t:" ${idx!==undefined&&idx!==null?`data-a1="n:${idx}"`:""} aria-expanded="false">Mostrar traducción</button>`}
  <div class="wes" ${showEs?"":"hidden"}>${esc(capFirst(bankCleanEs(es)))}</div></div>`}
 function wordTrans(btn,idx){
@@ -3514,7 +3551,7 @@ function vHome(){
  const di=new Date().getDate()%DAILY.length,day=DAILY[di];
  const rec=nextRecommendation();
  $("#app").innerHTML=`<div class="view">
- <section class="hero"><img src="https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/hero.webp" alt="Agente con audífonos atendiendo una llamada, rodeada de mensajes y un calendario">
+ <section class="hero"><img fetchpriority="high" decoding="async" src="https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/hero.webp" alt="Agente con audífonos atendiendo una llamada, rodeada de mensajes y un calendario">
   <div class="hero-in">
    <h1>Learn English, <em>step by step.</em></h1>
    <p>10 minutos al día. Gratis.</p>
@@ -4927,7 +4964,7 @@ function videoHtml(u,name){const v=lessonVideo(u),n=name||(u?u.es:"esta lección
    <div style="flex:1;min-width:200px"><span class="vstate"><i></i>Video listo</span><b style="display:block">${v.title}</b>
    <p>${v.desc}</p></div>
    <span class="pill" style="background:rgba(255,255,255,.16);color:#fff">${v.durLong}</span></div>
-  <video controls playsinline preload="metadata" poster="${v.poster}" aria-label="${esc(v.label)}">
+  <video controls playsinline preload="none" poster="${v.poster}" aria-label="${esc(v.label)}">
    <source src="${v.src}" type="video/mp4">
    Tu navegador no pudo reproducir el video, pero la lección completa sigue abajo.
   </video></div>`;
@@ -6172,7 +6209,7 @@ function trShow(e,all,q){
   <div class="trhead">${wordArt(e.en,e.es[0]||"")}
    <div class="trmain">
     ${q?"":`<span class="eyebrow" style="margin:0">Palabra del día</span>`}
-    <div class="wordheadrow"><div class="wordheadtx"><div class="en">${esc(e.en)}</div><div class="wesmain">${esc(capFirst(e.es[0]||""))}</div></div><button class="wordplay" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("play")}</button></div>
+    <div class="wordheadrow"><div class="en">${esc(e.en)}</div><button class="wsay wordspk" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("vol")}</button></div><div class="wesmain">${esc(capFirst(e.es[0]||""))}</div>
     ${/^[a-z]+$/i.test(e.en)&&e.en.length>2?`<div style="color:var(--mut);font-weight:700;margin-top:6px;letter-spacing:.14em">${esc(e.en.toLowerCase().split("").join(" · "))}</div>`:""}
     <div class="trmeta">${e.lvs.map(lv=>`<span class="pill lv">Nivel ${lv}</span>`).join("")}${theme?`<span class="pill" style="background:#e7f8f1;color:#065f46">${esc(theme)}</span>`:""}</div>
     ${trDescHtml(e)}
@@ -6493,7 +6530,7 @@ function pFlash(fresh){
    significado queda solo como comprobación opcional, con la carta
    celeste pastel «?» que se voltea revelando la foto. Escribir,
    escuchar y aparear viven en Práctica. */
-const BANK_CHUNK=140;
+const BANK_CHUNK=72;
 let bankObs=null;
 function bankObsOff(){if(bankObs){bankObs.disconnect();bankObs=null}}
 /* Carga automática al bajar: append() agrega el siguiente bloque y
@@ -6734,12 +6771,12 @@ function bankDeck(){
  let pool=F.cat?bankCatPool(F.cat,F.lv):bankPool(F.lv);
  if(F.cat&&pool.length<8)pool=bankCatPool(F.cat,"all");
  /* Todas las palabras de la lista, de lo fácil a lo difícil:
-    ordenadas por nivel, de A1 a C2. Las listas cortas se pintan
-    enteras de una vez; las muy largas cargan el resto solas al
-    bajar, sin botón de siguiente. */
+    ordenadas por nivel, de A1 a C2. Se pintan por bloques al
+    bajar, sin botón de siguiente: pintar cientos de tarjetas de
+    golpe trababa la carga y el desplazamiento. */
  F.deck=[...pool].sort((a,b)=>BANK_LV.indexOf(a.lv)-BANK_LV.indexOf(b.lv));
  F.n=0;F.known=0;F.allIdx=0;F.checkFrom=0;F.checkTo=0;F.word=null;F.wordFrom="learn";
- F.shown=Math.min(F.deck.length,F.deck.length<=700?F.deck.length:BANK_CHUNK);
+ F.shown=Math.min(F.deck.length,BANK_CHUNK);
  /* Las preguntas de la comprobación se arman solo al comprobar,
     no para miles de palabras que quizá ni se comprueben. */
  F.exList=[];F.exPool=pool.length>=12?pool:bankPool(F.lv);
@@ -6841,12 +6878,11 @@ function bankFeed(c){
 function bankLearnCard(w,idx){
  const short=capFirst(bankEsAlts(w.es)[0]||bankCleanEs(w.es));
  return `<article class="wordcard learncard">
-  <button class="lopen" data-act="bankOpenWord" data-a0="n:${idx}" aria-label="Ver la ficha de ${esc(w.en)}: descripción, ejemplo y sugerencias">
+  <button class="lopen" data-act="bankOpenWord" data-a0="n:${idx}" tabindex="-1" aria-hidden="true">
    ${wordArt(w.en,w.es)}<span class="wlv">${w.lv}</span>
-   <span class="lword ${w.en.length>10?"wlong":""}">${esc(capFirst(w.en))}</span>
-   <span class="wes">${esc(short)}</span>
   </button>
-  <button class="wsay labsay" data-w="${esc(w.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(w.en)}">${ic("play")}</button>
+  <div class="lrow"><button class="lword ${w.en.length>10?"wlong":""}" data-act="bankOpenWord" data-a0="n:${idx}" aria-label="Ver la ficha de ${esc(w.en)}: descripción, ejemplo y sugerencias">${esc(capFirst(w.en))}</button><button class="wsay labsay" data-w="${esc(w.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(w.en)}">${ic("vol")}</button></div>
+  <span class="wes">${esc(short)}</span>
  </article>`;
 }
 /* Ficha de una palabra, como la que abría «market»: descripción,
@@ -6885,7 +6921,7 @@ function bankWordDetail(w){
  return `<article class="trcard worddetail">
   <div class="trhead">${wordArt(e.en,e.es[0]||"")}
    <div class="trmain">
-    <div class="wordheadrow"><div class="wordheadtx"><div class="en">${esc(e.en)}</div><div class="wesmain">${esc(capFirst(e.es[0]||""))}</div></div><button class="wordplay" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("play")}</button></div>
+    <div class="wordheadrow"><div class="en">${esc(e.en)}</div><button class="wsay wordspk" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("vol")}</button></div><div class="wesmain">${esc(capFirst(e.es[0]||""))}</div>
     ${/^[a-z]+$/i.test(e.en)&&e.en.length>2?`<div class="trspell">${esc(e.en.toLowerCase().split("").join(" · "))}</div>`:""}
     <div class="trmeta">${e.lvs.map(lv=>`<span class="pill lv">Nivel ${lv}</span>`).join("")}${theme?`<span class="pill" style="background:#e7f8f1;color:#065f46">${esc(theme)}</span>`:""}</div>
     ${trDescHtml(e)}
@@ -6913,8 +6949,7 @@ function bankLearnActions(){
 }
 function bankLearnFoot(){
  const F=PR.f;
- return `<div class="learnfoot">${bankLearnActions()}</div>
-   <p class="learnhint">Aprender todo recorre la lista palabra por palabra, con foto, audio, descripción y ejemplo. La comprobación es opcional: ${Math.min(21,F.deck.length)} preguntas cortas de esta lista.</p>`;
+ return `<div class="learnfoot">${bankLearnActions()}</div>`;
 }
 function bankScrollTop(){const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"})}
 /* Aprender todo: la lista completa, una palabra a la vez, con su
@@ -7010,17 +7045,15 @@ function bankBody(){
   </section>`;
    return;
   }
-  if(!F.shown||F.shown>F.deck.length)F.shown=Math.min(F.deck.length,F.deck.length<=700?F.deck.length:BANK_CHUNK);
+  if(!F.shown||F.shown>F.deck.length)F.shown=Math.min(F.deck.length,BANK_CHUNK);
   el.innerHTML=`<section class="vlearn learnstage">
    ${bankSearchRow()}
    <div class="qtop"><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats" aria-label="Volver a las listas de vocabulario">${ic("back",15)}Volver</button><span class="qcatchip">${ic("az")}${esc(bankListName())}</span><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats">Cambiar lista</button></div>
-   <div class="learnhead"><span class="veyebrow">Aprende primero</span>
-    <h2>${esc(bankListName())}</h2>
-    <p>Todas las palabras de esta lista en una sola página: baja y míralas, escucha cada una y toca la que quieras para ver su descripción y un ejemplo. Sin examen: primero se aprende.</p></div>
-   <div class="learnacts">${bankLearnActions()}</div>
+   <div class="learnheadrow"><div class="learnhead"><span class="veyebrow">Aprende primero</span>
+    <h2>${esc(bankListName())}</h2></div>
+    <div class="learnheadacts">${bankLearnActions()}</div></div>
    <div class="learngrid" id="learngrid">${F.deck.slice(0,F.shown).map((w,j)=>bankLearnCard(w,j)).join("")}</div>
    ${F.shown<F.deck.length?'<div id="bankmore" class="bankmore" aria-hidden="true"></div>':""}
-   ${bankLearnFoot()}
   </section>`;
   bankArmMore(()=>{
    const g=$("#learngrid"),m=$("#bankmore");if(!g||!m)return false;
@@ -7107,7 +7140,7 @@ function bankGrid(){
  if(F.theme)list=list.filter(w=>bankWordCats(w).includes(F.theme));
  if(q)list=list.filter(w=>bankNorm(w.en).includes(q)||bankNorm(w.es).includes(q));
  F.exploreList=list;
- F.exploreShown=Math.min(list.length,list.length<=700?list.length:BANK_CHUNK);
+ F.exploreShown=Math.min(list.length,BANK_CHUNK);
  el.innerHTML=(q&&list.length?`<p style="font-size:13px;font-weight:700;color:var(--mut);margin:0 0 12px">${list.length} ${list.length===1?"palabra":"palabras"}</p>`:"")
  +(list.length?`<div class="bankgrid" id="exploregrid">${list.slice(0,F.exploreShown).map(w=>wordCard(w.en,w.es,w.lv,null,true)).join("")}</div>`
    +(F.exploreShown<list.length?'<div id="bankmore" class="bankmore" aria-hidden="true"></div>':"")
