@@ -1455,7 +1455,7 @@ html[data-theme="dark"] .whovtip .wt-lv{color:#ff8fa0}
 .qstage>.btn-red{margin:2px auto 0}
 .qstage .qfeed{justify-content:center;text-align:center}
 .qstage .qfeed .qfword{justify-content:center}
-.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .qtop .qcatchip{margin:0 auto}
 .qtop .btn{flex:none}
 @media(max-width:640px){.qtop{gap:8px}.qtop .qcatchip{order:3;flex:1 1 100%;justify-content:center;margin:0}.qtop .btn:last-child{margin-left:auto}}
@@ -7160,7 +7160,7 @@ function bankBody(){
    ${bankSearchBar()}</div>
    <div class="qcatbar" style="margin:18px 0 12px"><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats" style="margin-left:0">${ic("back",15)}Volver a listas</button>
    ${!F.q?`<button class="btn btn-ghost sm" data-act="bankSetLevelList" data-a0="s:${F.lv}">${ic("cards",15)}Ver todas las palabras</button><button class="btn btn-red sm" data-act="bankLearnAllLv" data-a0="s:${F.lv}">${ic("play",15)}Aprender todo</button>`:""}
-   <span class="qlv">${esc(bankLvLabel(F.lv))}</span></div>
+   ${F.q?`<span class="qlv">${esc(bankLvLabel(F.lv))}</span>`:""}</div>
    ${lists.length?`<div class="vsugg" style="margin:4px 0 18px"><h3>Listas que coinciden</h3>
     <div class="listgrid" style="margin-top:12px">${lists.map(bankListCard).join("")}</div></div>`:""}
    <div id="bankgrid"></div></section>`;
@@ -7182,7 +7182,7 @@ function bankBody(){
    const w=F.deck[F.allIdx],last=F.allIdx>=F.deck.length-1;
    el.innerHTML=`<section class="vlearn learnstage learnallstage">
    ${bankSearchRow()}
-   <div class="qtop"><button class="btn btn-ghost sm" data-act="bankBackToLearn" aria-label="Volver a la lista completa">${ic("back",15)}Volver a la lista</button><span class="qcatchip">${ic("az")}${esc(bankListName())}</span><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats">Cambiar lista</button></div>
+   <div class="qtop"><button class="btn btn-ghost sm" data-act="bankBackToLearn" aria-label="Volver a la lista completa">${ic("back",15)}Volver a la lista</button><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats">Cambiar lista</button></div>
    <div class="learnhead"><span class="veyebrow">Aprender todo</span>
     <h2>${esc(bankListName())}</h2>
     <p>Palabra por palabra: mira la foto, escúchala, lee su descripción y su ejemplo. Avanza cuando quieras.</p></div>
@@ -7200,7 +7200,7 @@ function bankBody(){
   if(!F.shown||F.shown>F.deck.length)F.shown=Math.min(F.deck.length,BANK_CHUNK);
   el.innerHTML=`<section class="vlearn learnstage">
    ${bankSearchRow()}
-   <div class="qtop"><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats" aria-label="Volver a las listas de vocabulario">${ic("back",15)}Volver</button><span class="qcatchip">${ic("az")}${esc(bankListName())}</span><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats">Cambiar lista</button></div>
+   <div class="qtop"><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats" aria-label="Volver a las listas de vocabulario">${ic("back",15)}Volver</button><button class="btn btn-ghost sm" data-act="bankSetMode" data-a0="s:cats">Cambiar lista</button></div>
    <div class="learnheadrow"><div class="learnhead"><span class="veyebrow">Aprende primero</span>
     <h2>${esc(bankListName())}</h2></div>
     <div class="learnheadacts">${bankLearnActions()}</div></div>
