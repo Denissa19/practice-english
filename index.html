@@ -158,6 +158,43 @@ h2.sec{font-size:clamp(24px,3vw,33px);font-weight:800}
 .hero-stats div:last-child{border:0;margin:0;padding:0}
 .hero-stats b{font-family:var(--disp);font-size:25px;display:block;line-height:1}
 .hero-stats span{font-size:11.5px;color:#9db1d6;font-weight:600}
+
+/* Inicio niveles v3 (20261222-nivelesv3): compacto, paleta azul marino/blanco/rojo,
+   patrón de puntos sutil y avance real por nivel. */
+.hero.compact .hero-in{padding:clamp(24px,3.6vw,42px)}
+.hero.compact h1{font-size:clamp(34px,4.6vw,54px);margin-top:0}
+.hero.compact p{margin:12px 0 20px}
+.levelgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.levelcard{position:relative;overflow:hidden;display:flex;flex-direction:column;text-align:left;width:100%;min-height:196px;border-radius:24px;padding:24px;color:#fff;isolation:isolate;box-shadow:0 16px 36px rgba(7,22,51,.22);transition:.22s cubic-bezier(.25,.8,.35,1)}
+.levelcard:hover{transform:translateY(-2px)}
+.levelcard::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.17) 1.2px,transparent 1.35px);background-size:18px 18px}
+.levelcard::after{content:"";position:absolute;right:-58px;bottom:-92px;width:190px;height:190px;border:26px solid rgba(255,255,255,.12);border-radius:50%;z-index:-1}
+.lvl-tag{font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;opacity:.92}
+.lvl-name{font-family:var(--disp);font-size:46px;font-weight:800;line-height:1;margin:8px 0}
+.lvl-sub{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.92);max-width:300px}
+.lvl-prog{margin-top:auto;padding-top:22px}
+.lvl-track{height:8px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+.lvl-track i{display:block;height:100%;background:#fff;border-radius:99px}
+.levelcard:not(.red) .lvl-track i{background:var(--red)}
+.lvl-meta{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:13px;font-weight:800}
+.lvl-meta .arr{margin-left:auto;display:flex}
+.homeacc{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.homeacc>button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:18px 20px;color:var(--navy)}
+.homeacc>button b{font-family:var(--disp);font-size:19px;display:block}
+.homeacc>button span{font-size:13px;color:var(--mut);display:block;margin-top:2px}
+.homeacc .accarr{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;transition:transform .35s cubic-bezier(.25,.8,.35,1)}
+.homeacc.open .accarr{transform:rotate(90deg)}
+.homeacc-panel{padding:0 18px 18px;animation:focus .3s cubic-bezier(.25,.8,.35,1) both}
+.homeacc-panel>*{margin-top:0!important}
+.backtop{position:fixed;top:18px;right:18px;z-index:70;display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--navy);border:1.5px solid var(--line);border-radius:99px;padding:10px 16px;font-weight:800;font-size:13.5px;box-shadow:0 12px 30px rgba(7,22,51,.22);min-height:42px}
+.backtop:hover{border-color:var(--red);color:var(--red2)}
+.backtop .ic{width:16px;height:16px}
+.view.hasback{padding-top:54px}
+html[data-theme="dark"] .homeacc{background:#0e1d3d;border-color:var(--line)}
+html[data-theme="dark"] .homeacc>button{color:#fff}
+html[data-theme="dark"] .backtop{background:#0e1d3d;color:#fff;border-color:var(--line)}
+@media(max-width:900px){.levelgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.levelgrid{grid-template-columns:1fr}.levelcard{min-height:176px}.backtop{top:10px;right:10px;padding:9px 13px}}
 .paths{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
 .path{border-radius:26px;padding:28px;position:relative;overflow:hidden;text-align:left;width:100%;transition:.22s cubic-bezier(.25,.8,.35,1)}
 .path:hover{border-color:var(--navy)}
@@ -3867,6 +3904,7 @@ if("speechSynthesis" in window){speechSynthesis.getVoices();
    que es como se aprende un concepto nuevo. */
 const CONTACT="codedenissa19@gmail.com";
 const I18N={
+"Volver":"Back","Principiante":"Beginner","Elemental":"Elementary","Intermedio":"Intermediate","Intermedio alto":"Upper intermediate","Avanzado":"Advanced","unidades":"units","Temas y tópicos":"Topics","Abre solo lo que quieras ver":"Open only what you want to see","Palabra y frase del día":"Word and phrase of the day","Conversación":"Conversation","Todo gratis":"Everything free","Temas del nivel":"Level topics",
 "Inicio":"Home","Aprender":"Learn","Mi progreso":"My progress","Sigue con esto":"Keep going with this","Tu siguiente paso, sin pensar":"Your next step, no thinking needed","Repaso de hoy":"Today's review","Repaso":"Review","Canciones":"Songs","Aprende inglés con canciones":"Learn English with songs","La traducción":"The translation","Ver qué significa":"See what it means","Antes de seguir":"Before you go on","Anterior":"Back","La letra":"The lyrics","Frases clave":"Key phrases","Vocabulario de la canción":"Song vocabulary","Completa la letra":"Complete the lyrics","Ahora cántala":"Now sing it","Inglés con canciones":"English with songs","Curso A1 a C2":"A1 to C2 course","Lo que más cuesta":"The hard topics","Entrevista":"Interview","Empleo":"Jobs","Para agentes":"For agents","Mi coach":"My coach","Practíca":"Practice","Mi nivel":"My level","Menú":"Menu","Temas sueltos":"All topics","Tarjetas":"Flashcards","Tu sesión":"Your session","XP ganados":"XP earned","Curso":"Course",
 "La idea":"The idea","Paso a paso":"Step by step","Cómo elegir":"How to choose","Ejemplos en una llamada":"Examples on a call","Errores frecuentes":"Common mistakes","Resumen":"Summary","Qué vas a aprender":"What you'll learn","Los conceptos":"The concepts","Las reglas":"The rules","Escucha y repite":"Listen and repeat","Vocabulario de la unidad":"Unit vocabulary","Vocabulario":"Vocabulary","Tu tarea de speaking":"Your speaking task","Quiz":"Quiz","Quiz de la unidad":"Unit quiz","Quiz terminado":"Quiz done","Video de la lección":"Lesson video","Ver video":"Watch video","Video en camino":"Video on the way","Video listo":"Video ready","En camino":"On the way","Ver el video · 1:08":"Watch the video · 1:08","Practica hablando":"Practice speaking","Este tema en el curso":"This topic in the course","El verbo to be":"The verb to be","Preguntas con do y does":"Questions with do and does","La -s del presente":"The present -s","Los tiempos verbales":"Verb tenses","Pasado simple y presente perfecto":"Past simple and present perfect","Preposiciones":"Prepositions","Comparativos y superlativos":"Comparatives and superlatives","A, an y the":"A, an and the","Las frases con if":"Sentences with if","Lección completa":"Full lesson","Ver los nueve":"See all nine","Volver a los nueve":"Back to the nine","Siguiente":"Next","Otra vez":"Try again","Ver resultado":"See result","Reintentar":"Retry","LENTO":"SLOW","Escuchar":"Listen","Escuchar todas seguidas":"Play them all","Escuchar el vocabulario":"Listen to the vocabulary","Audio propio":"Our own audio","Gramática":"Grammar","Conversación":"Conversation","Trabajo":"Work","Cultura y mundo":"Culture and world",
 "Empezar el curso A1 a C2":"Start the A1 to C2 course","Simular mi entrevista":"Simulate my interview","Los temas que más se usan en una llamada":"The topics you use most on a call","Todos los temas":"All topics","Del curso a la contratación":"From the course to getting hired","Aprende y practica":"Learn and practice","Te referimos, con tu permiso":"We refer you, with your permission","Ver empleo":"See jobs","Entrar al estudio":"Enter the studio","Ver la ruta completa":"See the full path","Ir al curso A1 a C2":"Go to the A1 to C2 course","Seguir el curso":"Continue the course","Marcar como hecha":"Mark as done","Hecha":"Done","Marcar":"Mark","Hacer la lección":"Do the lesson","Repasar la lección":"Review the lesson","Hacer el examen":"Take the exam","Repetir":"Repeat","Cómo estudiarlo":"How to study it","Puedes saltar":"You can skip ahead","Guarda tu avance":"Save your progress","Inicia sesión para guardar tu progreso":"Sign in to save your progress","Crea una cuenta para guardar tu progreso.":"Create an account to save your progress.","Por ahora solo cuentas de prueba invitadas.":"For now, invited test accounts only.","¿Sin cuenta? Usa tu código de respaldo":"No account? Use your backup code","Copiar mi código":"Copy my code","Restaurar":"Restore",
@@ -4139,7 +4177,7 @@ function showSectionPage(key,n,scroll=true){const st=PG[key];if(!st)return;
  document.querySelectorAll("#app .view>[data-page]").forEach(el=>{
   el.style.display=+el.dataset.page===st.cur?"":"none"});
  const pager=$("#"+key+"pager"),nav=$("#"+key+"nav");if(!nav)return;
- if(key==="course")document.querySelectorAll(".rnode").forEach((el,j)=>el.classList.toggle("cur",j===st.cur-1));
+ if(key==="course"){document.querySelectorAll(".rnode").forEach((el,j)=>el.classList.toggle("cur",j===st.cur-1));const bt=document.getElementById("coursebacktop");if(bt)bt.hidden=st.cur===0}
  if(pager)pager.innerHTML=`<div class="pdots" style="border:0;padding:0;margin:0">${st.labels.map((t,j)=>
   `<button class="${j===st.cur?"cur":""}" data-act="showSectionPage" data-a0="s:${key}" data-a1="n:${j}" aria-label="Página ${j+1}: ${t}"><b>${j+1}</b><span>${t}</span></button>`).join("")}</div>
   <div class="prog"><i style="width:${(st.cur+1)/st.labels.length*100}%"></i></div>`;
@@ -4271,52 +4309,57 @@ function levelStrip(){const inCourse=S.view==="course",cur=inCourse&&PG.course?P
  return `<div class="routestrip" role="navigation" aria-label="Niveles del curso">${COURSE.map((l,i)=>{const passed=levelPassed(l,i);return `
  ${i?`<span class="rline ${levelPassed(COURSE[i-1],i-1)?"done":""}"></span>`:""}<button class="rnode ${cur===i+1?"cur":""}" ${inCourse?`data-act="showSectionPage" data-a0="s:course" data-a1="n:${i+1}"`:`data-act="go" data-a0="s:course" data-a1="s:${l.id}"`} aria-label="Nivel ${l.n}: ${l.title}${passed?", pasado":""}">
  <span class="rdot ${passed?"passed":""}" style="--c:${l.c};--g:${l.g}">${passed?ic("check",22):l.n}</span><b>${l.title}</b><span>${passed?"Pasado":l.units.length+" unidades"}</span></button>`}).join("")}</div>`}
+
+const LEVEL_LABELS={A1:"Principiante",A2:"Elemental",B1:"Intermedio",B2:"Intermedio alto",C1:"Avanzado",C2:"Avanzado"};
+function levelCards(){return `<div class="levelgrid">${COURSE.map(l=>{
+ const total=l.units.length,done=UNITS.filter(u=>u.lvl===l&&S.done.has(u.uid)).length,pct=total?Math.round(done/total*100):0;
+ return `<button class="levelcard ${l.id[0]==="C"?"red":""}" style="background:${l.g}" data-act="go" data-a0="s:course" data-a1="s:${l.id}" aria-label="Nivel ${l.n}, ${LEVEL_LABELS[l.id]}, ${done} de ${total} unidades, ${pct}%">
+  <span class="lvl-tag">${LEVEL_LABELS[l.id]}</span><span class="lvl-name">${l.n}</span>
+  <span class="lvl-sub">${esc(l.sub)}</span>
+  <span class="lvl-prog"><span class="lvl-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Avance ${l.n}: ${pct}%"><i style="width:${pct}%"></i></span>
+  <span class="lvl-meta"><span>${done} de ${total} unidades · ${pct}%</span><span class="arr">${ic("arr",17)}</span></span></span></button>`}).join("")}</div>`}
+function homeAcc(id,title,sub,body,open=false){return `<section class="homeacc ${open?"open":""}">
+ <button data-act="toggleHomeAcc" data-a0="s:${id}" data-a1="t:" aria-expanded="${open}" aria-controls="homeacc-${id}">
+  <span><b>${title}</b><span>${sub}</span></span><span class="accarr">${ic("arr",16)}</span></button>
+ <div class="homeacc-panel" id="homeacc-${id}" role="region" aria-label="${title}" ${open?"":"hidden"}>${body}</div></section>`}
+function toggleHomeAcc(id,btn){
+ const panel=document.getElementById("homeacc-"+id);if(!panel||!btn)return;
+ const willOpen=panel.hidden;
+ if(willOpen){
+  const open=[...document.querySelectorAll(".homeacc.open")];
+  if(open.length>=2){const first=open[0],fb=first.querySelector("button"),fp=first.querySelector(".homeacc-panel");
+   first.classList.remove("open");if(fb)fb.setAttribute("aria-expanded","false");if(fp)fp.hidden=true}
+ }
+ panel.hidden=!willOpen;btn.setAttribute("aria-expanded",String(willOpen));
+ btn.closest(".homeacc").classList.toggle("open",willOpen)}
+function courseBackTop(){showSectionPage("course",0)}
 function vHome(){
  const di=new Date().getDate()%DAILY.length,day=DAILY[di];
  const rec=nextRecommendation();
  $("#app").innerHTML=`<div class="view">
- <section class="hero"><img fetchpriority="high" decoding="async" src="https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/hero.webp" alt="Agente con audífonos atendiendo una llamada, rodeada de mensajes y un calendario">
+ <section class="hero compact"><img fetchpriority="high" decoding="async" src="https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/hero.webp" alt="Agente con audífonos atendiendo una llamada, rodeada de mensajes y un calendario">
   <div class="hero-in">
    <h1>Learn English, <em>step by step.</em></h1>
-   <p>10 minutos al día. Gratis.</p>
-   <div class="hero-cta"><button class="btn btn-red" data-act="go" data-a0="s:course">${ic("trend")}Empezar el curso A1 a C2</button>
-   <button class="btn btn-glass" data-act="goBankDeck">${ic("az")}Aprender vocabulario</button></div>
+   <p>10 minutos al día. Gratis. Curso A1 a C2 · 80 lecciones.</p>
+   <div class="hero-cta"><button class="btn btn-red" data-act="go" data-a0="s:level">${ic("target")}Hacer el examen de nivel</button>
+   <button class="btn btn-glass" data-act="go" data-a0="s:course">${ic("trend")}Ver el curso</button></div>
   </div></section>
  ${lvHomeBand()}
- ${wordDayBand()}
-
- <div class="dayband"><div class="dnum">FRASE<br>DEL DÍA</div>
-  <div><b class="en">“${day[0]}”</b><span class="es">${day[1]}</span></div>
-  <button class="btn btn-navy sm" data-act="playA" data-a0="s:https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/audio/daily-${di}.mp3" data-a1="n:1" data-a2="t:">${ic("vol")}Escuchar</button></div>
-
  ${rec?`<div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("cpu")}</span>
   <div style="flex:1;min-width:220px"><b>Tu coach dice: ${esc(rec.why)}</b><p>${esc(rec.detail)}</p></div>
   <button class="btn btn-red sm" data-actstr="${rec.action}">${esc(rec.cta)} ${ic("arr",15)}</button></div>`:""}
-
- <div class="paths">
-  <button class="path a" data-act="go" data-a0="s:course"><span class="ring"></span><span class="tag">Curso completo · gratis</span>
-   <h3>Curso A1 a C2 · 80 lecciones</h3>
-   <span class="go">Ver la ruta completa ${ic("arr",16)}</span></button>
-  <button class="path b" data-act="goBank" data-a0="s:all"><span class="ring"></span><span class="tag">Vocabulario · gratis</span>
-   <h3>Más de 10.000 palabras en tarjetas</h3>
-   <span class="go">Buscar palabras ${ic("arr",16)}</span></button>
- </div>
- ${levelStrip()}
- <div class="skills">${SKILLS.map(s=>`<button class="skill" data-actstr="${s[0]==="flash"?"go('vocab')":`goPractice('${s[0]}')`}"><span class="sic" style="background:${s[4]}">${ic(s[3])}</span><b>${s[1]}</b></button>`).join("")}</div>
-
- ${vocabHomeBand()}
-
- ${convHomeBand()}
-
- ${songHomeBand()}
-
- ${hardSection()}
-
- <div class="sechead"><div><span class="eyebrow">Empieza por aquí</span><h2 class="sec">Temas que se usan mucho</h2></div>
- <button class="btn btn-ghost sm" data-act="go" data-a0="s:learn">Todos los temas ${ic("arr",15)}</button></div>
- <div class="topics">${["Vocabulary","How are you","Telling the time","Tenses","Prepositions","Conversation subjects"].map(k=>topicCard(topics.find(t=>t.key===k))).join("")}</div>
-
- ${freeSection()}
+ ${levelCards()}
+ <div class="sechead" style="margin:34px 0 6px"><div><span class="eyebrow">Temas y tópicos</span>
+ <h2 class="sec">Abre solo lo que quieras ver</h2></div></div>
+ ${homeAcc("vocab","Vocabulario","Más de 10.000 palabras, de A1 a C2",vocabHomeBand())}
+ ${homeAcc("hard","Gramática · Lo que más cuesta","9 temas en pasos cortos",hardSection())}
+ ${homeAcc("topics","Temas que se usan mucho","Temas útiles con audio",`<div class="topics">${["Vocabulary","How are you","Telling the time","Tenses","Prepositions","Conversation subjects"].map(k=>topicCard(topics.find(t=>t.key===k))).join("")}</div>`)}
+ ${homeAcc("songs","Canciones","Aprende inglés con canciones",songHomeBand())}
+ ${homeAcc("conv","Conversación","Practica hablando",convHomeBand())}
+ ${homeAcc("today","Palabra y frase del día","Un repaso corto para hoy",wordDayBand()+`<div class="dayband"><div class="dnum">FRASE<br>DEL DÍA</div>
+  <div><b class="en">“${day[0]}”</b><span class="es">${day[1]}</span></div>
+  <button class="btn btn-navy sm" data-act="playA" data-a0="s:https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/audio/daily-${di}.mp3" data-a1="n:1" data-a2="t:">${ic("vol")}Escuchar</button></div>`)}
+ ${homeAcc("free","Todo gratis","Curso, audio y vocabulario sin pagar",freeSection())}
  </div>`;
 }
 
@@ -4533,7 +4576,8 @@ function authBox(shortHint){
 function vCourse(focus){
  const total=UNITS.length+COURSE.length,done=S.done.size;
  const nxt=UNITS.find(u=>!S.done.has(u.uid));
- $("#app").innerHTML=`<div class="view">
+ $("#app").innerHTML=`<div class="view hasback">
+ <button class="backtop" id="coursebacktop" data-act="courseBackTop" hidden>${ic("back")}Volver</button>
  ${secTabs("curso","course")}
  <section class="coursehero">
   <span class="k"><i></i> Gratis · nada bloqueado</span>
@@ -4544,7 +4588,7 @@ function vCourse(focus){
    ${nxt?`<button class="btn btn-red" data-act="openUnit" data-a0="s:${nxt.uid}">${ic("play",16)}${done?"Seguir":"Empezar"}: ${esc(nxt.es)}</button>`:`<button class="btn btn-red" data-act="go" data-a0="s:jobs">${ic("trophy")}Curso completo. A empleo</button>`}
    <button class="btn btn-glass" data-act="go" data-a0="s:level">${ic("target")}No sé mi nivel · examen de 8 min</button></div>
  </section>
- ${levelStrip()}
+ ${levelCards()}
  <div class="rhythm">
   <div><b>10 min al día</b><p>Una lección corta. Nada más.</p>
    <p style="margin-top:10px"><b style="color:var(--red2)">${Object.keys(LESSON_VIDEOS).length} de ${UNITS.length} videos listos.</b></p></div>
@@ -4575,7 +4619,7 @@ function vCourse(focus){
    <div style="display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1">
     <button class="btn btn-red" data-act="openUnit" data-a0="s:${bu.uid}">${S.done.has(bu.uid)?"Repasar la lección":"Hacer la lección"} ${ic("arr",16)}</button></div>
   </div>`})():""}
-  <div class="unitlist">
+  ${homeAcc("units-"+l.id,"Temas del nivel "+l.n,units.length+" unidades · abre o cierra la lista",`<div class="unitlist">
    ${units.map((u,i)=>`<div class="unitrow ${u.key==="be"?"feat ":""}${S.done.has(u.uid)?"done":""}">
      <span class="unum" style="--c:${l.c}">${S.done.has(u.uid)?ic("check",16):i+1}</span>
      <span class="ucover">${coverArt(u.voc,["school","escuela"])}</span>
@@ -4591,7 +4635,7 @@ function vCourse(focus){
       <span>${l.exam.length} preguntas · se aprueba con ${Math.ceil(l.exam.length*.66)} · ${examDone?"ya lo pasaste, puedes repetirlo":"ciérralo y sube de nivel"}</span></button>
      <button class="btn btn-red sm" data-act="startExam" data-a0="s:${l.id}">${examDone?"Repetir":"Hacer el examen"}</button>
    </div>
-  </div></section>`}).join("")}
+  </div>`,true)}</section>`}).join("")}
  ${freeSection()}
  </div>`;
  if(focus){const li=COURSE.findIndex(l=>l.id===focus);if(li>=0)PG.course={cur:1+li}}
@@ -4644,7 +4688,7 @@ function renderExam(){const l=EX.l;
    </div></div>`;window.scrollTo({top:0});return}
  const q=l.exam[EX.n];
  $("#app").innerHTML=`<div class="view" style="max-width:780px;margin:0 auto">
-  <button class="back" data-act="go" data-a0="s:course" data-a1="s:${l.id}">${ic("back")}Nivel ${l.n}</button>
+  <button class="backtop" data-act="go" data-a0="s:course" data-a1="s:${l.id}" aria-label="Volver al nivel ${l.n}">${ic("back")}Volver</button>
   <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
    <span class="pill" style="background:${l.c};color:#fff">Examen ${l.n} · ${EX.n+1} de ${l.exam.length}</span>
    <div class="prog" style="flex:1"><i style="width:${EX.n/l.exam.length*100}%"></i></div></div>
@@ -5803,7 +5847,7 @@ function vHard(id){
  track("topic",h.t,null);
  const u=hardUnit(h),i=HARD.indexOf(h),next=HARD[i+1],x=HARDX[h.id];
  $("#app").innerHTML=`<div class="view">
- <button class="back" data-act="go" data-a0="s:hard">${ic("back")}Lo que más cuesta</button>
+ <button class="backtop" data-act="go" data-a0="s:hard" aria-label="Volver a Lo que más cuesta">${ic("back")}Volver</button>
  <section class="lessonhero compact" style="background:${h.g}">
   <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:12px">
    <span class="pill" style="background:#fff;color:var(--navy)">Tema ${i+1} de ${HARD.length}</span>
@@ -5847,8 +5891,8 @@ function vLearnList(){
  :`<div class="empty"><h3 style="font-size:20px;color:var(--navy)">Nada con “${esc(S.q)}”</h3><p style="margin-top:8px">Prueba con “verbos”, “citas”, “comida” o quita el filtro.</p></div>`;
 }
 function lessonShell(o){
- $("#app").innerHTML=`<div class="view">
- <button class="back" data-actstr="${o.back}">${ic("back")}${o.backLabel}</button>
+ $("#app").innerHTML=`<div class="view hasback">
+ <button class="backtop" data-actstr="${o.back}" aria-label="Volver: ${o.backLabel}">${ic("back")}Volver</button>
  <section class="lessonhero compact" style="background:${o.g}">
   <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:12px">${o.chips}</div>
   <h1>${esc(o.title)}</h1><p><b>${esc(o.es)}</b></p></section>
@@ -6057,8 +6101,8 @@ function beSteps(u){
  return steps;
 }
 function vBe(u){
- $("#app").innerHTML=`<div class="view">
- <button class="back" data-act="go" data-a0="s:course" data-a1="s:${u.lvl.id}">${ic("back")}Curso · Nivel ${u.lvl.n}</button>
+ $("#app").innerHTML=`<div class="view hasback">
+ <button class="backtop" data-act="go" data-a0="s:course" data-a1="s:${u.lvl.id}" aria-label="Volver al nivel ${u.lvl.n}">${ic("back")}Volver</button>
  <section class="lessonhero compact" style="background:linear-gradient(125deg,#0a1f44,#122c5c 55%,#a30d27 135%)">
   <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:12px">
    <span class="pill" style="background:var(--red);color:#fff">Lección destacada de A1</span>
@@ -9337,7 +9381,7 @@ function pcPick(i){if(PC.picked!==null)return;PC.picked=i;if(i===PC_Q[PC.q][2])P
 function pcNext(){PC.q++;PC.picked=null;if(PC.q>=PC_Q.length&&PC.score>=5)addXP(10,"Computer skills");renderPc()}
 document.addEventListener("keydown",e=>{if(S.view==="pcskills"&&PC.mode==="find"&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="f"){e.preventDefault();if(PC.step===1)pcAction("find")}});
 
-const ACTS={pcHome,pcStart,pcAction,pcFind,pcPick,pcNext,bankSetGram,bankSetCatA1,slMode,bridgeStart,bridgeSayDone,bridgePick,bridgeNext,bridgeSlow,bridgeDictCheck,bridgeToShadow,bridgeDone,bridgeMic,lsHome:lsHomeBtn,lsOpen,lsStep,lsPlay,lsPlayAll,lsGist,lsDictCheck,lsShadowDone,lsShadowMic,lsQ,lsQNext,lsNext,lsQuick,lsFilterLv,lsFilterTh,bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,lvListen,lvChoose,vLevelPlan,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
+const ACTS={toggleHomeAcc,courseBackTop,pcHome,pcStart,pcAction,pcFind,pcPick,pcNext,bankSetGram,bankSetCatA1,slMode,bridgeStart,bridgeSayDone,bridgePick,bridgeNext,bridgeSlow,bridgeDictCheck,bridgeToShadow,bridgeDone,bridgeMic,lsHome:lsHomeBtn,lsOpen,lsStep,lsPlay,lsPlayAll,lsGist,lsDictCheck,lsShadowDone,lsShadowMic,lsQ,lsQNext,lsNext,lsQuick,lsFilterLv,lsFilterTh,bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,lvListen,lvChoose,vLevelPlan,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
 function actArg(v,el,e){const t=v.slice(0,2),r=v.slice(2);
  if(t==="s:")return r;
  if(t==="n:")return Number(r);
