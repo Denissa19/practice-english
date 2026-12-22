@@ -1034,20 +1034,54 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 @media(max-width:420px){.pathcard{gap:10px;padding:10px}.pathcard .wart{width:80px}}
 /* Destacadas del curso: imagen arriba, categoría y título útil,
    cada una abre su lección de verdad. */
-/* 16 temas destacados: 8 columnas arriba y 8 debajo en PC, con
-   tarjetas pequeñas; en pantallas menores baja a 4 y luego a 3
-   columnas para que nunca se desborde ni se lea apretado. */
-.featgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:16px}
-.featcard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px;text-align:left;box-shadow:var(--shadow);transition:.22s cubic-bezier(.25,.8,.35,1);width:100%;min-width:0;display:flex;flex-direction:column}
+/* 9 temas destacados en 3x3 en PC, como las tarjetas de
+   categorías: foto a la izquierda, título y descripción a la
+   derecha y flecha en círculo. Así Curso A1 a C2 se ve organizado
+   sin ocupar media página. En pantallas menores baja a 2 y luego
+   a 1 columna, siempre horizontal y legible. */
+.featgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.featcard{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px;text-align:left;box-shadow:var(--shadow);transition:.22s cubic-bezier(.25,.8,.35,1);width:100%;min-width:0;display:flex;gap:12px;align-items:center}
 .featcard:hover{border-color:var(--navy)}
-.featcard .wart{width:100%;margin:0 auto;border-radius:11px;aspect-ratio:4/3}
-.featcard .fcat{font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-top:9px;line-height:1.4}
-.featcard b{font-family:var(--disp);font-size:13px;line-height:1.25;color:var(--navy);display:block;margin-top:4px;flex:1;overflow-wrap:break-word}
-.featcard .fmeta{font-size:11px;color:var(--mut);font-weight:700;margin-top:6px;line-height:1.35}
-.featcard .fgo{display:inline-flex;gap:5px;align-items:center;font-size:11.5px;font-weight:800;color:var(--red2);margin-top:7px;line-height:1.3}
-.featcard .fgo .ic{width:13px;height:13px;flex:none}
-@media(max-width:1180px){.featgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.featcard b{font-size:14.5px}.featcard .fcat{font-size:9.5px}}
-@media(max-width:640px){.featgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.featcard{padding:7px;border-radius:14px}.featcard b{font-size:12.5px}.featcard .fcat{font-size:8px}.featcard .fmeta{font-size:10.5px}.featcard .fgo{font-size:11px}}
+.featcard .wart{width:118px;flex:none;border-radius:12px;aspect-ratio:4/3}
+.featcard .fmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.featcard .fcat{font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);line-height:1.4}
+.featcard b{font-family:var(--disp);font-size:15.5px;line-height:1.25;color:var(--navy);display:block;margin-top:3px;overflow-wrap:break-word}
+.featcard .fdesc{font-size:12.5px;color:var(--mut);line-height:1.45;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.featcard .fgo{font-size:11.5px;font-weight:800;color:var(--red2);margin-top:6px;line-height:1.3}
+.featcard .farr{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--red2)}
+.featcard .farr .ic{width:15px;height:15px}
+@media(max-width:1080px){.featgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.featgrid{grid-template-columns:1fr;gap:10px}.featcard{padding:9px;border-radius:16px;gap:10px}.featcard .wart{width:96px}.featcard b{font-size:15px}}
+/* Speaking + Listening juntos: ruta corta Vocabulario -> decir ->
+   escuchar. Poco texto, un paso por pantalla. */
+.slsteps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.slsteps .fbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.slroute{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 2px;font-size:12.5px;font-weight:800;color:var(--mut)}
+.slroute b{color:var(--navy);background:#eef1f6;border-radius:99px;padding:6px 12px}
+.slroute .on{background:var(--red);color:#fff}
+.lsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:900px){.lsgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.lsgrid{grid-template-columns:1fr}}
+.lscard{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px;text-align:left;box-shadow:var(--shadow);width:100%;display:flex;gap:12px;align-items:center;transition:.22s cubic-bezier(.25,.8,.35,1)}
+.lscard:hover{border-color:var(--navy)}
+.lscard .wart{width:104px;flex:none;border-radius:12px;aspect-ratio:4/3}
+.lscard .fmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.lscard .fcat{font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+.lscard b{font-family:var(--disp);font-size:15.5px;line-height:1.25;color:var(--navy);margin-top:3px}
+.lscard .fgo{font-size:11.5px;font-weight:800;color:var(--red2);margin-top:6px}
+.lscard .farr{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--red2)}
+.lscard .farr .ic{width:15px;height:15px}
+.lsline{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#f5f6f8;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.lsline:hover{border-color:var(--navy)}
+.lsline .en{font-size:17px;font-weight:700;color:var(--navy);line-height:1.55;display:block}
+.lsline .es{font-size:13.5px;color:var(--mut);line-height:1.5;display:block;margin-top:3px}
+.lsline mark{background:#ffe3e9;color:var(--navy);border-radius:5px;padding:0 4px;font-weight:800}
+.lsline .vol{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+html[data-theme="dark"] .lscard{background:#0e1d3d;border-color:var(--line)}
+html[data-theme="dark"] .lscard b,html[data-theme="dark"] .lsline .en{color:#f3f4f6}
+html[data-theme="dark"] .lsline{background:#12244a;border-color:var(--line)}
+html[data-theme="dark"] .slroute b{background:#12244a;color:#dbe7ff}
+html[data-theme="dark"] .slroute .on{background:var(--red);color:#fff}
 .nextgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
 @media(max-width:900px){.nextgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.nextgrid{grid-template-columns:1fr}}
@@ -3322,7 +3356,7 @@ const I18N={
 "Tú nunca pagas por trabajar.":"You never pay to work.","Asesoría en customer service":"Customer service guidance","Prepárate para que te refiramos":"Get ready for a referral","Ranking de agentes":"Agent ranking","Nombre completo":"Full name","Ciudad":"City","Correo":"Email","Teléfono / WhatsApp":"Phone / WhatsApp","Años de experiencia":"Years of experience","Disponibilidad":"Availability","Roles que te interesan":"Roles you're interested in","Generar mi paquete":"Create my package","Mejorar mi speaking primero":"Improve my speaking first","Horarios mañaneros":"Morning shifts","Horarios de mañana y tarde":"Morning and afternoon shifts","Horarios nocturnos (graveyard)":"Night shifts (graveyard)","Flexible, cualquier horario":"Flexible, any schedule","Elige tu disponibilidad":"Choose your availability","¿Buscas talentos? Contáctate con nosotros":"Looking for talent? Contact us","Para call centers":"For call centers","Preparar mi vacante":"Prepare my opening","Empresa":"Company","Puesto y nivel":"Role and level","Horario y modalidad":"Schedule and modality","Contacto":"Contact","Escríbenos":"Write to us",
 "Dictado de llamada":"Call dictation","Consejos para escuchar":"Listening tips","Reproducir":"Play","Lento":"Slow","Otra frase":"Another phrase","Revisar":"Check","Todavía no":"Not yet","La sé":"I know it","Cómo escribir el correo":"How to write the email","Revisar mi correo":"Check my email","Sé honesto contigo":"Be honest with yourself","Repetir examen":"Retake the test","Probar mi speaking":"Test my speaking","Temas hechos para tu nivel":"Topics made for your level","Tu siguiente paso":"Your next step","Todos":"All","Tus gustos":"Your interests","Lo que sé de ti":"What I know about you","Lo que te recomiendo ahora":"What I recommend now","Mira esto en inglés":"Watch this in English","Escucha esto esta semana":"Listen to this this week","Antes de grabar la real":"Before you record the real one","El día que grabes la de verdad":"The day you record the real one","Pregunta por pregunta":"Question by question","Respuesta modelo":"Model answer","Qué corregir":"What to fix","Repetición en voz alta":"Say it out loud","En una llamada":"On a call","En la vida real":"In real life","Vocabulario del puesto":"Job vocabulary","Qué pide cada puesto":"What each role asks for","Respuestas completas":"Complete answers","Historias con final":"Stories with an ending","No es el acento. Es esto.":"It isn't the accent. It's this.","Gratis, completo":"Free, complete","Extras opcionales":"Optional extras","Primeros pasos":"First steps","Te defiendes":"You get by","Conversas de verdad":"You really converse","Listo para trabajar":"Ready to work","Casi nativo":"Almost native","Maestría":"Mastery","Pronunciación":"Pronunciation","Fluidez":"Fluency","Contacto de Practice English":"Practice English contact","Términos y Condiciones":"Terms and Conditions","Lo que sí puedes hacer":"What you can do","Lo que está prohibido":"What isn't allowed","Derechos de autor":"Copyright","Tus datos y tu privacidad":"Your data and privacy","Lo que no prometemos":"What we don't promise","Cómo funciona":"How it works","Qué no hacemos":"What we don't do","Prepara tu vacante":"Prepare your opening","Explorar el vocabulario · Más de 10.000 palabras":"Explore the vocabulary · Over 10,000 words","Practicar vocabulario":"Practice vocabulary","Curso completo · gratis":"Full course · free","Vocabulario · gratis":"Vocabulary · free","Más de 10.000 palabras en tarjetas":"Over 10,000 words as flashcards","Explorar el vocabulario":"Explore the vocabulary","Verla en Vocabulario":"See it in Vocabulary","Temas que se usan mucho":"Topics you will use a lot","Vocabulario: más de 10.000 palabras":"Vocabulary: over 10,000 words","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Toca un nivel y estudia sus palabras en tarjetas.":"Tap a level and study its words as flashcards.","Página":"Page","palabras":"words","Más de 10.000 palabras de A1 a C2":"Over 10,000 words from A1 to C2"};
 Object.assign(I18N,{"Tu camino":"Your path","Lo que sigue para ti":"What is next for you","Temas útiles destacados":"Useful topics to explore","Para leer y practicar hoy":"Read and practice today","Ver los 38 temas":"See all 38 topics","Leer y practicar":"Read and practice","Elige una habilidad y empieza":"Pick a skill and start","Practíca diaria":"Daily practice","Conversación real":"Real conversation","Responde turno a turno, como en la vida real":"Answer turn by turn, like real life","Escuchar y escribir":"Listen and write","Dictado con voz real, a tu ritmo":"Dictation with a real voice, at your pace","Gramática sin enredos":"Grammar without the tangle","Elige la forma correcta y entiende por qué":"Pick the right form and see why","Palabras con imagen":"Words with pictures","Vocabulario con imagen y audio":"Vocabulary with pictures and audio","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Escribir rápido":"Type faster","Velocidad y precisión para chat":"Speed and accuracy for chat","Chat y correos":"Chat and email","Mensajes de trabajo que suenan bien":"Work messages that sound right","Qué quieres hacer":"What do you want to do","Adivinar significados":"Guess the meanings","Categorías":"Categories","Elige una categoría":"Choose a category","Cambiar categoría":"Change category","Otras categorías":"Other categories","Comida":"Food","Viaje":"Travel","Trabajo y call center":"Work and call center","Salud":"Health","Casa":"Home","Naturaleza":"Nature","Tecnología":"Technology","Emociones":"Emotions","Personas y familia":"People and family","Tiempo y fechas":"Time and dates","Ropa y moda":"Clothes and fashion","Transporte":"Transport","Escuela":"School","Dinero y compras":"Money and shopping","Elige el significado":"Choose the meaning","Escribe la traducción":"Write the translation","Escucha y escribe":"Listen and write","Aparea las palabras":"Match the words","¿Qué significa? Elige la respuesta.":"What does it mean? Choose the answer.","Escribe qué significa en español.":"Write what it means in Spanish.","Escucha y escribe la palabra en inglés.":"Listen and write the word in English.","Comprobar":"Check","No la sé, muéstramela":"I don't know, show me","Escuchar lento":"Listen slowly","¡Exacto!":"Exactly!","Casi. Era esta:":"Almost. It was this one:","Era esta:":"It was this one:","Buscar palabras":"Search words","Nivel de las palabras":"Word level","Seguir practicando":"Keep practicing","Adivina el significado y escúchala":"Guess the meaning and hear it","Adivina significados con imagen":"Guess meanings with pictures","Ajustes":"Settings","Mi perfil":"My profile","Configuración":"Configuration","¿Buscas talentos?":"Looking for talent?","Idioma de la interfaz":"Interface language","Tu código de progreso":"Your progress code","Contacto y términos":"Contact and terms","Sin medir":"Not measured yet","Tu nivel todavía":"Your level so far","Empieza el curso":"Start the course","Tu nivel, tu XP y tu racha":"Your level, XP and streak","Examen corto de 5 minutos":"Short 5-minute test","Lo que te recomienda estudiar":"What it recommends you study","Idioma y tu código de progreso":"Language and your progress code","Nivel sin medir":"Level not measured yet","Traductor":"Translator","Traductor inglés-español":"English-Spanish translator","Busca una palabra…":"Search a word…","Palabra del día":"Word of the day","Escucharla":"Hear it","Verla":"See it","Buscar":"Search","Inglés → Español":"English → Spanish","Español → Inglés":"Spanish → English","Escuchar":"Listen","Lento":"Slow","Repetir con micrófono":"Repeat with the microphone","En una frase real":"In a real sentence","Palabras parecidas":"Similar words","Prueba con":"Try","Buscadas hace poco":"Recently searched","Significados":"Meanings","Palabra por palabra":"Word by word","¿Quisiste decir…?":"Did you mean…?","Busca cualquier palabra en nuestra base de más de 10.000 palabras de A1 a C2, con significado, nivel, imagen y audio.":"Search any word in our base of over 10,000 words from A1 to C2, with meaning, level, picture and audio.","¿Quieres aprender inglés?":"Do you want to learn English?","¡Aprende inglés gratis, a tu ritmo!":"Learn English free, at your own pace!","Conjugar":"Conjugate","Más de 10.000 palabras en inglés y español, de A1 a C2.":"Over 10,000 words in English and Spanish, from A1 to C2.","Presente, pasado y futuro: I work, I worked, I will work.":"Present, past and future: I work, I worked, I will work.","Aprende vocabulario fácilmente, con imagen y audio.":"Learn vocabulary easily, with pictures and audio.","Elige la forma correcta y entiende por qué.":"Pick the right form and understand why.","Escucha cada palabra y repítela con tu micrófono.":"Hear every word and repeat it with your microphone.","Inglés para tu trabajo":"English for your job","Curso A1 a C2, práctica de entrevista y vocabulario de call center. Gratis, sin registro.":"A1 to C2 course, interview practice and call center vocabulary. Free, no sign-up.","Modo oscuro":"Dark mode","Mostrar traducción":"Show translation","Ocultar traducción":"Hide translation","Modo claro":"Light mode","Apariencia":"Appearance","Coincidencias":"Matches","Comedia":"Comedy","Medicina":"Medicine","Negocios":"Business","Crimen y suspenso":"Crime and suspense","Deportes":"Sports","Tecnología":"Technology","Noticias":"News","Drama":"Drama","Para reír y soltar el oído":"Laugh and loosen up your ear","Hospitales y pacientes":"Hospitals and patients","Oficina y clientes":"Office and customers","Casos que no sueltan":"Cases you cannot drop","Equipos y partidos":"Teams and matches","Apps, datos e ideas":"Apps, data and ideas","El mundo, hoy":"The world, today","Historias que pegan":"Stories that stick"});
-Object.assign(I18N,{"Speaking · Conversación real":"Speaking · Real conversation","Listening · Escuchar y escribir":"Listening · Listen and write","Reading · leer y practicar, paso a paso":"Reading · read and practice, step by step","Elige un tema, léelo en pasos cortos y practícalo con su audio.":"Pick a topic, read it in short steps and practice it with its audio.","Dieciséis temas de la vida real, cada uno con su lección corta y su audio.":"Sixteen real-life topics, each with its short lesson and audio."});
+Object.assign(I18N,{"Speaking · Conversación real":"Speaking · Real conversation","Listening · Escuchar y escribir":"Listening · Listen and write","Reading · leer y practicar, paso a paso":"Reading · read and practice, step by step","Elige un tema, léelo en pasos cortos y practícalo con su audio.":"Pick a topic, read it in short steps and practice it with its audio.","Nueve temas de la vida real, cada uno con su lección corta y su audio.":"Nine real-life topics, each with its short lesson and audio."});
 Object.assign(I18N,{"Vocabulario en inglés":"English vocabulary","Aprende palabras con foto, audio y significado. Elige una lista por tema o por tu nivel y mira todas sus palabras.":"Learn words with pictures, audio and meaning. Pick a list by topic or by your level and see all its words.","Resumen":"Summary","Meta diaria":"Daily goal","Mis listas":"My lists","Todas mis palabras":"All my words","Para todos los días":"For every day","Más temas":"More topics","Uso diario":"Daily use","Partes del cuerpo":"Parts of the body","Listas por nivel":"Lists by level","Principiante":"Beginner","Elemental":"Elementary","Intermedio":"Intermediate","Intermedio alto":"Upper intermediate","Avanzado":"Advanced","Empezar ahora":"Start now","Ver todas las palabras":"See all the words","Aprender todo":"Learn everything","Siguiente palabra":"Next word","Volver a la lista":"Back to the list","Volver a listas":"Back to lists","Cambiar lista":"Change list","Otras listas":"Other lists","Aprender esta lista":"Learn this list","Listas que coinciden":"Matching lists","¿Qué quieres aprender?":"What do you want to learn?","Aprende primero":"Learn first","Quiz de esta unidad":"Unit quiz","Repasar la lista":"Review the list","En una frase":"In a sentence","Escuchar la frase":"Hear the sentence","Palabras encontradas":"Words found","Aprender palabras":"Learn words","Aprender vocabulario":"Learn vocabulary","Aprende palabras con foto y audio":"Learn words with pictures and audio","Temas que se usan todos los días. Toca uno y aprende solo eso, palabra por palabra.":"Topics you use every day. Tap one and learn just that, word by word.","con imagen y audio":"with pictures and audio","Más de 10.000 palabras de A1 a C2. Busca una palabra o elige una categoría y practica solo ese tema: eliges, escribes, escuchas y apareas. Al responder ves la foto y la traducción.":"Over 10,000 words from A1 to C2. Search for a word or pick a category and practice just that topic: you choose, write, listen and match. When you answer, you see the picture and the translation.","¿Qué quieres practicar?":"What do you want to practice?","Elige una categoría y practica solo palabras de ese tema.":"Pick a category and practice only words from that topic.","Todas las palabras":"All the words","Adivina significados de todos los temas.":"Guess meanings from every topic.","Cambiar categoría":"Change category","Otras categorías":"Other categories","Ver categorías":"See categories","Comida":"Food","Viaje":"Travel","Trabajo y call center":"Work and call center","Salud":"Health","Casa":"Home","Naturaleza":"Nature","Tecnología":"Technology","Emociones":"Emotions","Personas y familia":"People and family","Tiempo y fechas":"Time and dates","Ropa y moda":"Clothes and fashion","Transporte":"Transport","Escuela":"School","Dinero y compras":"Money and shopping","Pedir, cocinar y comer sin señalar el menú.":"Order, cook and eat without pointing at the menu.","Aeropuerto, hotel y moverte en otra ciudad.":"Airport, hotel and getting around another city.","Llamadas, clientes, horarios y cuentas.":"Calls, customers, schedules and accounts.","Citas, síntomas y farmacia sin enredos.":"Appointments, symptoms and the pharmacy, no mix-ups.","Cuartos, muebles y lo de todos los días.":"Rooms, furniture and everyday things.","Clima, animales, plantas y paisajes.":"Weather, animals, plants and landscapes.","Teléfono, computadora, apps y mensajes.":"Phone, computer, apps and messages.","Decir cómo te sientes, con la palabra justa.":"Say how you feel, with just the right word.","Familia, amigos y la gente de tu vida.":"Family, friends and the people in your life.","Horas, días, fechas y horarios.":"Hours, days, dates and schedules.","Tallas, prendas y comprar sin señalar.":"Sizes, clothes and shopping without pointing.","Carro, bus, tren, avión y direcciones.":"Car, bus, train, plane and directions.","Clases, exámenes, libros y tareas.":"Classes, exams, books and homework.","Precios, pagos, bancos y compras.":"Prices, payments, banks and shopping."});
 S.lang="es";
 function setLang(l){S.lang=l;document.documentElement.lang=l;renderChrome();
@@ -3367,13 +3401,12 @@ _langObs.observe(document.body,{childList:true,subtree:true});
    en Inicio, y solo si hay datos guardados. */
 const srsCount=()=>Object.keys(S.ai.srs||{}).length;
 const hasHistory=()=>S.done.size>0||S.xp>0||!!S.level||!!S.speaking||srsCount()>0;
-/* Aprender muestra las habilidades por su nombre, sin esconderlas
-   dentro de un «Practíca» genérico: Listening abre el dictado,
-   Speaking la conversación turno a turno y Reading los 38 temas
-   para leer y practicar. Gramática, escribir rápido y chat siguen
-   dentro de esa misma página de práctica, en sus tarjetas. */
+/* Orden pedagógico de Aprender: primero Curso, luego Vocabulario,
+   después Speaking + Listening juntos (primero dices tus palabras,
+   luego las escuchas en contexto; Canciones vive ahí dentro) y Reading. Gramática,
+   escribir rápido y chat siguen dentro de la página de práctica. */
 const NAVGRPS=[
- ["Aprender","book",[["course","Curso A1 a C2","trend"],["vocab","Vocabulario","az"],["practice","Listening","ear","listening"],["practice","Speaking","mic","conv"],["learn","Reading","book"],["songs","Canciones","music"]]],
+ ["Aprender","book",[["course","Curso A1 a C2","trend"],["vocab","Vocabulario","az"],["practice","Speaking + Listening","mic","sl"],["learn","Reading","book"]]],
  ["Call center","head",[["interview","Entrevista","mic"],["jobs","Empleo","head"]]],
  ["Ajustes","gear",[["settings","Mi perfil","user","perfil"],["level","Mi nivel","target"],["coach","Mi coach","cpu"],["settings","Configuración","gear","config"]]]];
 function navActive(v,arg){
@@ -3382,7 +3415,7 @@ function navActive(v,arg){
  if(v==="jobs")return ["jobs","agents","talent"].includes(S.view);
  if(v==="interview")return S.view==="interview"||S.view==="studio";
  if(v==="vocab")return S.view==="vocab"||(S.view==="practice"&&S.tab==="flash");
- if(v==="practice")return S.view==="practice"&&S.tab===arg;
+ if(v==="practice")return S.view==="practice"&&(S.tab===arg||(arg==="sl"&&["sl","conv","listening"].includes(S.tab)));
  return S.view===v}
 /* Menú por secciones: al entrar solo se ven Inicio y los nombres
    de sección (Aprender, Call center, Ajustes). Al tocar una se
@@ -3442,9 +3475,8 @@ function nextStepsBand(exclude){
  const nxt=UNITS.find(u=>!S.done.has(u.uid));
  const cards=[
   ["course","trend","var(--red)",nxt?(S.done.size?"Sigue el curso":"Empieza el curso"):"Curso completo",nxt?esc(nxt.es)+" · Nivel "+nxt.lvl.n:"A1 a C2, gratis",nxt?`openUnit('${nxt.uid}')`:"go('course')"],
-  ["listening","ear","#1971c2","Escuchar y escribir","Dictado con voz real","goPractice('listening')"],
   ["flash","az","#7b3fe4","Vocabulario","Aprende palabras con foto y audio","goBankDeck()"],
-  ["conv","chat","#e0447c","Conversación","Habla turno a turno, una decisión por pantalla","goConv(0)"],
+  ["sl","mic","#1971c2","Speaking + Listening","Di tus palabras y luego escúchalas en contexto","goPractice('sl')"],
   ["songs","music","#e8590c","Canciones","Seis canciones para aprender cantando","go('songs')"],
   ["interview","mic","#0b7285","Entrevista","7 preguntas, como la real","go('interview')"]];
  const list=cards.filter(c=>c[0]!==exclude).slice(0,4);
@@ -3476,9 +3508,9 @@ function pathBand(exclude){
    esc(w.en)+" = "+esc(w.es),
    skillInfo("vocabulary").meta==="Sin empezar todavía"?masDe(bankWords().length)+" palabras con imagen y audio":skillInfo("vocabulary").meta+" comprobando lo aprendido",
    skillInfo("vocabulary").pct,"Aprender palabras","goBankDeck()"],
-  ["listening",wordArt("headset","audífonos"),"Escuchar y escribir",
-   "Dictado de llamada",skillInfo("listening").meta,skillInfo("listening").pct,
-   "Escuchar una frase y escribirla","goPractice('listening')"],
+  ["sl",wordArt("headset","audífonos"),"Speaking + Listening",
+   "Di tus palabras y escúchalas en contexto",skillInfo("listening").meta,skillInfo("listening").pct,
+   "Escuchar, dictado y shadowing en pasos cortos","goPractice('sl')"],
   ["grammar",wordArt("book","libro"),"Gramática sin enredos",
    "La forma correcta, sin memorizar reglas",skillInfo("grammar").meta,skillInfo("grammar").pct,
    "Ocho preguntas cortas","goPractice('grammar')"],
@@ -3502,7 +3534,8 @@ function pathBand(exclude){
 /* Destacadas del curso: temas útiles con imagen y categoría, textos
    propios y cada tarjeta abre su lección completa con audio. */
 function featuredBand(){
- /* 16 temas: los 8 de arriba y 8 debajo en PC. Cada portada es
+ /* 9 temas en 3x3 en PC, tarjetas horizontales como las de
+    categorías. Cada portada es
     una palabra con foto real (verificada en VOCAB_A1_PHOTO o
     WORD_PHOTO_LIST), nunca un icono genérico. */
  const picks=[
@@ -3514,23 +3547,17 @@ function featuredBand(){
   ["Weather","Conversación","El clima para romper el hielo",["sky","cielo"]],
   ["How are you","Conversación","Saludar y sonar amable",["phone","teléfono"]],
   ["Daily routines","Vida diaria","Tu rutina diaria en inglés",["morning","mañana"]],
-  ["Letters","Al teléfono","Deletrear nombres y correos",["letter","carta"]],
-  ["Fashion","Ropa","Vestirte bien para una entrevista",["dress","vestido"]],
-  ["Countries","Viaje","Países, nacionalidades e idiomas",["world","mundo"]],
-  ["Conversation subjects","Conversación","Hablar sin quedarte en blanco",["friend","amigo"]],
-  ["Learn with movies","Películas","Aprender inglés con películas",["movie","película"]],
-  ["Architecture","Ciudad","Edificios y lugares de la ciudad",["building","edificio"]],
-  ["Popular subjects","Curiosidades","Datos curiosos que se pegan",["cat","gato"]],
-  ["Verbs","Gramática","Verbos para contar lo que haces",["walk","caminar"]]];
+  ["Letters","Al teléfono","Deletrear nombres y correos",["letter","carta"]]];
  const cards=picks.map(([key,cat,title,cover])=>{const t=topics.find(x=>x.key===key);if(!t)return "";
   return `<button class="featcard" data-act="goLessonTopic" data-a0="n:${t.i}">
    ${wordArt(cover[0],cover[1])}
-   <span class="fcat">${cat} · Nivel ${t.lv}</span><b>${title}</b>
-   <span class="fmeta">${t.ph.length} frases con audio</span>
-   <span class="fgo">Leer y practicar ${ic("arr")}</span></button>`}).join("");
+   <span class="fmain"><span class="fcat">${cat} · Nivel ${t.lv}</span><b>${title}</b>
+   <span class="fdesc">${esc(t.d.split(". ")[0])}.</span>
+   <span class="fgo">${t.ph.length} frases con audio · Leer y practicar</span></span>
+   <span class="farr">${ic("arr")}</span></button>`}).join("");
  return `<section class="nextband"><div class="sechead" style="margin-top:0"><div>
   <span class="eyebrow">Para leer y practicar hoy</span><h2 class="sec">Temas útiles destacados</h2>
-  <p>Dieciséis temas de la vida real, cada uno con su lección corta y su audio.</p></div>
+  <p>Nueve temas de la vida real, cada uno con su lección corta y su audio.</p></div>
   <button class="btn btn-ghost sm" data-act="go" data-a0="s:learn">Ver los 38 temas ${ic("arr",15)}</button></div>
   <div class="featgrid">${cards}</div></section>`;
 }
@@ -3539,7 +3566,7 @@ let timers=[];
 function go(v,arg){timers.forEach(clearInterval);timers=[];try{speechSynthesis.cancel()}catch(e){} stopAudio();stopRec();
  S.view=v;if(v==="practice"&&arg)S.tab=arg;NAVOPEN=null;try{history.replaceState(null,"",v==="talent"?"#talentos":v==="terms"?"#terminos":location.pathname+location.search)}catch(e){} renderChrome();({home:vHome,course:()=>vCourse(arg),jobs:vJobs,coach:vCoach,interview:vInterview,learn:vLearn,hard:()=>vHard(arg),songs:()=>vSongs(arg),lesson:()=>vLesson(arg),review:vReview,agents:()=>vAgents(arg),talent:vTalent,terms:vTerms,practice:()=>{if(arg)S.tab=arg;vPractice()},translator:()=>vTranslator(arg),vocab:()=>{S.tab="flash";vPractice()},level:vLevel,settings:()=>vSettings(arg),studio:()=>vStudio(arg)}[v]||vHome)();
  window.scrollTo({top:0,behavior:"instant"})}
-function goPractice(t){S.tab=t;go("practice")}
+function goPractice(t){if(t==="listening"){PR.slMode="listen";t="sl"}else if(t==="conv"){PR.slMode="conv";t="sl"}S.tab=t;go("practice")}
 /* Secciones por páginas: se avanza con Anterior/Siguiente o tocando
    una sección, en vez de mostrar todo deslizando hacia abajo. */
 const PG={};
@@ -3570,7 +3597,7 @@ function showSectionPage(key,n,scroll=true){const st=PG[key];if(!st)return;
  if(scroll)window.scrollTo({top:0,behavior:"smooth"})}
 
 /* ================= inicio ================= */
-const SKILLS=[["listening","Escuchar y escribir","Dictado con voz real","ear","#1971c2"],["grammar","Gramática sin enredos","Reglas que se notan","pen","#0ca678"],["flash","Vocabulario","Palabras con imagen: más de 10.000, de A1 a C2","az","#7b3fe4"],["conv","Conversación real","Habla turno a turno","chat","#e0447c"],["writing","Chat y correos","Escribe como profesional","chat","#e8590c"],["typing","Escribir rápido","Velocidad para chat","keys","#e08a00"]];
+const SKILLS=[["flash","Vocabulario","Palabras con imagen: más de 10.000, de A1 a C2","az","#7b3fe4"],["sl","Speaking + Listening","Primero dices tus palabras, luego las escuchas","mic","#1971c2"],["grammar","Gramática sin enredos","Reglas que se notan","pen","#0ca678"],["writing","Chat y correos","Escribe como profesional","chat","#e8590c"],["typing","Escribir rápido","Velocidad para chat","keys","#e08a00"]];
 const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const UNITS=[];COURSE.forEach(l=>l.units.forEach((u,i)=>{const t=u[0]==="d"?topics.find(x=>x.key===u[1]):null,n=u[0]==="n"?NATIVE[u[1]]:null;
  UNITS.push({uid:l.id+"-"+i,lvl:l,idx:UNITS.length,type:u[0],key:u[1],t,n,title:t?t.key:n.t,es:t?t.es:n.es,d:t?t.d:n.d,slug:t?slugify(t.key):u[1],ph:t?t.ph:n.ph,voc:t?t.voc:n.v})}));
@@ -3711,39 +3738,87 @@ function restoreCode(){const v=($("#codein")||{}).value||"";
   S.done=new Set(data.d||[]);S.xp=data.x||0;S.level=data.l||null;if(data.ai)S.ai=Object.assign(S.ai,data.ai);S.speaking=data.sp||null;
   renderChrome();syncProgressSoon();go(S.view,S.view==="settings"?S.setTab:undefined);toast("<b>Progreso restaurado.</b> Sigues donde ibas.")}
  catch(e){toast("Ese código no se entiende. Revisa que esté completo.")}}
-/* ===== Cuenta con Google (Supabase Auth) =====
-   Configuración en UN solo sitio. Para activarlo falta pegar la
-   clave publicable del proyecto (Supabase → Settings → API Keys →
-   Publishable key) y encender el proveedor Google en
-   Authentication → Providers, con la URL de esta web en
-   Authentication → URL Configuration (Site URL y Redirect URLs).
-   Mientras la clave esté vacía, la web funciona igual que siempre
-   (avance local + código) y el botón avisa que se está activando,
-   sin errores. La tabla user_progress guarda el avance por
-   usuario (user_id, data jsonb, updated_at) con RLS de dueño. */
+/* ===== Cuenta con Google (Supabase Auth, REST directo) =====
+   Sin librería externa: todo va con fetch a Supabase Auth y a
+   PostgREST. Entrar con Google redirige a /auth/v1/authorize y
+   vuelve con los tokens en el hash; la sesión se guarda en este
+   navegador para no pedir Google en cada visita y se refresca
+   sola. El avance se sincroniza en la tabla user_progress,
+   columna progress (jsonb), una fila por usuario con RLS de
+   dueño. La clave publicable es pública por diseño: lo que
+   protege los datos es el RLS, no la clave. La app de Google
+   está en modo Prueba: por ahora solo entran las cuentas de
+   prueba invitadas; el código de avance sigue funcionando para
+   todo el mundo. */
 const SUPABASE_URL="https://okssqqowsjricmsfdkbh.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="";
-let _sb=null,_authUser=null,_syncTimer=null,_lastSync="";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_xW_AIMIMJYPqNH5iLcaxWQ_kxNPBRzS";
+let _authUser=null,_authSession=null,_syncTimer=null,_lastSync="";
 function progressData(){return{d:[...S.done],x:S.xp,l:S.level,ai:S.ai,sp:S.speaking}}
 function authReady(){return !!SUPABASE_PUBLISHABLE_KEY}
-function loadSupabaseJs(){
- return new Promise(res=>{
-  if(window.supabase)return res(window.supabase);
-  const sc=document.createElement("script");
-  sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js";
-  sc.onload=()=>res(window.supabase||null);
-  sc.onerror=()=>res(null);
-  document.head.appendChild(sc);
- });
+function sbHeaders(extra){return Object.assign({apikey:SUPABASE_PUBLISHABLE_KEY,
+ Authorization:"Bearer "+(_authSession?_authSession.access_token:SUPABASE_PUBLISHABLE_KEY),
+ "Content-Type":"application/json"},extra||{})}
+function saveSession(sess){
+ _authSession=sess||null;
+ try{
+  if(sess)localStorage.setItem("pe-google-session",JSON.stringify(sess));
+  else localStorage.removeItem("pe-google-session");
+ }catch(e){/* en el visor interno puede no haber almacenamiento: la sesión vive en memoria */}
+}
+function readSession(){
+ try{const raw=localStorage.getItem("pe-google-session");return raw?JSON.parse(raw):null}
+ catch(e){return null}
+}
+async function refreshSession(){
+ if(!_authSession||!_authSession.refresh_token)return false;
+ try{
+  const r=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=refresh_token",{
+   method:"POST",headers:sbHeaders(),body:JSON.stringify({refresh_token:_authSession.refresh_token})});
+  if(!r.ok)return false;
+  const d=await r.json();
+  saveSession({access_token:d.access_token,refresh_token:d.refresh_token||_authSession.refresh_token,
+   expires_at:Date.now()+(d.expires_in||3600)*1000});
+  return true;
+ }catch(e){return false}
+}
+async function fetchAuthUser(){
+ if(!_authSession)return null;
+ if(_authSession.expires_at&&Date.now()>_authSession.expires_at-60000){
+  if(!await refreshSession()){saveSession(null);return null}
+ }
+ try{
+  const r=await fetch(SUPABASE_URL+"/auth/v1/user",{headers:sbHeaders()});
+  if(r.status===401&&await refreshSession()){
+   const r2=await fetch(SUPABASE_URL+"/auth/v1/user",{headers:sbHeaders()});
+   return r2.ok?await r2.json():null;
+  }
+  return r.ok?await r.json():null;
+ }catch(e){return null}
 }
 async function initAuth(){
  if(!authReady())return;
  try{
-  const lib=await loadSupabaseJs();if(!lib)return;
-  _sb=lib.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-  const {data}=await _sb.auth.getSession();
-  await onAuthUser(data&&data.session?data.session.user:null,false);
-  _sb.auth.onAuthStateChange((_e,session)=>{onAuthUser(session?session.user:null,true)});
+  /* Al volver de Google, los tokens llegan en el hash. Se guardan
+     y el hash se limpia para que no queden a la vista. */
+  const h=new URLSearchParams((location.hash||"").replace(/^#/,""));
+  if(h.get("access_token")){
+   saveSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token")||"",
+    expires_at:Date.now()+(Number(h.get("expires_in"))||3600)*1000});
+   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+   const user=await fetchAuthUser();
+   await onAuthUser(user,true);
+   return;
+  }
+  if(h.get("error_description")||h.get("error")){
+   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+   toast("<b>Google no completó el acceso.</b> Por ahora solo entran las cuentas de prueba invitadas; tu código de avance sigue funcionando.");
+  }
+  _authSession=readSession();
+  if(_authSession){
+   const user=await fetchAuthUser();
+   if(user)await onAuthUser(user,false);
+   else saveSession(null);
+  }
  }catch(e){/* sin cuenta la web sigue local, sin romper nada */}
 }
 async function onAuthUser(user,announce){
@@ -3755,29 +3830,27 @@ async function onAuthUser(user,announce){
  }
  if(["settings","course","home"].includes(S.view))go(S.view,S.view==="settings"?S.setTab:undefined);
 }
-async function signInGoogle(){
+function signInGoogle(){
  if(!authReady()){toast("<b>El acceso con Google se está activando.</b> Por ahora guarda tu código de avance.");return}
- try{
-  if(!_sb)await initAuth();
-  if(!_sb)throw new Error("sin cliente");
-  /* Sin redirectTo: vuelve a la Site URL configurada en el panel. */
-  const {error}=await _sb.auth.signInWithOAuth({provider:"google"});
-  if(error)throw error;
- }catch(e){toast("<b>No pude abrir Google ahora.</b> Tu avance sigue guardado con tu código.")}
+ /* Sin redirect_to: Supabase devuelve a la Site URL pública
+    configurada en el panel, que es donde vive esta web. */
+ location.assign(SUPABASE_URL+"/auth/v1/authorize?provider=google");
 }
 async function signOutGoogle(){
- try{if(_sb)await _sb.auth.signOut()}catch(e){}
+ try{await fetch(SUPABASE_URL+"/auth/v1/logout",{method:"POST",headers:sbHeaders()})}catch(e){}
+ saveSession(null);
  _authUser=null;_lastSync="";
  toast("<b>Saliste de tu cuenta.</b> Tu avance de esta sesión sigue aquí.");
  if(["settings","course","home"].includes(S.view))go(S.view,S.view==="settings"?S.setTab:undefined);
 }
 async function loadCloudProgress(){
- if(!_sb||!_authUser)return;
+ if(!_authSession||!_authUser)return;
  try{
-  const {data,error}=await _sb.from("user_progress").select("data")
-   .eq("user_id",_authUser.id).maybeSingle();
-  if(error)throw error;
-  const c=data&&data.data;
+  const r=await fetch(SUPABASE_URL+"/rest/v1/user_progress?user_id=eq."+encodeURIComponent(_authUser.id)+"&select=progress",
+   {headers:sbHeaders()});
+  if(!r.ok)throw new Error("rest "+r.status);
+  const rows=await r.json();
+  const c=rows&&rows[0]&&rows[0].progress;
   if(c){
    S.done=new Set([...(c.d||[]),...S.done]);
    S.xp=Math.max(S.xp||0,c.x||0);
@@ -3787,17 +3860,19 @@ async function loadCloudProgress(){
    renderChrome();
   }
   await syncProgress(true);
- }catch(e){/* si la tabla aún no existe, sigue local */}
+ }catch(e){/* si algo falla, sigue local y el código de avance manda */}
 }
 async function syncProgress(force){
- if(!_sb||!_authUser)return;
+ if(!_authSession||!_authUser)return;
  const payload=JSON.stringify(progressData());
  if(!force&&payload===_lastSync)return;
  try{
-  const {error}=await _sb.from("user_progress").upsert(
-   {user_id:_authUser.id,data:progressData(),updated_at:new Date().toISOString()},
-   {onConflict:"user_id"});
-  if(!error)_lastSync=payload;
+  const r=await fetch(SUPABASE_URL+"/rest/v1/user_progress?on_conflict=user_id",{
+   method:"POST",
+   headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),
+   body:JSON.stringify({user_id:_authUser.id,progress:progressData()})});
+  if(r.ok)_lastSync=payload;
+  else if(r.status===401&&await refreshSession()){await syncProgress(true)}
  }catch(e){}
 }
 function syncProgressSoon(){
@@ -3819,7 +3894,7 @@ function authBox(){
  return `<div class="authbox">
   <button class="btn gbtn" data-act="signInGoogle"><span class="gmark" aria-hidden="true">G</span>Entrar con Google</button>
   <p class="hint" style="margin:8px 0 0">${authReady()
-   ?"Entra y tu avance se guarda solo, sin copiar códigos."
+   ?"Entra y tu avance se guarda solo, sin copiar códigos. Por ahora solo cuentas de prueba invitadas."
    :"Se está activando: pronto entrarás con Google y tu avance se guardará solo. Por ahora usa tu código de avance."}</p></div>`;
 }
 function vCourse(focus){
@@ -6495,15 +6570,17 @@ function vPractice(){
   $("#app").innerHTML=`<div class="view"><div id="pr"></div></div>`;
   pFlash();return;
  }
- const tabs=[["conv","Speaking · Conversación real","Responde turno a turno, como en la vida real","chat","#e0447c"],["listening","Listening · Escuchar y escribir","Dictado con voz real, a tu ritmo","ear","#1971c2"],["grammar","Gramática sin enredos","Elige la forma correcta y entiende por qué","pen","#0ca678"],["typing","Escribir rápido","Velocidad y precisión para chat","keys","#e08a00"],["writing","Chat y correos","Mensajes de trabajo que suenan bien","chat","#e8590c"]];
- if(!tabs.some(t=>t[0]===S.tab))S.tab="conv";
+ const tabs=[["sl","Speaking + Listening","Primero dices tus palabras, luego las escuchas en contexto","mic","#1971c2"],["grammar","Gramática sin enredos","Elige la forma correcta y entiende por qué","pen","#0ca678"],["typing","Escribir rápido","Velocidad y precisión para chat","keys","#e08a00"],["writing","Chat y correos","Mensajes de trabajo que suenan bien","chat","#e8590c"]];
+ if(S.tab==="conv"){S.tab="sl";PR.slMode="conv"}
+ if(S.tab==="listening"){S.tab="sl";PR.slMode="listen"}
+ if(!tabs.some(t=>t[0]===S.tab))S.tab="sl";
  $("#app").innerHTML=`<div class="view">
  <span class="eyebrow">Practíca diaria</span>
  <h2 class="sec" style="font-size:clamp(30px,4vw,44px)">Elige una habilidad y empieza</h2>
  <p style="color:var(--mut);line-height:1.6;margin-top:10px;max-width:640px;font-size:15px">Una cosa a la vez. Toca una tarjeta y practicas eso; la que está en azul es la que tienes abierta.</p>
  <div class="pickgrid" role="group" aria-label="Qué quieres practicar">${tabs.map(t=>`<button class="pickcard ${S.tab===t[0]?"on":""}" aria-pressed="${S.tab===t[0]}" data-act="setPracticeTab" data-a0="s:${t[0]}"><span class="pic" style="--pic:${t[4]}">${ic(t[3])}</span><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="pmark">${ic("check")}</span></button>`).join("")}</div>
  <div id="pr"></div></div>`;
- ({conv:pConv,listening:pListen,grammar:pGrammar,typing:pTyping,writing:pWriting}[S.tab]||pConv)();
+ SL_TARGET="#pr";({sl:pSpeakListen,grammar:pGrammar,typing:pTyping,writing:pWriting}[S.tab]||pSpeakListen)();
 }
 /* ===== conversación visual, turno a turno =====
    Método: una decisión por pantalla. La otra persona habla, tocas el
@@ -6553,7 +6630,7 @@ const CONV=[
 ["Don't forget sunscreen!","¡No olvides el protector solar!",["sun","sol"],[["Sunscreen forgets me.","El protector me olvida."],["Good idea. It's very sunny.","Buena idea. Hace mucho sol."],["Sunny is my name.","Soleado es mi nombre."]],1],
 ["See you on Saturday!","¡Nos vemos el sábado!",["happy","feliz"],[["Saturday sees me.","El sábado me ve."],["I see yesterday.","Veo ayer."],["See you there!","¡Nos vemos allá!"]],2]]}
 ];
-function goConv(i){PR.c={sc:i,n:0,picked:null,wrong:[],score:0,xp:0,locked:false,done:false};S.tab="conv";go("practice")}
+function goConv(i){PR.c={sc:i,n:0,picked:null,wrong:[],score:0,xp:0,locked:false,done:false};PR.slMode="conv";S.tab="sl";go("practice")}
 function convHomeBand(){return `
  <section class="convband">
   <div class="vocabhead" style="margin:0"><div><span class="eyebrow" style="margin:0">Conversación visual</span>
@@ -6562,8 +6639,9 @@ function convHomeBand(){return `
    <button class="btn btn-red sm" data-act="goConv" data-a0="n:0">${ic("chat",15)}Empezar</button></div>
   <div class="themechips">${CONV.map((c,i)=>`<button class="fbtn" data-act="goConv" data-a0="n:${i}">${esc(c.es)} · ${c.lv}</button>`).join("")}</div>
  </section>`}
+let SL_TARGET="#pr";
 function pConv(){
- const el=$("#pr");if(!el)return;
+ const el=$(SL_TARGET)||$("#pr");if(!el)return;
  if(!PR.c||PR.c.sc==null){
   el.innerHTML=`<div class="convwrap">
    <div class="convhead"><b>Conversación visual</b><span>Elige una situación. Una decisión por pantalla.</span></div>
@@ -6634,35 +6712,431 @@ function convPick(j){
  }
 }
 
-function pListen(newOne){
- if(!PR.l||newOne)PR.l={i:Math.floor(Math.random()*LISTEN.length),res:null,plays:0};PR.l.s=LISTEN[PR.l.i];
+/* ===== Speaking + Listening, de la mano =====
+   Orden pedagógico: primero Vocabulario, luego Speaking, luego
+   Listening. La ruta guiada toma palabras que ya aprendiste (de
+   tus unidades hechas y tu repaso; si aún no hay, palabras A1 de
+   todos los días), primero las dices en una frase y después las
+   escuchas en contexto, con dictado y shadowing. Listening además
+   trae lecciones completas A1 a C2, vida real y call center, con
+   el método que sí funciona: escucha activa en pasos cortos,
+   primero sin texto, luego transcripción resaltada, dictado,
+   shadowing en voz alta y preguntas de comprensión, a velocidad
+   normal o lenta, con repaso espaciado. Audio propio grabado por
+   frase (assets/listen/). Canciones vive aquí dentro. */
+const LS_LESSONS=[{"art":["coffee","café"],"gist":["¿De qué trata?","Pedir un café","Reservar un hotel","Pedir direcciones",0],"id":"cafe","kw":["coffee with milk","to go","how much"],"lines":[["Good morning. Can I have a coffee with milk, please?","Buenos días. ¿Me da un café con leche, por favor?"],["Of course. For here or to go?","Claro. ¿Para aquí o para llevar?"],["To go, please. How much is it?","Para llevar, por favor. ¿Cuánto es?"]],"lv":"A1","qs":[["¿Cómo quiere el café?","Con leche","Sin azúcar","Frío",0],["¿Para dónde es?","Para aquí","Para llevar","Para mañana",1]],"t":"Pedir en la cafetería","th":"Vida real"},{"art":["phone","teléfono"],"gist":["¿De qué trata?","Una llamada: pedir el nombre","Una cita médica","Un reclamo de dinero",0],"id":"spell","kw":["thank you for calling","your name","spell your last name"],"lines":[["Thank you for calling. Can I have your name, please?","Gracias por llamar. ¿Me da su nombre, por favor?"],["My name is Ana Rivera.","Mi nombre es Ana Rivera."],["Could you spell your last name for me?","¿Podría deletrearme su apellido?"]],"lv":"A1","qs":[["¿Cómo se llama la clienta?","Ana Rivera","Ana María","María Rivera",0],["¿Qué le piden al final?","Su dirección","Deletrear su apellido","Su correo",1]],"t":"Deletrear tu nombre","th":"Call center"},{"art":["street","calle"],"gist":["¿De qué trata?","Direcciones en la calle","Comprar un boleto","El clima de hoy",0],"id":"street","kw":["go straight","turn right","next to"],"lines":[["Excuse me, where is the train station?","Perdón, ¿dónde está la estación de tren?"],["Go straight for two blocks, then turn right at the bank.","Siga derecho dos cuadras y gire a la derecha en el banco."],["The station is next to the park. You can't miss it.","La estación está al lado del parque. No tiene pérdida."]],"lv":"A2","qs":[["¿Cuántas cuadras derecho?","Una","Dos","Tres",1],["¿Dónde gira a la derecha?","En el parque","En la estación","En el banco",2]],"t":"Llegar sin perderte","th":"Vida real"},{"art":["calendar","calendario"],"gist":["¿De qué trata?","Confirmar una cita","Cobrar una factura","Vender un plan",0],"id":"appointment","kw":["appointment is confirmed","insurance card","reschedule"],"lines":[["Your appointment is confirmed for Thursday at nine thirty.","Su cita está confirmada para el jueves a las nueve y media."],["Please bring your insurance card and a photo ID.","Por favor traiga su tarjeta del seguro y una identificación con foto."],["If you need to reschedule, call us one day before.","Si necesita cambiar la cita, llámenos un día antes."]],"lv":"A2","qs":[["¿Cuándo es la cita?","Viernes a las nueve","Jueves a las nueve y media","Jueves a las tres",1],["¿Qué debe traer?","Dinero en efectivo","Su tarjeta del seguro e identificación","Solo su nombre",1]],"t":"Confirmar una cita","th":"Call center"},{"art":["hotel","hotel"],"gist":["¿De qué trata?","Un problema en la habitación","Pedir el desayuno","Reservar una excursión",0],"id":"hotel","kw":["isn't working","right away","another room"],"lines":[["Hi, the air conditioning in my room isn't working.","Hola, el aire acondicionado de mi habitación no funciona."],["I'm sorry about that. We'll send someone up right away.","Lo siento. Enviaremos a alguien enseguida."],["If it can't be fixed tonight, we can move you to another room.","Si no se puede arreglar esta noche, podemos cambiarle de habitación."]],"lv":"B1","qs":[["¿Qué no funciona?","La ducha","El aire acondicionado","La televisión",1],["Si no se arregla, ¿qué ofrecen?","Un descuento","Otra habitación","La cena gratis",1]],"t":"Un problema en el hotel","th":"Vida real"},{"art":["money","dinero"],"gist":["¿De qué trata?","Un cargo duplicado","Cambiar de plan","Una cita nueva",0],"id":"billing","kw":["charged twice","review your account","refund"],"lines":[["I was charged twice for the same service this month.","Me cobraron dos veces por el mismo servicio este mes."],["I completely understand. Let me review your account carefully.","Lo entiendo perfectamente. Déjeme revisar su cuenta con cuidado."],["You're right. I'll refund the extra charge within three business days.","Tiene razón. Le devolveré el cargo extra en tres días laborables."]],"lv":"B1","qs":[["¿Cuál es el problema?","No tiene servicio","Le cobraron dos veces","Quiere cancelar",1],["¿En cuánto tiempo le devuelven el dinero?","Hoy mismo","En tres días laborables","En un mes",1]],"t":"Me cobraron dos veces","th":"Call center"},{"art":["briefcase","maletín"],"gist":["¿De qué trata?","Una entrevista de trabajo","Una llamada de ventas","Un examen de gramática",0],"id":"interview","kw":["difficult customer","confirmed the problem","loyal customer"],"lines":[["Tell me about a time you handled a difficult customer.","Cuénteme de una vez que atendió a un cliente difícil."],["I listened first, confirmed the problem, and then offered two options.","Primero escuché, confirmé el problema y luego ofrecí dos opciones."],["That approach usually turns an angry caller into a loyal customer.","Ese enfoque suele convertir a un cliente molesto en un cliente fiel."]],"lv":"B2","qs":[["¿Qué hizo primero con el cliente difícil?","Le ofreció un descuento","Escuchó y confirmó el problema","Pasó la llamada",1],["¿Cuántas opciones ofreció?","Una","Dos","Tres",1]],"t":"En la entrevista","th":"Vida real"},{"art":["headset","audífonos"],"gist":["¿De qué trata?","Calmar a un cliente molesto","Vender un seguro","Agendar una visita",0],"id":"angry","kw":["third time","I sincerely apologize","fully resolved"],"lines":[["This is the third time I've called about the same issue.","Es la tercera vez que llamo por el mismo problema."],["I sincerely apologize. You shouldn't have to call again.","Le pido disculpas de verdad. No debería tener que llamar otra vez."],["I'll stay on the line with you until this is fully resolved.","Me quedaré en la línea con usted hasta que esto quede totalmente resuelto."]],"lv":"B2","qs":[["¿Cuántas veces ha llamado el cliente?","Dos","Tres","Cinco",1],["¿Qué promete la agente?","Llamar mañana","Quedarse en la línea hasta resolverlo","Un reembolso",1]],"t":"Cliente molesto","th":"Call center"},{"art":["sky","cielo"],"gist":["¿De qué trata?","Una ola de calor","Un viaje a la playa","El pronóstico de lluvia",0],"id":"climate","kw":["heat wave","save water","this dry"],"lines":[["The heat wave is expected to break by the weekend.","Se espera que la ola de calor termine para el fin de semana."],["Still, the city is asking people to save water and stay indoors at noon.","Aun así, la ciudad pide ahorrar agua y quedarse en casa al mediodía."],["Honestly, I can't remember a summer this dry.","Sinceramente, no recuerdo un verano tan seco."]],"lv":"C1","qs":[["¿Cuándo termina la ola de calor?","Hoy","Para el fin de semana","El próximo mes",1],["¿Qué pide la ciudad?","Viajar menos","Ahorrar agua","Comprar ventiladores",1]],"t":"Hablar del clima en serio","th":"Vida real"},{"art":["computer","computadora"],"gist":["¿De qué trata?","Soporte técnico","Un cargo en la factura","Una cita médica",0],"id":"tech","kw":["keeps crashing","clear the cache","escalate"],"lines":[["The app keeps crashing whenever I try to upload a photo.","La aplicación se cierra cada vez que intento subir una foto."],["Let's clear the cache first, then restart the device.","Primero borremos la caché y luego reiniciemos el equipo."],["If the problem persists, I'll escalate it to our technical team.","Si el problema sigue, lo pasaré a nuestro equipo técnico."]],"lv":"C1","qs":[["¿Cuándo se cierra la aplicación?","Al abrirla","Al subir una foto","Al cerrar sesión",1],["¿Qué hacen primero?","Reiniciar el equipo","Borrar la caché","Cambiar la contraseña",1]],"t":"Soporte técnico paso a paso","th":"Call center"},{"art":["meeting","reunión"],"gist":["¿De qué trata?","Una negociación","Una entrevista","Una queja formal",0],"id":"negotiate","kw":["meet you halfway","provided","payment terms"],"lines":[["We're willing to meet you halfway on the price, provided the contract runs for two years.","Estamos dispuestos a ceder en el precio, siempre que el contrato sea por dos años."],["That's a reasonable starting point, although we'd need flexibility on the payment terms.","Es un buen punto de partida, aunque necesitaríamos flexibilidad en los pagos."],["Let's put both proposals in writing and reconvene on Monday.","Pongamos ambas propuestas por escrito y volvamos a reunirnos el lunes."]],"lv":"C2","qs":[["¿Qué condición ponen para ceder en el precio?","Pago adelantado","Contrato por dos años","Más empleados",1],["¿Cuándo vuelven a reunirse?","El viernes","El lunes","En dos semanas",1]],"t":"Negociar sin perder","th":"Vida real"},{"art":["phone","teléfono"],"gist":["¿De qué trata?","Pasar el caso a un supervisor","Contratar un servicio","Cambiar una cita",0],"id":"escalation","kw":["dragged on","summarize","at a glance"],"lines":[["Given how long this has dragged on, I'd like to speak to a supervisor.","Como esto se ha alargado tanto, quisiera hablar con un supervisor."],["Absolutely. Before I transfer you, let me summarize everything so you don't have to repeat yourself.","Por supuesto. Antes de pasarle, déjeme resumir todo para que no tenga que repetirlo."],["I've also flagged your account as a priority, so the next agent sees the full history at a glance.","También marqué su cuenta como prioritaria, para que el próximo agente vea todo el historial de un vistazo."]],"lv":"C2","qs":[["¿Qué pide el cliente?","Un reembolso","Hablar con un supervisor","Cancelar la cuenta",1],["¿Por qué resume la agente antes de pasar la llamada?","Para ganar tiempo","Para que el cliente no repita todo","Por protocolo de ventas",1]],"t":"Escalar un caso difícil","th":"Call center"}];
+const LS_STEPS=["1 · Sin texto","2 · Transcripción","3 · Dictado","4 · Shadowing","5 · Comprensión"];
+const lsAudio=(l,i)=>"assets/listen/"+l.id+"-"+(i+1)+".mp3";
+const lsState=()=>S.ai.listen=S.ai.listen||{};
+function lsDue(){const t=dayKey();return LS_LESSONS.filter(l=>{const st=lsState()[l.id];return st&&st.due<=t})}
+function knownPhrases(){
+ const out=[],seen=new Set();
+ const add=(en,es,ph,phEs)=>{const k=en.toLowerCase();if(seen.has(k)||!ph)return;seen.add(k);out.push({en,es,ph,phEs:phEs||""})};
+ /* Primero lo tuyo: vocabulario de unidades hechas, en su frase. */
+ UNITS.filter(u=>S.done.has(u.uid)).forEach(u=>{
+  u.voc.forEach(v=>{
+   const w=v[0].toLowerCase().trim();
+   const ph=u.ph.find(x=>new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(x[0]));
+   if(ph)add(v[0],v[1],ph[0],ph[1]);
+  });
+ });
+ /* Y lo que ya está en tu repaso espaciado. */
+ Object.values(S.ai.srs||{}).forEach(it=>{
+  const u=unitById(it.u);if(!u||it.k!=="v")return;
+  const v=u.voc[it.i];if(!v)return;
+  const w=v[0].toLowerCase().trim();
+  const ph=u.ph.find(x=>new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(x[0]));
+  if(ph)add(v[0],v[1],ph[0],ph[1]);
+ });
+ if(out.length>=3)return{items:shuffle(out).slice(0,5),own:true};
+ /* Si aún no hay vocabulario tuyo, A1 de todos los días. */
+ return{own:false,items:[
+  {en:"coffee",es:"café",ph:"Can I have a coffee with milk, please?",phEs:"¿Me da un café con leche, por favor?"},
+  {en:"name",es:"nombre",ph:"Can I have your name, please?",phEs:"¿Me da su nombre, por favor?"},
+  {en:"help",es:"ayuda",ph:"Can you help me, please?",phEs:"¿Puede ayudarme, por favor?"},
+  {en:"today",es:"hoy",ph:"I need it today.",phEs:"Lo necesito hoy."},
+  {en:"thank you",es:"gracias",ph:"Thank you for your help.",phEs:"Gracias por su ayuda."}]};
+}
+function lsOverlap(l){
+ const known=new Set(knownPhrases().items.map(x=>x.en.toLowerCase()));
+ return l.lines.some(x=>[...known].some(w=>x[0].toLowerCase().includes(w)));
+}
+function slMode(m){PR.slMode=m;stopAudio();pSpeakListen()}
+function pSpeakListen(){
+ const el=$("#pr");if(!el)return;
+ const mode=PR.slMode||"ruta";
+ const chip=(m,label)=>`<button class="fbtn ${mode===m?"on":""}" aria-pressed="${mode===m}" data-act="slMode" data-a0="s:${m}">${label}</button>`;
+ el.innerHTML=`<div class="panel" style="padding:24px">
+  <h3>${ic("mic")}Speaking + Listening</h3>
+  <div class="slroute" aria-label="Orden de estudio"><b>1 · Vocabulario</b><span>→</span><b class="${mode==="ruta"||mode==="conv"?"on":""}">2 · Speaking</b><span>→</span><b class="${mode==="listen"?"on":""}">3 · Listening</b></div>
+  <p class="hint" style="margin-top:10px">Primero dices tus palabras en una frase. Luego las escuchas en contexto. Así se quedan.</p>
+  <div class="slsteps" role="group" aria-label="Qué hacer en Speaking y Listening">
+   ${chip("ruta","Ruta guiada: tus palabras")}${chip("conv","Speaking · Conversación")}${chip("listen","Listening · Lecciones")}${chip("songs","Canciones")}
+  </div>
+  <div id="slbody" style="margin-top:16px"></div></div>`;
+ SL_TARGET="#slbody";
+ if(mode==="conv")pConv();
+ else if(mode==="listen")pListen();
+ else if(mode==="songs")slSongs();
+ else pBridge();
+}
+function slSongs(){
+ const el=$("#slbody");if(!el)return;
+ el.innerHTML=`<div class="lsgrid" style="grid-template-columns:1fr">
+  <button class="lscard" data-act="go" data-a0="s:songs">${wordArt("music","música")}
+   <span class="fmain"><span class="fcat">Listening · Canciones</span><b>Aprende inglés con canciones</b>
+   <span class="fgo">Escuchar, completar la letra y cantarla</span></span>
+   <span class="farr">${ic("arr")}</span></button></div>
+  <p class="hint" style="margin-top:12px">Las canciones son listening con ritmo: primero escúchala, luego sigue la letra y al final cántala en voz alta.</p>`;
+}
+/* ----- Ruta guiada: decir -> escuchar -> dictado -> shadowing ----- */
+function bridgeStart(){
+ const k=knownPhrases();
+ PR.b={items:k.items,own:k.own,phase:"say",n:0,score:0,picked:null,feed:"",dictRes:null,shadowDone:false};
+ pBridge();
+}
+function pBridge(){
+ const el=$("#slbody")||$("#pr");if(!el)return;
+ if(!PR.b){
+  const k=knownPhrases();
+  el.innerHTML=`<p class="hint">${k.own?"Usamos palabras de tu vocabulario ya aprendido.":"Empezamos con palabras A1 de todos los días; cuando aprendas vocabulario, la ruta usará el tuyo."}</p>
+   <div class="themechips">${k.items.map(x=>`<span class="fbtn" style="cursor:default"><b>${esc(x.en)}</b> · ${esc(x.es)}</span>`).join("")}</div>
+   <button class="btn btn-red" style="margin-top:16px" data-act="bridgeStart">${ic("play",16)}Empezar: primero decirlas</button>
+   <button class="btn btn-ghost" style="margin-top:16px" data-act="go" data-a0="s:vocab">Ir a Vocabulario</button>`;
+  return;
+ }
+ const B=PR.b,it=B.items[B.n];
+ const head=(label)=>`<div class="slroute"><b class="${B.phase==="say"?"on":""}">Decir</b><span>→</span><b class="${B.phase==="listen"?"on":""}">Escuchar</b><span>→</span><b class="${B.phase==="dict"?"on":""}">Dictado</b><span>→</span><b class="${B.phase==="shadow"?"on":""}">Shadowing</b></div>
+  <p class="hint" style="margin-top:10px">${label}</p>`;
+ if(B.phase==="say"){
+  el.innerHTML=`${head("Speaking · Di la frase en voz alta. Toca para oír el modelo.")}
+   <div style="text-align:center;padding:10px 0">
+    <div style="max-width:280px;margin:0 auto">${wordArt(it.en,it.es)}</div>
+    <p style="font-family:var(--disp);font-size:clamp(22px,3.4vw,30px);font-weight:800;color:var(--navy);margin-top:14px">${esc(it.ph)}</p>
+    <p class="hint">${esc(it.phEs)} · <b>${esc(it.en)}</b> = ${esc(it.es)}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px">
+     <button class="btn btn-navy" data-w="${esc(it.ph)}" data-act="speak" data-a0="d:w">${ic("vol",16)}Oír el modelo</button>
+     <button class="btn btn-ghost" data-act="bridgeMic">${ic("mic",16)}Decirla con micrófono</button>
+     <button class="btn btn-red" data-act="bridgeSayDone">Ya la dije ${ic("arr",15)}</button>
+    </div>
+    <p class="hint" id="bfeed" aria-live="polite" style="margin-top:12px">${esc(B.feed||"")}</p>
+    <p class="hint">Frase ${B.n+1} de ${B.items.length}</p></div>`;
+  return;
+ }
+ if(B.phase==="listen"){
+  if(!B.opts){const others=shuffle(B.items.filter(x=>x!==it)).slice(0,2);B.opts=shuffle([it,...others])}
+  el.innerHTML=`${head("Listening · Escucha sin leer. ¿Qué frase oíste?")}
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px">
+    <button class="btn btn-red" data-w="${esc(it.ph)}" data-act="speak" data-a0="d:w">${ic("play",16)}Escuchar</button>
+    <button class="btn btn-ghost" data-act="bridgeSlow">Lento</button></div>
+   ${B.opts.map((o,j)=>`<button class="qopt ${B.picked!==null?(o===it?"ok":B.picked===j?"no":""):""}" ${B.picked!==null?"disabled":""} data-act="bridgePick" data-a0="n:${j}"><span class="L">${"ABC"[j]}</span>${esc(o.ph)}</button>`).join("")}
+   ${B.picked!==null?`<div class="explain ${B.opts[B.picked]===it?"ok":"no"}">${B.opts[B.picked]===it?"<b>¡Esa es!</b> La dijiste y ahora la reconoces al oírla.":"<b>Casi.</b> Era: "+esc(it.ph)}</div>
+   <button class="btn btn-red" data-act="bridgeNext">${B.n+1>=B.items.length?"Al dictado":"Siguiente frase"} ${ic("arr",15)}</button>`:""}`;
+  return;
+ }
+ if(B.phase==="dict"){
+  const d=B.items[0];
+  el.innerHTML=`${head("Dictado · Escucha y escribe la frase completa.")}
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px">
+    <button class="btn btn-red" data-w="${esc(d.ph)}" data-act="speak" data-a0="d:w">${ic("play",16)}Escuchar</button>
+    <button class="btn btn-ghost" data-act="bridgeSlow">Lento</button></div>
+   <input class="light" id="bdict" placeholder="Write what you hear…" autocomplete="off" data-keydown="bridgeDictCheck" data-enter="1">
+   <div id="bdictres">${B.dictRes||""}</div>
+   <button class="btn btn-navy" style="margin-top:14px" data-act="bridgeDictCheck">Revisar</button>
+   ${B.dictRes?`<button class="btn btn-red" style="margin-top:14px" data-act="bridgeToShadow">Al shadowing ${ic("arr",15)}</button>`:""}`;
+  return;
+ }
+ if(B.phase==="shadow"){
+  const d=B.items[0];
+  el.innerHTML=`${head("Shadowing · Escucha y repite en voz alta, pegada a la voz, como una sombra.")}
+   <p style="font-family:var(--disp);font-size:clamp(22px,3.4vw,30px);font-weight:800;color:var(--navy);text-align:center;margin:16px 0 6px">${esc(d.ph)}</p>
+   <p class="hint" style="text-align:center">${esc(d.phEs)}</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px">
+    <button class="btn btn-navy" data-w="${esc(d.ph)}" data-act="speak" data-a0="d:w">${ic("vol",16)}Oír y repetir</button>
+    <button class="btn btn-ghost" data-act="bridgeSlow">Lento</button>
+    <button class="btn btn-ghost" data-act="bridgeMic">${ic("mic",16)}Repetir con micrófono</button>
+    <button class="btn btn-red" data-act="bridgeDone">Terminar ruta ${ic("arr",15)}</button>
+   </div>
+   <p class="hint" id="bfeed" aria-live="polite" style="text-align:center;margin-top:12px">${esc(B.feed||"")}</p>`;
+  return;
+ }
+ el.innerHTML=`<div style="text-align:center;padding:14px 0">
+  <h3 style="justify-content:center">${ic("trophy")}Ruta completa</h3>
+  <p class="hint" style="font-size:15px">Dijiste tus palabras, las escuchaste en contexto, dictado y shadowing. Aciertos al escuchar: ${B.score} de ${B.items.length}.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px">
+   <button class="btn btn-red" data-act="slMode" data-a0="s:listen">Seguir con Listening ${ic("arr",15)}</button>
+   <button class="btn btn-ghost" data-act="bridgeStart">${ic("refresh",15)}Otra ruta</button>
+   <button class="btn btn-ghost" data-act="go" data-a0="s:vocab">Aprender más vocabulario</button>
+  </div></div>`;
+}
+function bridgeSayDone(){const B=PR.b;B.feed="";B.n++;
+ if(B.n>=B.items.length){B.phase="listen";B.n=0;B.opts=null;B.picked=null}
+ pBridge()}
+function bridgePick(j){const B=PR.b,it=B.items[B.n];B.picked=j;
+ const ok=B.opts[j]===it;if(ok)B.score++;answerSound(ok);track("skill","listening",ok);pBridge()}
+function bridgeNext(){const B=PR.b;B.n++;B.opts=null;B.picked=null;
+ if(B.n>=B.items.length){B.phase="dict";B.n=0}
+ pBridge()}
+function bridgeSlow(){const B=PR.b;const it=B.phase==="say"?B.items[B.n]:B.phase==="listen"?B.items[B.n]:B.items[0];speak(it.ph,.68)}
+function bridgeDictCheck(){
+ const B=PR.b,d=B.items[0],val=($("#bdict")||{}).value||"";
+ if(!val.trim()){toast("Escribe lo que escuchaste, aunque sea la mitad.");return}
+ const target=norm(d.ph).split(" "),got=norm(val).split(" ");
+ const hits=target.filter(w=>got.includes(w)).length;
+ const pct=Math.round(hits/target.length*100);
+ answerSound(pct>=80);track("skill","listening",pct>=80);
+ B.dictRes=`<div class="explain ${pct>=80?"ok":"no"}" style="margin-top:16px"><b>${pct}% correcto.</b> ${pct>=80?"Oído fino.":"Escúchala lento y compara palabra por palabra."}
+  <div style="margin-top:8px;font-size:16px;line-height:1.7">${d.ph.split(" ").map(w=>`<span style="${got.includes(norm(w))?"":"color:var(--red);font-weight:800;text-decoration:underline"}">${esc(w)}</span>`).join(" ")}</div></div>`;
+ pBridge();
+ const i=$("#bdict");if(i)i.value=val;
+}
+function bridgeToShadow(){PR.b.phase="shadow";PR.b.feed="";pBridge()}
+function bridgeDone(){const B=PR.b;B.phase="done";S.xp+=15;renderChrome();
+ track("skill","speaking",true);syncProgressSoon();toast("<b>+15 XP</b> Ruta Speaking + Listening completa");pBridge()}
+function bridgeMic(){
+ const B=PR.b,it=B.phase==="say"?B.items[B.n]:B.items[0];
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const feed=$("#bfeed");
+ if(!SR){if(feed)feed.textContent="Este navegador no escucha micrófono. Dila en voz alta tres veces, igual funciona.";return}
+ try{speechSynthesis.cancel()}catch(e){}
+ withMic(()=>bridgeMicStart(it.ph,feed),()=>{if(feed)feed.textContent="Necesito permiso del micrófono para escucharte."});
+}
+function bridgeMicStart(target,feed){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ recog=new SR();recog.lang="en-US";recog.interimResults=false;recog.maxAlternatives=3;
+ if(feed)feed.textContent="Te escucho… dila ahora.";
+ recog.onresult=ev=>{
+  const alts=[...ev.results[0]].map(r=>norm(r.transcript));
+  const words=norm(target).split(" ");
+  const best=Math.max(...alts.map(a=>words.filter(w=>a.split(" ").includes(w)).length));
+  const pct=Math.round(best/words.length*100);
+  answerSound(pct>=70);
+  if(feed)feed.textContent=pct>=70?("¡Se te entendió! "+pct+"% de la frase."):("Escuché “"+(alts[0]||"…")+"”. Oye el modelo lento y repite.");
+  if(PR.b)PR.b.feed=feed?feed.textContent:"";
+ };
+ recog.onerror=()=>{if(feed)feed.textContent="No te escuché bien. Inténtalo otra vez o sigue con «Ya la dije»."};
+ try{recog.start()}catch(e){if(feed)feed.textContent="No pude abrir el micrófono."}
+}
+/* ----- Listening: lecciones A1 a C2 en 5 pasos cortos ----- */
+function lsMark(en,kw){
+ let out=esc(en);
+ (kw||[]).forEach(k=>{
+  const re=new RegExp("("+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","i");
+  out=out.replace(re,"<mark>$1</mark>");
+ });
+ return out;
+}
+function pListen(){
+ const el=$("#slbody")||$("#pr");if(!el)return;
  const L=PR.l;
- $("#pr").innerHTML=`<div class="cols"><div class="panel" style="padding:28px">
-  <h3>${ic("ear")}Dictado de llamada</h3>
+ if(!L||!L.id){lsHome(el);return}
+ const les=LS_LESSONS.find(x=>x.id===L.id);
+ if(!les){PR.l=null;lsHome(el);return}
+ const step=L.step;
+ const head=`<button class="btn btn-ghost sm" data-act="lsHome">${ic("back",15)}Lecciones</button>
+  <div class="slroute" style="margin-top:12px">${LS_STEPS.map((t,i)=>`<b class="${i===step?"on":""}">${t}</b>${i<4?"<span>→</span>":""}`).join("")}</div>
+  <h3 style="margin-top:14px">${esc(les.t)} <span class="pill lv" style="background:#f3f4f6;color:var(--navy)">${les.lv}</span> <span class="pill" style="background:#ffe3e9;color:var(--red2)">${esc(les.th)}</span></h3>`;
+ const playBtns=(i)=>`<button class="btn btn-red" data-act="lsPlay" data-a0="n:${i}" data-a1="n:1" data-a2="t:">${ic("play",16)}Escuchar</button>
+  <button class="btn btn-ghost" data-act="lsPlay" data-a0="n:${i}" data-a1="n:.72" data-a2="t:">Lento</button>`;
+ if(step===0){
+  const g=les.gist;
+  el.innerHTML=`${head}
+   <p class="hint">Paso 1 · Escucha todo sin leer. Solo capta la idea general.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px">
+    <button class="btn btn-red" data-act="lsPlayAll" data-a0="n:1" data-a1="t:">${ic("play",16)}Escuchar todo</button>
+    <button class="btn btn-ghost" data-act="lsPlayAll" data-a0="n:.72" data-a1="t:">Todo lento</button></div>
+   <p style="font-weight:800;color:var(--navy);margin-bottom:12px">${esc(g[0])}</p>
+   ${g.slice(1,4).map((o,j)=>`<button class="qopt ${L.gist!==null?(j===g[4]?"ok":L.gist===j?"no":""):""}" ${L.gist!==null?"disabled":""} data-act="lsGist" data-a0="n:${j}"><span class="L">${"ABC"[j]}</span>${esc(o)}</button>`).join("")}
+   ${L.gist!==null?`<div class="explain ${L.gist===g[4]?"ok":"no"}">${L.gist===g[4]?"<b>Esa es la idea.</b> Ahora mírala escrita.":"<b>Casi.</b> Era: "+esc(g[1+g[4]])+". Ahora mírala escrita y escucha otra vez."}</div>
+   <button class="btn btn-red" data-act="lsStep" data-a0="n:1">Ver la transcripción ${ic("arr",15)}</button>`:""}`;
+  return;
+ }
+ if(step===1){
+  el.innerHTML=`${head}
+   <p class="hint">Paso 2 · Escucha leyendo. Lo resaltado es lo que tienes que cazar con el oído. Toca una frase para oírla.</p>
+   <div style="margin-top:14px">${les.lines.map((x,i)=>`<button class="lsline" data-act="lsPlay" data-a0="n:${i}" data-a1="n:1" data-a2="t:" aria-label="Escuchar frase ${i+1}">
+    <span class="vol">${ic("vol",17)}</span>
+    <span><span class="en">${lsMark(x[0],les.kw)}</span><span class="es">${esc(x[1])}</span></span></button>`).join("")}</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+    <button class="btn btn-ghost" data-act="lsPlayAll" data-a0="n:.72" data-a1="t:">Todo lento</button>
+    <button class="btn btn-red" data-act="lsStep" data-a0="n:2">Al dictado ${ic("arr",15)}</button></div>`;
+  return;
+ }
+ if(step===2){
+  const i=L.dictLine;
+  el.innerHTML=`${head}
+   <p class="hint">Paso 3 · Dictado. Escucha la frase y escríbela completa, sin mirar la transcripción.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px">${playBtns(i)}</div>
+   <input class="light" id="lsdict" placeholder="Write what you hear…" autocomplete="off" data-keydown="lsDictCheck" data-enter="1">
+   <div id="lsdictres">${L.dictRes||""}</div>
+   <button class="btn btn-navy" style="margin-top:14px" data-act="lsDictCheck">Revisar</button>
+   ${L.dictRes?`<button class="btn btn-red" style="margin-top:14px" data-act="lsStep" data-a0="n:3">Al shadowing ${ic("arr",15)}</button>`:""}`;
+  return;
+ }
+ if(step===3){
+  const i=L.shadow;
+  el.innerHTML=`${head}
+   <p class="hint">Paso 4 · Shadowing. Escucha y repite en voz alta pegada a la voz, frase por frase.</p>
+   <p style="font-family:var(--disp);font-size:clamp(22px,3.4vw,30px);font-weight:800;color:var(--navy);text-align:center;margin:18px 0 6px">${esc(les.lines[i][0])}</p>
+   <p class="hint" style="text-align:center">${esc(les.lines[i][1])} · Frase ${i+1} de ${les.lines.length}</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px">
+    ${playBtns(i)}
+    <button class="btn btn-ghost" data-act="lsShadowMic">${ic("mic",16)}Repetir con micrófono</button>
+    <button class="btn btn-red" data-act="lsShadowDone">${i+1>=les.lines.length?"A las preguntas":"Ya la repetí"} ${ic("arr",15)}</button>
+   </div>
+   <p class="hint" id="lsfeed" aria-live="polite" style="text-align:center;margin-top:12px">${esc(L.feed||"")}</p>`;
+  return;
+ }
+ if(step===4){
+  const q=les.qs[L.qn];
+  el.innerHTML=`${head}
+   <p class="hint">Paso 5 · Comprensión. Pregunta ${L.qn+1} de ${les.qs.length}. Si dudas, vuelve a escuchar todo.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px">
+    <button class="btn btn-ghost" data-act="lsPlayAll" data-a0="n:1" data-a1="t:">${ic("play",15)}Escuchar todo otra vez</button></div>
+   <p style="font-weight:800;color:var(--navy);margin-bottom:12px">${esc(q[0])}</p>
+   ${q.slice(1,4).map((o,j)=>`<button class="qopt ${L.qpicked!==null?(j===q[4]?"ok":L.qpicked===j?"no":""):""}" ${L.qpicked!==null?"disabled":""} data-act="lsQ" data-a0="n:${j}"><span class="L">${"ABC"[j]}</span>${esc(o)}</button>`).join("")}
+   ${L.qpicked!==null?`<button class="btn btn-red" data-act="lsQNext">${L.qn+1>=les.qs.length?"Ver resultado":"Siguiente pregunta"} ${ic("arr",15)}</button>`:""}`;
+  return;
+ }
+ const due=lsState()[les.id];
+ el.innerHTML=`<div style="text-align:center;padding:14px 0">
+  <div style="max-width:300px;margin:0 auto">${wordArt("trophy","trofeo")}</div>
+  <h3 style="justify-content:center;margin-top:16px">${ic("trophy")}Lección completa</h3>
+  <p class="hint" style="font-size:15px">${esc(les.t)} · Nivel ${les.lv} · ${L.score} puntos de escucha.</p>
+  <p class="hint">Repaso espaciado: esta lección vuelve ${due?esc(fmtDay(due.due)):"mañana"}, justo antes de que la olvides.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px">
+   <button class="btn btn-red" data-act="lsNext">Otra lección ${ic("arr",15)}</button>
+   <button class="btn btn-ghost" data-act="lsOpen" data-a0="s:${les.id}">${ic("refresh",15)}Repetir esta</button>
+   <button class="btn btn-ghost" data-act="lsHome">Todas las lecciones</button>
+  </div></div>`;
+}
+function lsHome(el){
+ el=el||$("#slbody")||$("#pr");if(!el)return;
+ const lv=PR.lsLv||"all",th=PR.lsTh||"all";
+ const due=lsDue();
+ const rec=knownPhrases().own?LS_LESSONS.find(l=>lsOverlap(l)&&!lsState()[l.id]):null;
+ const list=LS_LESSONS.filter(l=>(lv==="all"||l.lv===lv)&&(th==="all"||l.th===th));
+ const chip=(act,val,label,on)=>`<button class="fbtn ${on?"on":""}" style="${on?"background:var(--navy);color:#fff;border-color:var(--navy)":""}" aria-pressed="${!!on}" data-act="${act}" data-a0="s:${val}">${label}</button>`;
+ el.innerHTML=`
+  <p class="hint">Escucha activa en 5 pasos cortos: sin texto, transcripción resaltada, dictado, shadowing y comprensión. Normal o lento, tú mandas.</p>
+  ${due.length?`<div class="explain ok" style="margin-top:12px"><b>Repaso de hoy:</b> ${due.length} ${due.length===1?"lección vuelve":"lecciones vuelven"} hoy para que no se te olviden.
+   <button class="btn btn-red sm" style="margin-left:8px" data-act="lsOpen" data-a0="s:${due[0].id}">Repasar ${esc(due[0].t)}</button></div>`:""}
+  ${rec?`<div class="explain" style="margin-top:12px;background:#eef1f6"><b>Empieza con esta:</b> usa palabras de tu vocabulario. <button class="btn btn-navy sm" style="margin-left:8px" data-act="lsOpen" data-a0="s:${rec.id}">${esc(rec.t)} · ${rec.lv}</button></div>`:""}
+  <div class="slsteps" role="group" aria-label="Nivel">${["all","A1","A2","B1","B2","C1","C2"].map(x=>chip("lsFilterLv",x,x==="all"?"Todos los niveles":x,lv===x)).join("")}</div>
+  <div class="slsteps" role="group" aria-label="Tema">${[["all","Vida real y call center"],["Vida real","Vida real"],["Call center","Call center"]].map(x=>chip("lsFilterTh",x[0],x[1],th===x[0])).join("")}</div>
+  <div class="lsgrid">${list.map(l=>{const st=lsState()[l.id];
+   return `<button class="lscard" data-act="lsOpen" data-a0="s:${l.id}">${wordArt(l.art[0],l.art[1])}
+    <span class="fmain"><span class="fcat">${esc(l.th)} · Nivel ${l.lv}</span><b>${esc(l.t)}</b>
+    <span class="fgo">${st?("Hecha · repaso "+esc(fmtDay(st.due))):"5 pasos cortos · audio propio"}</span></span>
+    <span class="farr">${ic("arr")}</span></button>`}).join("")}</div>
+  <div class="lsgrid" style="grid-template-columns:1fr;margin-top:16px">
+   <button class="lscard" data-act="lsQuick">${wordArt("headset","audífonos")}
+    <span class="fmain"><span class="fcat">Call center · Dictado rápido</span><b>Dictado de llamada</b>
+    <span class="fgo">Una frase, escríbela y revisa tu oído</span></span>
+    <span class="farr">${ic("arr")}</span></button>
+   <button class="lscard" data-act="slMode" data-a0="s:songs">${wordArt("music","música")}
+    <span class="fmain"><span class="fcat">Listening · Canciones</span><b>Aprende con canciones</b>
+    <span class="fgo">Escuchar, completar la letra y cantarla</span></span>
+    <span class="farr">${ic("arr")}</span></button>
+  </div>`;
+}
+function lsFilterLv(v){PR.lsLv=v;pListen()}
+function lsFilterTh(v){PR.lsTh=v;pListen()}
+function lsHomeBtn(){PR.l=null;stopAudio();pListen()}
+function lsOpen(id){
+ PR.l={id,step:0,gist:null,dictLine:1,dictRes:null,shadow:0,qn:0,qpicked:null,score:0,feed:"",plays:0};
+ stopAudio();pListen();
+ const w=$("#slbody");if(w)w.scrollIntoView({block:"start",behavior:"smooth"});
+}
+function lsStep(n){PR.l.step=n;PR.l.feed="";stopAudio();pListen()}
+function lsPlay(i,rate,btn){const les=LS_LESSONS.find(x=>x.id===PR.l.id);PR.l.plays++;playA(lsAudio(les,i),rate,btn)}
+function lsPlayAll(rate,btn){
+ const les=LS_LESSONS.find(x=>x.id===PR.l.id);PR.l.plays++;
+ stopAudio();
+ let i=0;
+ const next=()=>{if(i>=les.lines.length){stopAudio();return}
+  startAudio(lsAudio(les,i++),rate,btn,()=>{setTimeout(next,420)})};
+ next();
+}
+function lsGist(j){const les=LS_LESSONS.find(x=>x.id===PR.l.id);PR.l.gist=j;
+ const ok=j===les.gist[4];if(ok)PR.l.score+=10;answerSound(ok);track("skill","listening",ok);pListen()}
+function lsDictCheck(){
+ const L=PR.l,les=LS_LESSONS.find(x=>x.id===L.id),line=les.lines[L.dictLine][0];
+ const val=($("#lsdict")||{}).value||"";
+ if(!val.trim()){toast("Escribe lo que escuchaste, aunque sea la mitad.");return}
+ const target=norm(line).split(" "),got=norm(val).split(" ");
+ const hits=target.filter(w=>got.includes(w)).length;
+ const pct=Math.round(hits/target.length*100);
+ if(pct>=80&&!L.dictRes)L.score+=20;
+ answerSound(pct>=80);track("skill","listening",pct>=80);
+ L.dictRes=`<div class="explain ${pct>=80?"ok":"no"}" style="margin-top:16px"><b>${pct}% correcto.</b> ${pct>=80?"Eso en una llamada real ya funciona.":"Escúchala lento y compara palabra por palabra."}
+  <div style="margin-top:8px;font-size:16px;line-height:1.7">${line.split(" ").map(w=>`<span style="${got.includes(norm(w))?"":"color:var(--red);font-weight:800;text-decoration:underline"}">${esc(w)}</span>`).join(" ")}</div>
+  <div style="font-size:12.5px;opacity:.75;margin-top:6px">En rojo, lo que se te escapó.</div></div>`;
+ pListen();
+ const i=$("#lsdict");if(i)i.value=val;
+}
+function lsShadowDone(){const L=PR.l,les=LS_LESSONS.find(x=>x.id===L.id);
+ L.feed="";L.shadow++;
+ if(L.shadow>=les.lines.length){L.step=4;L.qn=0;L.qpicked=null}
+ stopAudio();pListen()}
+function lsShadowMic(){
+ const L=PR.l,les=LS_LESSONS.find(x=>x.id===L.id),line=les.lines[L.shadow][0];
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const feed=$("#lsfeed");
+ if(!SR){if(feed)feed.textContent="Este navegador no escucha micrófono. Repítela en voz alta tres veces, igual funciona.";return}
+ try{speechSynthesis.cancel()}catch(e){}
+ withMic(()=>{const save=PR.b;PR.b={items:[{ph:line}],phase:"shadow",n:0};
+   bridgeMicStart(line,feed);PR.b=save},()=>{if(feed)feed.textContent="Necesito permiso del micrófono para escucharte."});
+}
+function lsQ(j){const L=PR.l,les=LS_LESSONS.find(x=>x.id===L.id),q=les.qs[L.qn];
+ L.qpicked=j;const ok=j===q[4];if(ok)L.score+=15;answerSound(ok);track("skill","listening",ok);pListen()}
+function lsQNext(){
+ const L=PR.l,les=LS_LESSONS.find(x=>x.id===L.id);
+ L.qn++;L.qpicked=null;
+ if(L.qn>=les.qs.length){
+  L.step=5;
+  const st=lsState(),prev=st[les.id];
+  const box=L.score>=40?Math.min((prev?prev.box:0)+1,SRS_GAPS.length-1):0;
+  st[les.id]={box,due:addDays(SRS_GAPS[box]),score:L.score};
+  S.xp+=20;renderChrome();recordToday();syncProgressSoon();
+  toast("<b>+20 XP</b> Listening completo · repaso "+esc(fmtDay(st[les.id].due)));
+ }
+ pListen();
+}
+function lsNext(){
+ const idx=LS_LESSONS.findIndex(x=>x.id===PR.l.id);
+ lsOpen(LS_LESSONS[(idx+1)%LS_LESSONS.length].id);
+}
+/* Dictado rápido de llamada: el de siempre, con su audio propio. */
+function lsQuick(newOne){
+ if(!PR.ld||newOne)PR.ld={i:Math.floor(Math.random()*LISTEN.length),res:null,plays:0};
+ PR.ld.s=LISTEN[PR.ld.i];
+ const el=$("#slbody")||$("#pr");if(!el)return;
+ el.innerHTML=`<button class="btn btn-ghost sm" data-act="lsHome">${ic("back",15)}Lecciones</button>
+  <h3 style="margin-top:14px">${ic("ear")}Dictado de llamada</h3>
   <p class="hint">Escucha y escribe.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px">
    <button class="btn btn-red" data-act="playListen" data-a0="n:1" data-a1="t:">${ic("play")}Reproducir</button>
    <button class="btn btn-ghost" data-act="playListen" data-a0="n:.72" data-a1="t:">Lento</button>
-   <button class="btn btn-ghost" data-act="pListen" data-a0="b:true">${ic("refresh",16)}Otra frase</button></div>
+   <button class="btn btn-ghost" data-act="lsQuick" data-a0="b:true">${ic("refresh",16)}Otra frase</button></div>
   <input class="light" id="dict" placeholder="Write what you hear…" autocomplete="off" data-keydown="checkDict" data-enter="1">
   <div id="dictres"></div>
-  <button class="btn btn-navy" style="margin-top:16px" data-act="checkDict">Revisar</button></div>
-</div>`;
+  <button class="btn btn-navy" style="margin-top:16px" data-act="checkDict">Revisar</button>`;
 }
 const norm=s=>s.toLowerCase().replace(/[.,!?;:'"’]/g,"").replace(/\s+/g," ").trim();
 function checkDict(){
- const L=PR.l,val=$("#dict").value;
+ const L=PR.ld,val=$("#dict").value;
  if(!val.trim()){toast("Escribe lo que escuchaste, aunque sea la mitad.");return}
  const target=norm(L.s).split(" "),got=norm(val).split(" ");
  const hits=target.filter((w,i)=>got[i]===w||got.includes(w)).length;
  const pct=Math.round(hits/target.length*100);
- if(pct>=80&&!L.res){S.xp+=15;renderChrome()}
+ if(pct>=80&&!L.res){S.xp+=15;renderChrome();syncProgressSoon()}
  L.res=pct;answerSound(pct>=80);track("skill","listening",pct>=80);if(pct<80)track("error","Listening",false);
  $("#dictres").innerHTML=`<div class="explain ${pct>=80?"ok":"no"}" style="margin-top:16px">
   <b>${pct}% correcto</b> en ${L.plays||1} ${L.plays===1?"escucha":"escuchas"}. ${pct===100?"Oído de agente senior.":pct>=80?"Muy bien: eso en una llamada real ya funciona.":"Escúchala lento y compara palabra por palabra."}
   <div class="enhover" style="margin-top:10px;font-size:16px;line-height:1.7">${L.s.split(" ").map((w,i)=>`<span style="${got.includes(norm(w))?"":"color:var(--red);font-weight:800;text-decoration:underline"}">${esc(w)}</span>`).join(" ")}</div>
   <div style="font-size:12.5px;opacity:.75;margin-top:6px">En rojo, lo que se te escapó.</div></div>
-  <button class="btn btn-red sm" data-act="pListen" data-a0="b:true">Siguiente frase ${ic("arr",15)}</button>`;
+  <button class="btn btn-red sm" data-act="lsQuick" data-a0="b:true">Siguiente frase ${ic("arr",15)}</button>`;
 }
 function pGrammar(fresh){
  if(!PR.g||fresh)PR.g={qs:shuffle(GRAMMAR).slice(0,8),n:0,ok:0,picked:null};
@@ -6824,6 +7298,57 @@ const BANK_CAT_UI={
  transporte:["car","Carro, bus, tren, avión y direcciones."],
  escuela:["book","Clases, exámenes, libros y tareas."],
  dinero:["card","Precios, pagos, bancos y compras."]};
+/* Nivel A1 organizado por tipo de palabra, además de por temas:
+   pronombres, verbos, sustantivos, adjetivos, preposiciones,
+   adverbios y preguntas. Cada lista sale de las palabras A1 de
+   verdad del banco, en el orden en que se aprenden. */
+const BANK_GRAM=[
+{id:"pron",name:"Pronombres",art:["people","gente"],d:"Yo, tú, él: quién hace qué.",words:"i you he she it we they me him her us them my your his our their this that".split(" ")},
+{id:"verb",name:"Verbos",art:["walk","caminar"],d:"Las acciones de todos los días.",words:"be have do go come see know get make take say think want look use find give tell work call ask need feel become leave put mean keep begin help talk turn start show hear play run move live happen write sit stand pay meet try let seem bring lose".split(" ")},
+{id:"noun",name:"Sustantivos",art:["house","casa"],d:"Personas, lugares y cosas.",words:"time people way day man thing woman life child world school family student group country problem hand part place case week company system program question work night point home water room mother area money story fact month lot right study book eye job word business issue side kind head house service friend father power hour game line end member law car city community name team minute idea kid body information back parent face others level office door health person art war history party result change morning reason research girl boy moment air teacher force education".split(" ")},
+{id:"adj",name:"Adjetivos",art:["happy","feliz"],d:"Cómo es algo: grande, bueno, nuevo.",words:"good new first last long great little own other old right big high different small large next early young important few public bad same able happy ready easy hot cold".split(" ")},
+{id:"prep",name:"Preposiciones",art:["street","calle"],d:"In, on, at: dónde y cuándo.",words:"in on at to from with for of about under over between behind near before after".split(" ")},
+{id:"adv",name:"Adverbios",art:["clock","reloj"],d:"Cómo, cuándo y con qué frecuencia.",words:"so just now then also very well only really still even back there here always never often sometimes today tomorrow yesterday together almost already soon".split(" ")},
+{id:"quest",name:"Preguntas",art:["question","pregunta"],d:"What, where, when: preguntar sin miedo.",words:"what where when why who how which whose".split(" ")}];
+function bankGramPool(id){
+ const g=BANK_GRAM.find(x=>x.id===id);if(!g)return[];
+ const byEn=new Map(bankPool("A1").map(w=>[w.en.toLowerCase(),w]));
+ return g.words.map(w=>byEn.get(w)).filter(Boolean);
+}
+function bankGramName(id){const g=BANK_GRAM.find(x=>x.id===id);return g?g.name:""}
+function bankSetGram(id){
+ clearTimeout(bankTimer);const F=PR.f;
+ F.gram=id;F.cat="";F.lv="A1";F.mode="learn";F.q="";bankDeck();pFlash();
+ const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"});
+}
+function bankSetCatA1(id){
+ clearTimeout(bankTimer);const F=PR.f;
+ F.cat=id;F.gram="";F.lv="A1";F.mode="learn";F.q="";bankDeck();pFlash();
+ const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"});
+}
+/* Dentro de Nivel A1: primero por tipo de palabra y por temas,
+   claros para aprender, y debajo todas las palabras A1. */
+function bankA1Cats(){
+ const F=PR.f;
+ const gramCards=BANK_GRAM.map(g=>`<button class="lscard" data-act="bankSetGram" data-a0="s:${g.id}" aria-label="Aprender ${esc(g.name)} de nivel A1">${wordArt(g.art[0],g.art[1])}
+   <span class="fmain"><span class="fcat">Nivel A1 · Tipo de palabra</span><b>${esc(g.name)}</b>
+   <span class="fgo">${esc(g.d)} · ${bankGramPool(g.id).length} palabras</span></span>
+   <span class="farr">${ic("arr")}</span></button>`).join("");
+ const themes=["diario","comida","casa","cuerpo","personas","tiempo"].map(id=>BANK_CATS.find(c=>c.id===id)).filter(Boolean)
+  .map(c=>`<button class="vsuggchip" data-act="bankSetCatA1" data-a0="s:${c.id}" aria-label="Aprender ${esc(c.name)} de nivel A1"><span class="sic" style="background:${BANK_CAT_COLOR[c.id]||"var(--navy)"}">${ic((BANK_CAT_UI[c.id]||["cards"])[0])}</span><span><b>${esc(c.name)}</b><small>${bankCatPool(c.id,"A1").length} palabras A1</small></span><span class="sarr">${ic("arr")}</span></button>`).join("");
+ if(F.gram||F.cat){
+  return `<div class="vsugg" style="margin:4px 0 18px"><h3>Seguir en Nivel A1</h3>
+   <div class="vsuggrow">
+    <button class="vsuggchip" data-act="bankSetLevelList" data-a0="s:A1"><span><b>Todo Nivel A1</b><small>Todas las palabras</small></span><span class="sarr">${ic("arr")}</span></button>
+    ${BANK_GRAM.filter(g=>g.id!==F.gram).map(g=>`<button class="vsuggchip" data-act="bankSetGram" data-a0="s:${g.id}"><span><b>${esc(g.name)}</b><small>${bankGramPool(g.id).length} palabras</small></span><span class="sarr">${ic("arr")}</span></button>`).join("")}
+   </div></div>`;
+ }
+ return `<div class="vgroup" style="margin-top:18px">${bankGroupHead("Nivel A1 por tipo de palabra","Pronombres, verbos, sustantivos y demás: elige un tipo y aprende solo eso.")}
+   <div class="lsgrid">${gramCards}</div></div>
+  <div class="vsugg"><h3>Nivel A1 por temas</h3><p>Las mismas palabras A1, agrupadas por tema de la vida real.</p>
+   <div class="vsuggrow">${themes}</div></div>
+  <div class="vgrouphead" style="margin-top:26px"><div><h3>Todas las palabras A1</h3><p>La lista completa, de lo primero a lo último.</p></div></div>`;
+}
 function bankCatCard(c){
  const ui=BANK_CAT_UI[c.id]||["cards",""];
  const n=bankCatPool(c.id,"all").length;
@@ -6872,10 +7397,10 @@ function bankLvLabel(lv){
  if(lv==="C")return "Avanzado · C1 y C2";
  return "Nivel "+lv;
 }
-function bankListName(){const F=PR.f;return F.cat?bankCatName(F.cat):bankLvLabel(F.lv)}
+function bankListName(){const F=PR.f;return F.gram?bankGramName(F.gram)+" · Nivel A1":F.cat?(bankCatName(F.cat)+(F.lv==="A1"?" · Nivel A1":"")):bankLvLabel(F.lv)}
 function bankSetLevelList(lv){
  clearTimeout(bankTimer);const F=PR.f;
- F.lv=lv;F.cat="";F.q="";F.mode="learn";bankDeck();pFlash();
+ F.lv=lv;F.cat="";F.gram="";F.q="";F.mode="learn";bankDeck();pFlash();
  const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"});
 }
 function bankListCard(c){
@@ -6944,7 +7469,7 @@ function bankHiExample(ex,en,es){
 }
 function bankDeck(){
  const F=PR.f;
- let pool=F.cat?bankCatPool(F.cat,F.lv):bankPool(F.lv);
+ let pool=F.gram?bankGramPool(F.gram):F.cat?bankCatPool(F.cat,F.lv):bankPool(F.lv);
  if(F.cat&&pool.length<8)pool=bankCatPool(F.cat,"all");
  /* Todas las palabras de la lista, de lo fácil a lo difícil:
     ordenadas por nivel, de A1 a C2. Se pintan por bloques al
@@ -7017,14 +7542,14 @@ function bankNext(){clearTimeout(bankTimer);const F=PR.f;F.n++;bankResetTurn(F);
 function bankSetMode(m){
  clearTimeout(bankTimer);const F=PR.f;
  if(m==="deck")m="learn";
- if(m==="learn"&&F.cat){F.cat="";bankDeck()}
+ if(m==="learn"&&F.cat){F.cat="";F.gram="";bankDeck()}
  if(m!=="explore")F.q="";
  F.mode=m;pFlash();
  const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"});
 }
 function bankSetCat(id){
  clearTimeout(bankTimer);const F=PR.f;
- F.cat=id;F.lv="all";F.mode="learn";F.q="";bankDeck();pFlash();
+ F.cat=id;F.gram="";F.lv="all";F.mode="learn";F.q="";bankDeck();pFlash();
  const el=$("#bankbody");if(el)el.scrollIntoView({block:"start",behavior:"smooth"});
 }
 function bankSearchSubmit(q){
@@ -7228,6 +7753,7 @@ function bankBody(){
    <div class="learnheadrow"><div class="learnhead"><span class="veyebrow">Aprende primero</span>
     <h2>${esc(bankListName())}</h2></div>
     <div class="learnheadacts">${bankLearnActions()}</div></div>
+   ${F.lv==="A1"?bankA1Cats():""}
    <div class="learngrid" id="learngrid">${F.deck.slice(0,F.shown).map((w,j)=>bankLearnCard(w,j)).join("")}</div>
    ${F.shown<F.deck.length?'<div id="bankmore" class="bankmore" aria-hidden="true"></div>':""}
   </section>`;
@@ -7821,16 +8347,16 @@ function toggleRole(n){RF.roles=RF.roles.includes(n)?RF.roles.filter(x=>x!==n):[
 function toggleConsent(){RF.consent=!RF.consent;vJobsKeep()}
 function ivAns(v){IV.ans=v;wc()}
 function focusTrq(){const i=$("#trq");if(i){i.scrollIntoView({behavior:"smooth",block:"center"});i.focus({preventScroll:true})}}
-function setPracticeTab(t){if(t==="flash"){go("vocab");return}S.tab=t;if(S.view!=="practice")S.view="practice";vPractice()}
+function setPracticeTab(t){if(t==="flash"){go("vocab");return}if(t==="listening"){PR.slMode="listen";t="sl"}else if(t==="conv"){PR.slMode="conv";t="sl"}S.tab=t;if(S.view!=="practice")S.view="practice";vPractice()}
 function convReset(){PR.c=null;pConv()}
-function playListen(rate,btn){PR.l.plays++;playA("https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/audio/listen-"+PR.l.i+".mp3",rate,btn)}
+function playListen(rate,btn){PR.ld.plays++;playA("https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/audio/listen-"+PR.ld.i+".mp3",rate,btn)}
 function grammarNext(){PR.g.n++;PR.g.picked=null;pGrammar()}
 function flipCard(el){el.classList.toggle("flip")}
 function songQRetry(){SQ={i:SQ.i,n:0,ok:0,picked:null};renderSongQ()}
 function songQNext(){SQ.n++;SQ.picked=null;renderSongQ()}
 function copyProgress(){copyText(progressCode())}
 function copyLastDoc(){copyText(window._lastDoc)}
-const ACTS={bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pListen,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
+const ACTS={bankSetGram,bankSetCatA1,slMode,bridgeStart,bridgeSayDone,bridgePick,bridgeNext,bridgeSlow,bridgeDictCheck,bridgeToShadow,bridgeDone,bridgeMic,lsHome:lsHomeBtn,lsOpen,lsStep,lsPlay,lsPlayAll,lsGist,lsDictCheck,lsShadowDone,lsShadowMic,lsQ,lsQNext,lsNext,lsQuick,lsFilterLv,lsFilterTh,bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
 function actArg(v,el,e){const t=v.slice(0,2),r=v.slice(2);
  if(t==="s:")return r;
  if(t==="n:")return Number(r);
