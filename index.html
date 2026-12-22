@@ -1924,19 +1924,19 @@ html,body{overflow-x:hidden}
 <div class="sideback" data-act="closeSide" aria-hidden="true"></div>
 <button class="upbtn" id="upbtn" hidden aria-label="Volver al inicio de esta página" data-act="scrollTopBtn"></button>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/embedded-1.js"></script>
-<script src="assets/embedded-2.js"></script>
-<script src="assets/embedded-3.js"></script>
-<script src="assets/embedded-4.js"></script>
-<script src="assets/embedded-5.js"></script>
-<script src="assets/embedded-6.js"></script>
-<script src="assets/embedded-7.js"></script>
-<script src="assets/embedded-8.js"></script>
-<script src="assets/embedded-9.js"></script>
-<script src="assets/embedded-10.js"></script>
-<script src="assets/embedded-11.js"></script>
-<script src="assets/embedded-12.js"></script>
-<script src="assets/embedded-13.js"></script>
+<script src="assets/embedded-1.js?v=20261222-audio2"></script>
+<script src="assets/embedded-2.js?v=20261222-audio2"></script>
+<script src="assets/embedded-3.js?v=20261222-audio2"></script>
+<script src="assets/embedded-4.js?v=20261222-audio2"></script>
+<script src="assets/embedded-5.js?v=20261222-audio2"></script>
+<script src="assets/embedded-6.js?v=20261222-audio2"></script>
+<script src="assets/embedded-7.js?v=20261222-audio2"></script>
+<script src="assets/embedded-8.js?v=20261222-audio2"></script>
+<script src="assets/embedded-9.js?v=20261222-audio2"></script>
+<script src="assets/embedded-10.js?v=20261222-audio2"></script>
+<script src="assets/embedded-11.js?v=20261222-audio2"></script>
+<script src="assets/embedded-12.js?v=20261222-audio2"></script>
+<script src="assets/embedded-13.js?v=20261222-audio2"></script>
 <script>
 /* ================= datos ================= */
 const CATS={gram:{n:"Gramática",c:"#0a1f44",g:"linear-gradient(140deg,#162f63,#0a1f44 72%)"},voc:{n:"Vocabulario",c:"#0a1f44",g:"linear-gradient(140deg,#162f63,#0a1f44 72%)"},con:{n:"Conversación",c:"#0a1f44",g:"linear-gradient(140deg,#162f63,#0a1f44 72%)"},tra:{n:"Trabajo",c:"#0a1f44",g:"linear-gradient(140deg,#162f63,#0a1f44 72%)"},cul:{n:"Cultura y mundo",c:"#0a1f44",g:"linear-gradient(140deg,#162f63,#0a1f44 72%)"}};
@@ -3561,11 +3561,28 @@ function sylFollowTimer(el,ms){const s=sylStart(el);if(!s)return;
    con la siguiente. Cada palabra trae unos 50 ms de silencio al
    empezar, así que el salto no se come el principio. Si el pack
    no carga, suena la voz del aparato como antes. */
-function playVocabSeg(text,seg,rate,hl,prefix){
+function _embeddedFileForPack(_pack){
+ const m=/^vocab-t12-audio-(\d+)\.mp3$/.exec(_pack);if(m)return "assets/embedded-"+(10+Math.floor(Number(m[1])/2))+".js";
+ const m3=/^vocab-t3-audio-(\d+)\.mp3$/.exec(_pack);if(m3)return "assets/embedded-"+(5+Number(m3[1]))+".js";
+ if(_pack==="vocab-500-audio-0.mp3")return "assets/embedded-1.js";
+ return null}
+function _loadEmbeddedPack(_pack,cb){
+ const src=_embeddedFileForPack(_pack);if(!src){cb(false);return}
+ const sc=document.createElement("script");
+ sc.src=src+"?v=20261222-audio2-retry";
+ sc.onload=()=>{try{Object.assign(EMBEDDED_ASSETS,window.EMBEDDED_ASSETS||{})}catch(e){}cb(!!EMBEDDED_ASSETS[_pack])};
+ sc.onerror=()=>cb(false);
+ document.head.appendChild(sc)}
+function playVocabSeg(text,seg,rate,hl,prefix,_retry){
+ const _pack=(prefix||"vocab-500-audio-")+seg[0]+".mp3";
+ /* Si el pack no llegó (caché viejo o despliegue a medias en Pages),
+    se recarga su archivo embedded antes de caer a la voz genérica. */
+ if(!EMBEDDED_ASSETS[_pack]&&window.EMBEDDED_ASSETS&&window.EMBEDDED_ASSETS[_pack])EMBEDDED_ASSETS[_pack]=window.EMBEDDED_ASSETS[_pack];
+ if(!EMBEDDED_ASSETS[_pack]&&!_retry){_loadEmbeddedPack(_pack,ok=>{if(ok)playVocabSeg(text,seg,rate,hl,prefix,true);else speakDevice(text,rate,hl)});return}
  stopAudio();
  try{speechSynthesis.cancel()}catch(e){}
  const r=rate&&rate<.7?.65:1;
- const _pack=(prefix||"vocab-500-audio-")+seg[0]+".mp3";const a=new Audio(EMBEDDED_ASSETS[_pack]||("assets/"+_pack));
+ const a=new Audio(EMBEDDED_ASSETS[_pack]||("assets/"+_pack));
  _audio=a;a.dataset.src=a.src;a.preload="auto";a.playbackRate=r;
  let done=false;
  const finish=()=>{if(done)return;done=true;if(_audio===a)stopAudio()};
@@ -3580,7 +3597,7 @@ function playVocabSeg(text,seg,rate,hl,prefix){
    requestAnimationFrame(tick)};
   tick();
   setTimeout(finish,(seg[2]/r+1.5)*1000)},{once:true});
- a.onerror=()=>{if(_audio!==a||done)return;done=true;stopAudio();speakDevice(text,rate,hl)};
+ a.onerror=()=>{if(_audio!==a||done)return;done=true;stopAudio();if(!_retry){delete EMBEDDED_ASSETS[_pack];_loadEmbeddedPack(_pack,ok=>{if(ok)playVocabSeg(text,seg,rate,hl,prefix,true);else speakDevice(text,rate,hl)})}else speakDevice(text,rate,hl)};
  playNow(a);
 }
 function speak(text,rate){
