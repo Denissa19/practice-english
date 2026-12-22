@@ -1,6 +1,6 @@
 ---
 name: practice_english_content
-description: Crear y mejorar contenido propio de Practice English (curso 0 a C2, entrevista call center, audios) sin exponer la base de datos privada de Drive.
+description: Crear y mejorar contenido propio de Practice English (curso A1 a C2, entrevista call center, audios) sin exponer la base de datos privada de Drive.
 ---
 
 # Practice English — contenido
@@ -26,4 +26,4 @@ description: Crear y mejorar contenido propio de Practice English (curso 0 a C2,
 - Videos whiteboard más adelante (StrokeVideo/Animaker gratis primero); dejar espacio preparado sin contenido falso.
 - Link público solo se actualiza cuando Denis pide compartir otra vez.
 - GitHub: repo público `practice-english` en Denissa19, pendiente de instalar la app y dar acceso.
-- Carpeta de trabajo desde el 21 dic 2026: Drive `PracticeEnglish.com` https://drive.google.com/drive/folders/1ZJpZl-mZNcxYe-SFakvXjfO3mjkaOcTu — ahí vive el backup (89 carpetas, 341 archivos). Usar esa carpeta desde ahora.
+- Carpeta de trabajo: Drive privado, nunca enlazarlo en la web ni en este repo.
