@@ -92,12 +92,24 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 /* Las opciones viven dentro de su sección, cerradas: solo se ven
    los nombres de sección y al tocar una se abre lo que tiene
    dentro. La flecha gira y la sección donde estás queda marcada. */
-.navgrphead .gchev{margin-left:auto;display:flex;color:#8fa3c9;transition:transform .3s cubic-bezier(.25,.8,.35,1)}
+.navgrphead .gchev{margin-left:auto;display:flex;color:#8fa3c9;transition:transform .42s cubic-bezier(.22,.61,.21,1)}
 .navgrp.open .navgrphead{background:rgba(255,255,255,.07)}
 .navgrp.open .gchev{transform:rotate(180deg)}
 .navgrphead.has{color:#fff}
 .navgrphead.has .gdot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
-.navgrp .gsubin{animation:focus .25s cubic-bezier(.25,.8,.35,1) both;transform-origin:50% 0}
+/* Subcategorías: se despliegan como acordeón suave (la altura
+   crece y los botones entran escalonados), sin el salto brusco de
+   aparecer de golpe empujando lo de abajo. Al cerrar, igual de
+   suave. toggleNavGrp cambia las clases en el sitio, sin
+   re-dibujar el menú, para que la transición se vea. */
+.gsubwrap{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .42s cubic-bezier(.22,.61,.21,1),opacity .3s ease,visibility 0s linear .42s}
+.gsubwrap.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .42s cubic-bezier(.22,.61,.21,1),opacity .34s ease .04s,visibility 0s}
+.navgrp .gsubin{overflow:hidden;min-height:0}
+.navgrp .gsubin .navbtn{opacity:0;transform:translateY(-6px);transition:opacity .3s ease var(--gd,0s),transform .38s cubic-bezier(.22,.61,.21,1) var(--gd,0s),background .22s ease,color .22s ease}
+.gsubwrap.open .gsubin .navbtn{opacity:1;transform:none}
+.gsubwrap.open .gsubin .navbtn:nth-child(2){--gd:.04s}
+.gsubwrap.open .gsubin .navbtn:nth-child(3){--gd:.08s}
+.gsubwrap.open .gsubin .navbtn:nth-child(4){--gd:.12s}
 .navbtn:hover{background:rgba(255,255,255,.07);color:#fff}
 .navbtn.on{background:#fff;color:var(--navy);box-shadow:0 8px 20px rgba(0,0,0,.25)}.navbtn.on .ic{color:var(--red)}
 /* Iconos del menú lateral: contorno blanco, sin relleno */
@@ -3830,9 +3842,9 @@ function applyLang(root){if(_langBusy)return;_langBusy=true;
 const _langObs=new MutationObserver(()=>{if(!_langBusy)applyLang()});
 _langObs.observe(document.body,{childList:true,subtree:true});
 
-/* Panel con secciones al mismo nivel: Inicio, Aprender, Traductor,
-   Call center y Ajustes. Traductor va debajo de Aprender y es
-   sección propia del menú
+/* Panel con secciones al mismo nivel: Inicio, Aprender, Call
+   center, Traductor y Ajustes. Traductor va encima de Ajustes y
+   es sección propia del menú
    lateral: un toque y se abre su página, no vive escondido dentro
    de Aprender ni como buscador suelto en el panel. El vocabulario
    (las tarjetas de palabras) va en Aprender, con su propio botón;
@@ -3872,7 +3884,17 @@ let NAVOPEN=null,SIDEOPEN=false;
 function navGrpOpen(i){const has=NAVGRPS[i][2].some(n=>navActive(n[0],n[3]))
   ||(i===0&&["course","lesson","hard","learn","vocab","practice","songs"].includes(S.view));
  return NAVOPEN===null?has:NAVOPEN===i}
-function toggleNavGrp(i){NAVOPEN=navGrpOpen(i)?-1:i;renderChrome()}
+function toggleNavGrp(i){NAVOPEN=navGrpOpen(i)?-1:i;
+ const grps=document.querySelectorAll(".navgrp");
+ if(!grps.length){renderChrome();return}
+ grps.forEach((el,idx)=>{const open=NAVOPEN===idx;
+  el.classList.toggle("open",open);
+  const w=el.querySelector(".gsubwrap");if(w)w.classList.toggle("open",open);
+  const h=el.querySelector(".navgrphead");
+  if(h){h.setAttribute("aria-expanded",open);
+   const dot=h.querySelector(".gdot");
+   if(!open&&h.classList.contains("has")&&!dot){const d=document.createElement("span");d.className="gdot";h.insertBefore(d,h.querySelector(".gchev"))}
+   if(open&&dot)dot.remove()}})}
 let SIDETIMER=null;
 function setSide(open){const was=SIDEOPEN;SIDEOPEN=open;clearTimeout(SIDETIMER);
  if(open){document.body.classList.remove("sideclosing");document.body.classList.add("sideopen")}
@@ -3896,15 +3918,15 @@ function secTabs(sec,active){const s=SECTABS[sec];
 function renderChrome(){
  const grp=i=>{const g=NAVGRPS[i],open=navGrpOpen(i),has=g[2].some(n=>navActive(n[0],n[3]));return `<div class="navgrp ${open?"open":""}">
   <button class="navgrphead ${has?"has":""}" aria-expanded="${open}" data-act="toggleNavGrp" data-a0="n:${i}">${ic(g[1])}${g[0]}${has&&!open?'<span class="gdot"></span>':""}<span class="gchev">${ic("chev",17)}</span></button>
-  ${open?`<div class="gsubin">${g[2].map(n=>`<button class="navbtn ${navActive(n[0],n[3])?"on":""}" data-act="navGo" data-a0="s:${n[0]}" ${n[3]?`data-a1="s:${n[3]}"`:""}>${ic(n[2])}${n[1]}</button>`).join("")}</div>`:""}
+  <div class="gsubwrap ${open?"open":""}"><div class="gsubin">${g[2].map(n=>`<button class="navbtn ${navActive(n[0],n[3])?"on":""}" data-act="navGo" data-a0="s:${n[0]}" ${n[3]?`data-a1="s:${n[3]}"`:""}>${ic(n[2])}${n[1]}</button>`).join("")}</div></div>
  </div>`};
  const sideEl=$("#side"),sideTop=sideEl?sideEl.scrollTop:0;
  sideEl.innerHTML=`<button class="sideclose" data-act="closeSide" aria-label="Cerrar menú">${ic("x",20)}</button><button class="logo" data-act="navGo" data-a0="s:home" aria-label="Practice English, volver a Inicio" title="Volver a Inicio">Practice<b>English</b></button>
  
  <button class="navbtn ${S.view==="home"?"on":""}" style="margin-top:12px" data-act="navGo" data-a0="s:home">${ic("home")}Inicio</button>
- ${grp(0)}
+ ${grp(0)}${grp(1)}
  <button class="navgrphead navsec ${S.view==="translator"?"on":""}" data-act="navGo" data-a0="s:translator">${ic("az")}Traductor<span class="gchev">${ic("arr",17)}</span></button>
- ${grp(1)}${grp(2)}
+ ${grp(2)}
  <div class="sidefoot" style="margin-top:auto"><div class="t">Tu sesión</div><div class="xprow"><b>${S.xp}</b><span>XP ganados</span></div>
  <div class="xpbar"><i style="width:${Math.min(100,S.xp/3)}%"></i></div>${langBtn()}
 </div>`;
