@@ -484,7 +484,7 @@ textarea.light:focus,input.light:focus{outline:none;border-color:var(--navy)}
 .step .n{font-family:var(--disp);font-size:38px;font-weight:800;color:#e3e9f5;line-height:1}
 .step h3{font-size:17px;margin:10px 0 7px}
 .step p{font-size:13.5px;color:var(--mut);line-height:1.55}
-footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:#9ca3af;opacity:.65;font-size:13px;display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;line-height:1.6;transition:opacity .25s}
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:#9ca3af;opacity:.55;font-size:11px;display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;line-height:1.45;transition:opacity .25s}
 footer:hover,footer:focus-within{opacity:1}
 footer a{font-weight:700;color:#9ca3af}
 .mobtop,.menubtn,.sideclose,.sideback{display:none}
@@ -4482,11 +4482,11 @@ function renderExam(){const l=EX.l;
   <div class="panel" style="padding:clamp(22px,4vw,36px)">
    <p style="font-family:var(--disp);font-size:clamp(21px,3.4vw,30px);font-weight:700;line-height:1.35;margin-bottom:24px">${esc(q[0]).replace("___",'<span style="color:var(--red);border-bottom:3px solid var(--amber);padding:0 6px">___</span>')}</p>
    ${q[1].map((o,j)=>`<button class="qopt ${EX.picked!==null?(j===q[2]?"ok":EX.picked===j?"no":""):""}" ${EX.picked!==null?"disabled":""} data-act="pickExam" data-a0="n:${j}"><span class="L">${"ABCD"[j]}</span>${esc(capFirst(o))}</button>`).join("")}
-   ${EX.picked!==null?`<div class="explain ${EX.picked===q[2]?"ok":"no"}">${esc(q[3])}</div>
-   <button class="btn btn-red" data-act="examNext">${EX.n+1>=l.exam.length?"Ver resultado":"Siguiente"} ${ic("arr",16)}</button>`:""}
+   ${EX.picked!==null?`<div class="explain ${EX.picked===q[2]?"ok":"no"}">${esc(q[3])}</div>`:""}
   </div></div>`}
-function pickExam(j){const q=EX.l.exam[EX.n];EX.picked=j;EX.ok[EX.n]=j===q[2];answerSound(EX.ok[EX.n]);
- if(j!==q[2])track("error","Nivel "+EX.l.n,false);renderExam()}
+function pickExam(j){if(EX.picked!==null)return;const q=EX.l.exam[EX.n],n=EX.n;EX.picked=j;EX.ok[EX.n]=j===q[2];answerSound(EX.ok[EX.n]);
+ if(j!==q[2])track("error","Nivel "+EX.l.n,false);renderExam();
+ clearTimeout(EX._auto);EX._auto=setTimeout(()=>{if(EX&&EX.n===n&&EX.picked!==null)examNext()},EX.ok[n]?1800:3000)}
 
 /* ================= los conceptos, antes de practicar =================
    Ninguna lección empieza con una regla suelta. Primero se explica qué
@@ -8906,7 +8906,7 @@ let _upT;addEventListener("scroll",()=>{const b=$("#upbtn");
    e: el evento), y este oyente llama la función de verdad. */
 function scrollTopBtn(){window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 function goLessonTopic(i){S.ctx=null;go("lesson",i)}
-function examNext(){EX.n++;EX.picked=null;renderExam()}
+function examNext(){clearTimeout(EX._auto);EX.n++;EX.picked=null;renderExam()}
 function learnSearch(v){S.q=v;vLearnList()}
 function setCat(k){S.cat=k;vLearn()}
 function goLearnCat(k){S.cat=k;go("learn")}
