@@ -1146,16 +1146,11 @@ html[data-theme="dark"] .slroute .on{background:var(--red);color:#fff}
 .nextgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
 @media(max-width:900px){.nextgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.nextgrid{grid-template-columns:1fr}}
-.todayband{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:clamp(20px,3vw,30px)}
-.todayhead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.todayhead h2{margin-top:7px;max-width:560px}
-.todaygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
 .todaycard{border:1.5px solid var(--line);border-radius:19px;padding:18px;text-align:left;background:#ffffff;transition:.22s cubic-bezier(.25,.8,.35,1);display:flex;flex-direction:column;width:100%}
 .todaycard:hover{border-color:var(--navy)}
 .todaycard b{font-size:15.5px;font-family:var(--disp)}
 .todaycard>span:not(.sic):not(.go){font-size:13.5px;color:var(--mut);line-height:1.55;margin-top:6px;flex:1}
 .todaycard .go{display:inline-flex;gap:7px;align-items:center;font-size:12.5px;font-weight:800;color:var(--red2);margin-top:14px}
-@media(max-width:840px){.todaygrid{grid-template-columns:1fr}}
 /* Menos lectura: una idea por pantalla, el detalle solo si tocas. */
 .sechead{margin:30px 0 14px}
 .path h3{margin-bottom:22px}.skill{padding:20px 14px}.skill b{font-size:15.5px}
@@ -1380,7 +1375,7 @@ html[data-theme="dark"] .vsearch input{color:var(--ink)}
 html[data-theme="dark"]{color-scheme:dark;--ink:#f3f4f6;--mut:#a9bad8;--bg:#060e20;--line:#263a66;--teal:#c9d6f2;--shadow:0 10px 30px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35)}
 html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
 html[data-theme="dark"] .side{background:linear-gradient(180deg,#0a1c3f,#040b1c 70%)}
-html[data-theme="dark"] .path.b,html[data-theme="dark"] .skill,html[data-theme="dark"] .topic,html[data-theme="dark"] .panel,html[data-theme="dark"] .convband,html[data-theme="dark"] .bubble,html[data-theme="dark"] .scen,html[data-theme="dark"] .file,html[data-theme="dark"] .qopt,html[data-theme="dark"] .fb .m,html[data-theme="dark"] .vocabband,html[data-theme="dark"] .pickcard,html[data-theme="dark"] .bankpanel,html[data-theme="dark"] .empty,html[data-theme="dark"] .dayband,html[data-theme="dark"] .step,html[data-theme="dark"] .routestrip,html[data-theme="dark"] .rhythm>div,html[data-theme="dark"] .unitlist,html[data-theme="dark"] .freeband,html[data-theme="dark"] .coachband,html[data-theme="dark"] .hardcard,html[data-theme="dark"] .stepcard,html[data-theme="dark"] .metric,html[data-theme="dark"] .lawcard,html[data-theme="dark"] .paycard,html[data-theme="dark"] .songcard,html[data-theme="dark"] .songpager,html[data-theme="dark"] .lstep,html[data-theme="dark"] .pathcard,html[data-theme="dark"] .featcard,html[data-theme="dark"] .todayband,html[data-theme="dark"] .trcard,html[data-theme="dark"] .trtool,html[data-theme="dark"] .trsugg,html[data-theme="dark"] .videomini,html[data-theme="dark"] .agenttabs button,html[data-theme="dark"] .sectabs button,html[data-theme="dark"] .fbtn,html[data-theme="dark"] .btn-ghost,html[data-theme="dark"] .trsearch,html[data-theme="dark"] .trchips button,html[data-theme="dark"] .trtry button,html[data-theme="dark"] .wordbank button,html[data-theme="dark"] .pair,html[data-theme="dark"] .tile,html[data-theme="dark"] .beopt,html[data-theme="dark"] .partnav button,html[data-theme="dark"] .cflow>span,html[data-theme="dark"] .pdots,html[data-theme="dark"] .mobxp,html[data-theme="dark"] .wotd,html[data-theme="dark"] .wotd-home,html[data-theme="dark"] .search input{background:#0e1d3d;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .path.b,html[data-theme="dark"] .skill,html[data-theme="dark"] .topic,html[data-theme="dark"] .panel,html[data-theme="dark"] .convband,html[data-theme="dark"] .bubble,html[data-theme="dark"] .scen,html[data-theme="dark"] .file,html[data-theme="dark"] .qopt,html[data-theme="dark"] .fb .m,html[data-theme="dark"] .vocabband,html[data-theme="dark"] .pickcard,html[data-theme="dark"] .bankpanel,html[data-theme="dark"] .empty,html[data-theme="dark"] .dayband,html[data-theme="dark"] .step,html[data-theme="dark"] .routestrip,html[data-theme="dark"] .rhythm>div,html[data-theme="dark"] .unitlist,html[data-theme="dark"] .freeband,html[data-theme="dark"] .coachband,html[data-theme="dark"] .hardcard,html[data-theme="dark"] .stepcard,html[data-theme="dark"] .metric,html[data-theme="dark"] .lawcard,html[data-theme="dark"] .paycard,html[data-theme="dark"] .songcard,html[data-theme="dark"] .songpager,html[data-theme="dark"] .lstep,html[data-theme="dark"] .pathcard,html[data-theme="dark"] .featcard,html[data-theme="dark"] .trcard,html[data-theme="dark"] .trtool,html[data-theme="dark"] .trsugg,html[data-theme="dark"] .videomini,html[data-theme="dark"] .agenttabs button,html[data-theme="dark"] .sectabs button,html[data-theme="dark"] .fbtn,html[data-theme="dark"] .btn-ghost,html[data-theme="dark"] .trsearch,html[data-theme="dark"] .trchips button,html[data-theme="dark"] .trtry button,html[data-theme="dark"] .wordbank button,html[data-theme="dark"] .pair,html[data-theme="dark"] .tile,html[data-theme="dark"] .beopt,html[data-theme="dark"] .partnav button,html[data-theme="dark"] .cflow>span,html[data-theme="dark"] .pdots,html[data-theme="dark"] .mobxp,html[data-theme="dark"] .wotd,html[data-theme="dark"] .wotd-home,html[data-theme="dark"] .search input{background:#0e1d3d;border-color:var(--line);color:var(--ink)}
 html[data-theme="dark"] .phrase,html[data-theme="dark"] .todaycard,html[data-theme="dark"] .guide,html[data-theme="dark"] .consent,html[data-theme="dark"] .bemap,html[data-theme="dark"] .becell,html[data-theme="dark"] .placed,html[data-theme="dark"] .trrel button,html[data-theme="dark"] .homeq input,html[data-theme="dark"] textarea.light,html[data-theme="dark"] input.light,html[data-theme="dark"] select.light,html[data-theme="dark"] .lwrite input,html[data-theme="dark"] .convprev div,html[data-theme="dark"] .model,html[data-theme="dark"] .kv div,html[data-theme="dark"] .cex,html[data-theme="dark"] .lex,html[data-theme="dark"] .teachbox,html[data-theme="dark"] .stepbox,html[data-theme="dark"] .sumlist>div,html[data-theme="dark"] .calcres>div,html[data-theme="dark"] .metric .mform,html[data-theme="dark"] .trmean div,html[data-theme="dark"] .trwordby div,html[data-theme="dark"] .trwordby button,html[data-theme="dark"] .lstats>div,html[data-theme="dark"] details.why,html[data-theme="dark"] .seg,html[data-theme="dark"] .lyr,html[data-theme="dark"] .hfrow,html[data-theme="dark"] .blank,html[data-theme="dark"] .vf.front{background:#12244a;border-color:var(--line);color:var(--ink)}
 html[data-theme="dark"] .lv,html[data-theme="dark"] .ub,html[data-theme="dark"] .rnum,html[data-theme="dark"] .lkind,html[data-theme="dark"] .stepcard .st .pill,html[data-theme="dark"] .lawcard .src,html[data-theme="dark"] .dayband .dnum,html[data-theme="dark"] .convopt .say,html[data-theme="dark"] .qopt .L,html[data-theme="dark"] .cflow>span b,html[data-theme="dark"] .pdots button b,html[data-theme="dark"] .bsay,html[data-theme="dark"] .uvid .uvplay,html[data-theme="dark"] .videomini .uvplay,html[data-theme="dark"] .unum{background:#1a3160;color:#dbe7ff;border-color:#35549c}
 html[data-theme="dark"] .wotd .wtx b,html[data-theme="dark"] .convhead b,html[data-theme="dark"] .scen b,html[data-theme="dark"] .pickcard b,html[data-theme="dark"] .bubble .en,html[data-theme="dark"] .convopt .pick,html[data-theme="dark"] .pathcard b,html[data-theme="dark"] .featcard b,html[data-theme="dark"] .trwordby b,html[data-theme="dark"] .script b.t,html[data-theme="dark"] .rnode b,html[data-theme="dark"] .trmain .en,html[data-theme="dark"] .trmean b,html[data-theme="dark"] .trex .en,html[data-theme="dark"] .trlearn h2,html[data-theme="dark"] .trtool b,html[data-theme="dark"] .trsugg b,html[data-theme="dark"] .interest b,html[data-theme="dark"] footer,html[data-theme="dark"] footer a{color:#9ca3af}
@@ -4114,8 +4109,6 @@ function vHome(){
 
  ${wordDayBand()}
 
- ${todayPlanHtml()}
-
  <div class="dayband"><div class="dnum">FRASE<br>DEL DÍA</div>
   <div><b class="en">“${day[0]}”</b><span class="es">${day[1]}</span></div>
   <button class="btn btn-navy sm" data-act="playA" data-a0="s:https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/audio/daily-${di}.mp3" data-a1="n:1" data-a2="t:">${ic("vol")}Escuchar</button></div>
@@ -5299,33 +5292,6 @@ function vReview(){
   startPlayer(steps,null);
  }
 }
-/* El plan de hoy: repasar lo que vence, una lección corta y hablar.
-   Diez minutos diarios le ganan a dos horas el domingo. */
-function todayPlanHtml(){
- const due=srsDue(),nxt=UNITS.find(u=>!S.done.has(u.uid)),hoy=(S.ai.daily||{})[dayKey()]||0,r=streak();
- return `<section class="todayband">
-  <div class="todayhead"><div><span class="eyebrow" style="margin:0">Hoy · 10 minutos</span>
-   <h2 class="sec">Practica hoy!</h2></div>
-   <span class="pscore" style="font-size:14px;padding:9px 16px">${ic("zap")}${r?r+(r===1?" día de racha":" días de racha"):"Sin racha todavía"} · ${hoy} ejercicios hoy</span></div>
-  <div class="todaygrid">
-   ${srsCount()?`<button class="todaycard" data-act="go" data-a0="s:review"><span class="sic" style="background:var(--navy)">${ic("refresh")}</span>
-    <b>1 · Repasa</b><span>${due.length?due.length+(due.length===1?" tarjeta":" tarjetas"):"Nada vence hoy"}</span>
-    <span class="go">${due.length?"Repasar ahora":"Ver mi memoria"} ${ic("arr",14)}</span></button>`
-   :!S.level?`<button class="todaycard" data-act="go" data-a0="s:level"><span class="sic" style="background:var(--navy)">${ic("target")}</span>
-    <b>1 · Tu nivel</b><span>Examen corto de 5 minutos</span>
-    <span class="go">Empezar ${ic("arr",14)}</span></button>`
-   :`<button class="todaycard" data-act="goPractice" data-a0="s:listening"><span class="sic" style="background:var(--navy)">${ic("ear")}</span>
-    <b>1 · Escucha</b><span>Dictado con voz real</span>
-    <span class="go">Empezar ${ic("arr",14)}</span></button>`}
-   <button class="todaycard" data-actstr="${nxt?`openUnit('${nxt.uid}')`:"go('course')"}"><span class="sic" style="background:var(--red)">${ic("trend")}</span>
-    <b>2 · Una lección</b><span>${nxt?esc(nxt.es):"Curso completo"}</span>
-    <span class="go">Empezar ${ic("arr",14)}</span></button>
-   <button class="todaycard" data-act="goBankDeck"><span class="sic" style="background:var(--navy)">${ic("cards")}</span>
-    <b>3 · Palabras</b><span>Aprende palabras con imagen y audio</span>
-    <span class="go">Aprender ${ic("arr",14)}</span></button>
-  </div></section>`;
-}
-
 /* La ruta de una lección del curso. Nada de muros de texto: la idea,
    su ejercicio, las palabras, las parejas, la regla, su pregunta, y
    al final oído, manos y boca con las frases de verdad. */
