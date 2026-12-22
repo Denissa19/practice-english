@@ -1834,7 +1834,9 @@ html[data-theme="dark"] .learncard .wes,html[data-theme="dark"] .bankgrid .wordc
 @media(max-width:760px){.listgrid4{grid-template-columns:1fr}}
 .learnacts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 18px}
 .bankmore{height:1px}
-.learngrid .wordcard,.bankgrid .wordcard{content-visibility:auto;contain-intrinsic-size:auto 210px}
+.learngrid .wordcard,.bankgrid .wordcard{content-visibility:auto;contain-intrinsic-size:auto 210px;contain:layout style}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.navbtn:active,.listcard:active,.lvlistcard:active{transform:scale(.985)}
 
 /* ===== Ajustes pedidos por Denis (22 dic) =====
    Sin levante al pasar el cursor: las tarjetas se quedan quietas y
@@ -4023,7 +4025,18 @@ function featuredBand(){
 
 let timers=[];
 function go(v,arg){timers.forEach(clearInterval);timers=[];try{speechSynthesis.cancel()}catch(e){} stopAudio();stopRec();
- S.view=v;if(v==="practice"&&arg)S.tab=arg;NAVOPEN=null;try{history.replaceState(null,"",v==="talent"?"#talentos":v==="terms"?"#terminos":location.pathname+location.search)}catch(e){} renderChrome();({home:vHome,course:()=>vCourse(arg),jobs:vJobs,coach:vCoach,interview:vInterview,pcskills:vPcSkills,learn:vLearn,hard:()=>vHard(arg),songs:()=>vSongs(arg),lesson:()=>vLesson(arg),review:vReview,agents:()=>vAgents(arg),talent:vTalent,terms:vTerms,practice:()=>{if(arg)S.tab=arg;vPractice()},translator:()=>vTranslator(arg),vocab:()=>{S.tab="flash";vPractice()},level:vLevel,settings:()=>vSettings(arg),studio:()=>vStudio(arg)}[v]||vHome)();
+ const _prev=S.view;
+ S.view=v;if(v==="practice"&&arg)S.tab=arg;NAVOPEN=null;try{history.replaceState(null,"",v==="talent"?"#talentos":v==="terms"?"#terminos":location.pathname+location.search)}catch(e){} renderChrome();
+ /* Vocabulario es la vista más pesada: primero se pinta el botón
+    activo y un esqueleto ligero, y el contenido se arma en el
+    siguiente frame. El toque se siente instantáneo. */
+ if(v==="vocab"&&_prev!=="vocab"){
+  const app=$("#app");
+  if(app)app.innerHTML='<div class="view"><div class="vlearn"><div class="vhead"><div><span class="veyebrow">Vocabulario</span><h2>Vocabulario en inglés</h2><p>Cargando tus listas…</p></div></div></div></div>';
+  window.scrollTo({top:0,behavior:"instant"});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(S.view!=="vocab")return;S.tab="flash";vPractice()}));
+  return;
+ }({home:vHome,course:()=>vCourse(arg),jobs:vJobs,coach:vCoach,interview:vInterview,pcskills:vPcSkills,learn:vLearn,hard:()=>vHard(arg),songs:()=>vSongs(arg),lesson:()=>vLesson(arg),review:vReview,agents:()=>vAgents(arg),talent:vTalent,terms:vTerms,practice:()=>{if(arg)S.tab=arg;vPractice()},translator:()=>vTranslator(arg),vocab:()=>{S.tab="flash";vPractice()},level:vLevel,settings:()=>vSettings(arg),studio:()=>vStudio(arg)}[v]||vHome)();
  window.scrollTo({top:0,behavior:"instant"})}
 function goPractice(t){if(t==="listening"){PR.slMode="listen";t="sl"}else if(t==="conv"){PR.slMode="conv";t="sl"}S.tab=t;go("practice")}
 /* Secciones por páginas: se avanza con Anterior/Siguiente o tocando
@@ -7713,7 +7726,7 @@ function pFlash(fresh){
    significado queda solo como comprobación opcional, con la carta
    celeste pastel «?» que se voltea revelando la foto. Escribir,
    escuchar y aparear viven en Práctica. */
-const BANK_CHUNK=72;
+const BANK_CHUNK=35;
 let bankObs=null;
 function bankObsOff(){if(bankObs){bankObs.disconnect();bankObs=null}}
 /* Carga automática al bajar: append() agrega el siguiente bloque y
@@ -7724,13 +7737,13 @@ function bankArmMore(append){
  bankObs=new IntersectionObserver(es=>{
   if(!es.some(e=>e.isIntersecting))return;
   let g=0;
-  while(g++<30){
+  while(g++<2){
    const el=$("#bankmore");
    if(!el){bankObsOff();break}
-   if(el.getBoundingClientRect().top>innerHeight+900)break;
+   if(el.getBoundingClientRect().top>innerHeight+500)break;
    if(!append()){bankObsOff();break}
   }
- },{rootMargin:"900px"});
+ },{rootMargin:"500px"});
  bankObs.observe(s);
 }
 const BANK_KINDS={pick:["cards","Elige el significado"],write:["pen","Escribe la traducción"],listen:["ear","Escucha y escribe"],match:["refresh","Aparea las palabras"]};
@@ -7868,7 +7881,7 @@ function bankA1Cats(){
    <span class="fgo">${esc(g.d)} · ${bankGramPool(g.id).length} palabras</span></span>
    <span class="farr">${ic("arr")}</span></button>`).join("");
  const themes=["diario","comida","casa","cuerpo","personas","tiempo"].map(id=>BANK_CATS.find(c=>c.id===id)).filter(Boolean)
-  .map(c=>`<button class="vsuggchip" data-act="bankSetCatA1" data-a0="s:${c.id}" aria-label="Aprender ${esc(c.name)} de nivel A1"><span class="sic" style="background:${BANK_CAT_COLOR[c.id]||"var(--navy)"}">${ic((BANK_CAT_UI[c.id]||["cards"])[0])}</span><span><b>${esc(c.name)}</b><small>${bankCatPool(c.id,"A1").length} palabras A1</small></span><span class="sarr">${ic("arr")}</span></button>`).join("");
+  .map(c=>`<button class="vsuggchip" data-act="bankSetCatA1" data-a0="s:${c.id}" aria-label="Aprender ${esc(c.name)} de nivel A1"><span class="sic" style="background:${BANK_CAT_COLOR[c.id]||"var(--navy)"}">${ic((BANK_CAT_UI[c.id]||["cards"])[0])}</span><span><b>${esc(c.name)}</b><small>${bankCatCount(c.id,"A1")} palabras A1</small></span><span class="sarr">${ic("arr")}</span></button>`).join("");
  if(F.gram||F.cat){
   return `<div class="vsugg" style="margin:4px 0 18px"><h3>Seguir en Nivel A1</h3>
    <div class="vsuggrow">
@@ -7884,7 +7897,7 @@ function bankA1Cats(){
 }
 function bankCatCard(c){
  const ui=BANK_CAT_UI[c.id]||["cards",""];
- const n=bankCatPool(c.id,"all").length;
+ const n=bankCatCount(c.id);
  return `<button class="trtool catcard ${PR.f.cat===c.id?"on":""}" data-act="bankSetCat" data-a0="s:${c.id}" aria-label="Aprender ${esc(c.name)}"><span class="catcover">${wordArt(c.art[0],c.art[1])}</span><span><b>${esc(c.name)}</b><span class="d">${ui[1]}</span><span class="ccount">${bankCount(n)}</span></span></button>`;
 }
 function bankSearchBar(){
@@ -7902,7 +7915,7 @@ function bankSuggestions(){
  return `<div class="vsugg"><h3>Sugerencias para empezar</h3><p>Temas que se usan todos los días. Toca uno y aprende solo eso, palabra por palabra.</p>
   <div class="vsuggrow">${BANK_SUGG.map(([id,why])=>{
    const c=BANK_CATS.find(x=>x.id===id),ui=BANK_CAT_UI[id]||["cards",""];
-   return `<button class="vsuggchip" data-act="bankSetCat" data-a0="s:${id}" aria-label="Sugerencia: aprender ${esc(c.name)}"><span class="sic" style="background:${BANK_CAT_COLOR[id]||"var(--navy)"}">${ic(ui[0])}</span><span><b>${esc(c.name)}</b><small>${why} · ${bankCount(bankCatPool(id,"all").length)}</small></span><span class="sarr">${ic("arr")}</span></button>`;
+   return `<button class="vsuggchip" data-act="bankSetCat" data-a0="s:${id}" aria-label="Sugerencia: aprender ${esc(c.name)}"><span class="sic" style="background:${BANK_CAT_COLOR[id]||"var(--navy)"}">${ic(ui[0])}</span><span><b>${esc(c.name)}</b><small>${why} · ${bankCount(bankCatCount(id))}</small></span><span class="sarr">${ic("arr")}</span></button>`;
   }).join("")}</div></div>`;
 }
 const _bankCatCache=new Map();
@@ -7915,7 +7928,18 @@ function bankWordCats(w){
  const ids=BANK_CATS.filter(c=>!(c.not&&c.not.includes(bankCatNorm(w.en)))&&(bankSeedHit(enT,c.en)||bankSeedHit(esT,c.es))).map(c=>c.id);
  _bankCatCache.set(key,ids);return ids;
 }
-function bankCatPool(catId,lv){return bankPool(lv).filter(w=>bankWordCats(w).includes(catId))}
+const _bankCatPoolCache=new Map();let _bankCatCounts=null;
+function bankCatPool(catId,lv){const k=catId+"|"+lv;
+ if(_bankCatPoolCache.has(k))return _bankCatPoolCache.get(k);
+ const pool=bankPool(lv).filter(w=>bankWordCats(w).includes(catId));
+ _bankCatPoolCache.set(k,pool);return pool}
+/* Conteo de todas las categorías en UNA pasada sobre las palabras
+   (antes cada tarjeta re-filtraba las 10.121 palabras). */
+function bankCatCount(catId,lv){
+ if(lv&&lv!=="all")return bankCatPool(catId,lv).length;
+ if(!_bankCatCounts){_bankCatCounts={};
+  bankWords().forEach(w=>bankWordCats(w).forEach(id=>{_bankCatCounts[id]=(_bankCatCounts[id]||0)+1}))}
+ return _bankCatCounts[catId]||0}
 function bankCatName(catId){const c=BANK_CATS.find(x=>x.id===catId);return c?c.name:""}
 function bankCount(n){return n>=100?masDe(n)+" palabras":n>=20?"Más de "+Math.floor(n/10)*10+" palabras":"Palabras para aprender"}
 
@@ -7938,7 +7962,7 @@ function bankSetLevelList(lv){
 }
 function bankListCard(c){
  const ui=BANK_CAT_UI[c.id]||["cards",""];
- return `<button class="listcard" data-act="bankSetCat" data-a0="s:${c.id}" aria-label="Aprender la lista ${esc(c.name)}"><span class="listcover">${wordArt(c.art[0],c.art[1])}</span><span class="ltx"><b>${esc(c.name)}</b><span class="d">${ui[1]}</span><span class="ccount">${bankCount(bankCatPool(c.id,"all").length)}</span></span><span class="larr">${ic("arr")}</span></button>`;
+ return `<button class="listcard" data-act="bankSetCat" data-a0="s:${c.id}" aria-label="Aprender la lista ${esc(c.name)}"><span class="listcover">${wordArt(c.art[0],c.art[1])}</span><span class="ltx"><b>${esc(c.name)}</b><span class="d">${ui[1]}</span><span class="ccount">${bankCount(bankCatCount(c.id))}</span></span><span class="larr">${ic("arr")}</span></button>`;
 }
 function bankGroupHead(title,desc){
  return `<div class="vgrouphead"><div><h3>${title}</h3><p>${desc}</p></div></div>`;
@@ -9184,9 +9208,9 @@ function whovText(root){
   nodes.forEach(n=>whovWrapText(n,quotedOnly));
  });
 }
-function whovScan(){
+function whovScan(scope){
  if(_whovScanning){_whovQueued=true;return}
- const root=$("#app");
+ const root=scope&&scope.querySelectorAll?scope:$("#app");
  if(!root)return;
  _whovScanning=true;
  try{
@@ -9294,12 +9318,22 @@ addEventListener("scroll",()=>whovHide(true),{passive:true});
 addEventListener("resize",()=>whovHide(true));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")whovHide(true)});
 let _whovRaf=0;
-const _whovObs=new MutationObserver(()=>{
+const _whovObs=new MutationObserver(muts=>{
  if(_whovScanning||_whovRaf)return;
- _whovRaf=requestAnimationFrame(()=>{_whovRaf=0;whovScan()});
+ const added=[];
+ muts.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)added.push(n)}));
+ if(!added.length)return;
+ _whovRaf=requestAnimationFrame(()=>{_whovRaf=0;
+  /* Solo lo recién agregado: re-escanear todo #app en cada bloque
+     de tarjetas hacía el scroll cada vez más lento. */
+  const _sel=".trwordby,.enhover,.lex .en,.speakwords,.phrase b,.trex p.en,.bubble .en,.convprev div,.lyr b,.script p:not(.es),.cex b,.rule p i,.convopt .pick:disabled,.lq";
+  if(added.some(n=>n.isConnected&&((n.matches&&n.matches(_sel))||(n.querySelector&&n.querySelector(_sel)))))whovScan();
+  else if(_whovAnchor&&!_whovAnchor.isConnected)whovHide(true);
+ });
 });
 _whovObs.observe($("#app"),{childList:true,subtree:true});
 
+(window.requestIdleCallback||function(f){setTimeout(f,800)})(()=>{try{bankWords();bankCatCount("diario")}catch(e){}},{timeout:4000});
 renderChrome();if(location.hash==="#talentos"){S.view="talent";renderChrome();vTalent()}else if(location.hash==="#terminos"){S.view="terms";renderChrome();vTerms()}else vHome();applyLang();whovScan();if(window.PELoading)PELoading.done();initAuth();
 </script>
 </body>
