@@ -1931,7 +1931,8 @@ video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webk
 .vgrid .wordcard:hover .wart::after,.vgrid .wordcard:focus-within .wart::after,.vgrid .wordcard:active .wart::after,
 .trsugg button:hover .wart::after,.trsugg button:focus-visible .wart::after,.trsugg button:focus-within .wart::after,.trsugg button.sel .wart::after,.trsugg button:active .wart::after,
 .trtry button:hover .wart::after,.trtry button:focus-visible .wart::after,.trtry button:focus-within .wart::after,.trtry button:active .wart::after,
-#trres .trhead:hover .wart::after,#trres .trhead:focus-within .wart::after,#trres .trhead:active .wart::after{opacity:0}
+#trres .trhead:hover .wart::after,#trres .trhead:focus-within .wart::after,#trres .trhead:active .wart::after,
+.trsugg button.revealed .wart::after,.trtry button.revealed .wart::after,#trres .trhead.revealed .wart::after{opacity:0}
 .learngrid .wordcard .wlv,.bankgrid .wordcard .wlv,.vgrid .wordcard .wlv{z-index:2}
 html[data-theme="dark"] .vgrid .wordcard .wart::after,html[data-theme="dark"] .trsugg .wart::after,html[data-theme="dark"] .trtry .wart::after,html[data-theme="dark"] #trres .trhead .wart::after{background:#16294f;color:#5f7bab}
 @media(prefers-reduced-motion:reduce){.vgrid .wordcard .wart::after,.trsugg .wart::after,.trtry .wart::after,#trres .trhead .wart::after{transition:none}}
@@ -2056,12 +2057,12 @@ window._peAssetLoads={};
 window.PELoadAsset=function(base,cb){
  if(window.EMBEDDED_ASSETS[base]){cb&&cb(true);return}
  var src=window.PEAssetFile(base);if(!src){cb&&cb(false);return}
- if(window._peAssetLoads[src]){window._peAssetLoads[src].push(cb);return}
- window._peAssetLoads[src]=[cb];
+ if(window._peAssetLoads[src]){window._peAssetLoads[src].push([base,cb]);return}
+ window._peAssetLoads[src]=[[base,cb]];
  var sc=document.createElement("script");sc.async=true;
  sc.src=src+"?v=20261222-lazy";
  sc.onload=sc.onerror=function(){var q=window._peAssetLoads[src]||[];delete window._peAssetLoads[src];
-  q.forEach(function(f){f&&f(!!window.EMBEDDED_ASSETS[base])})};
+  q.forEach(function(pair){pair[1]&&pair[1](!!window.EMBEDDED_ASSETS[pair[0]])})};
  document.head.appendChild(sc)};
 (function(){var i=1;
  function next(){if(i>23)return;var src="assets/embedded-"+i+".js";i++;
@@ -2944,11 +2945,15 @@ function _loadSheet(el){
  let src=el.getAttribute("data-sheet");if(!src)return;
  el.removeAttribute("data-sheet");
  const base=src.split("/").pop();
- if(!EMBEDDED_ASSETS[base]&&window.PELoadAsset){el.setAttribute("data-sheet",src);
-  window.PELoadAsset(base,ok=>{if(ok)_loadSheet(el);else el.classList.add("wphoto-missing")});return}
+ if(!EMBEDDED_ASSETS[base]&&window.PELoadAsset&&window.PEAssetFile&&window.PEAssetFile(base)){el.setAttribute("data-sheet",src);
+  window.PELoadAsset(base,ok=>{if(ok)_loadSheet(el);else if(/^https?:/.test(src)){el.setAttribute("data-sheet",src);_loadSheetDirect(el,src)}else el.classList.add("wphoto-missing")});return}
  if(EMBEDDED_ASSETS[base])src=EMBEDDED_ASSETS[base];
+ _loadSheetDirect(el,src);
+}
+function _loadSheetDirect(el,src){
+ el.removeAttribute("data-sheet");
  const im=new Image();
- im.onload=()=>{el.style.backgroundImage='url("'+src+'")';el.classList.add("on")};
+ im.onload=()=>{el.style.backgroundImage='url("'+src+'")';el.classList.remove("wphoto-missing");el.classList.add("on")};
  im.onerror=()=>{el.classList.add("wphoto-missing")};
  im.src=src;
 }
@@ -2961,6 +2966,19 @@ function _armSheets(root){
 }
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(_armSheets)))
  .observe(document.body,{childList:true,subtree:true});
+/* Traductor: al pasar el cursor o tocar, la foto se revela y se
+   fuerza su carga (sin esperar al observador); en el resultado
+   grande el toque la deja visible. */
+const _trRevealSel=".trsugg button,.trtry button,#trres .trhead";
+document.addEventListener("pointerover",e=>{const t=e.target.closest&&e.target.closest(_trRevealSel);if(!t)return;
+ t.classList.add("revealed");t.querySelectorAll(".wphoto[data-sheet]").forEach(_loadSheet)});
+document.addEventListener("pointerout",e=>{const t=e.target.closest&&e.target.closest(_trRevealSel);
+ if(t&&!(e.relatedTarget&&t.contains(e.relatedTarget)))t.classList.remove("revealed")});
+document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest(_trRevealSel);if(!t)return;
+ if(t.matches("#trres .trhead"))t.classList.toggle("revealed");else t.classList.add("revealed");
+ t.querySelectorAll(".wphoto[data-sheet]").forEach(_loadSheet)});
+document.addEventListener("focusin",e=>{const t=e.target.closest&&e.target.closest(_trRevealSel);if(!t)return;
+ t.classList.add("revealed");t.querySelectorAll(".wphoto[data-sheet]").forEach(_loadSheet)});
 function wordArt(en,es,cls){
  const pk=String(en).toLowerCase().trim();
  const a1p=VOCAB_A1_PHOTO[pk],p500=(a1p&&a1p[0]>=10)?null:(VOCAB_500_COVERED.has(pk)?VOCAB_500_PHOTO[pk]:null),pa=p500||a1p;
@@ -6626,7 +6644,7 @@ function trType(v){TR.q=v;TR.suggSel=-1;const box=$("#trsugg"),inp=$("#trq");if(
  if(!TR.sugg.length){box.innerHTML=q.length>=2?`<div class="trsugg"><div class="trsuggempty">Sin coincidencias para “${esc(q)}”. Prueba con otra ortografía o sin conjugar.</div></div>`:"";return}
  box.innerHTML=`<div class="trsugg" role="listbox" id="trsugglist" aria-label="Coincidencias"><div class="trsugghead">Coincidencias</div>${TR.sugg.map(e=>{
   const esFirst=TR.dir==="es",main=esFirst?(e.es[0]||e.en):e.en,sub=esFirst?e.en:e.es.join(", ");
-  return `<button type="button" role="option" aria-selected="false" data-w="${esc(e.en)}" data-act="trPick" data-a0="d:w">${wordArt(e.en,e.es[0]||"")}<span class="trsuggtx"><b>${trHi(main,q)}</b><span>${trHi(sub,q)}</span></span><span class="pill lv">${e.lvs[0]||""}</span></button>`}).join("")}</div>`}
+  return `<button type="button" role="option" aria-selected="false" data-w="${esc(e.en)}" data-act="trPick" data-a0="d:w">${wordArt(e.en,e.es[0]||"")}<span class="trsuggtx"><b>${trHi(main,q)}</b><span>${trHi(sub,q)}</span></span><span class="pill lv">${e.lvs[0]||""}</span></button>`}).join("")}</div>`;_armSheets(box)}
 function trKey(ev){const box=$("#trsugg");if(!box||!TR.sugg.length)return;
  if(ev.key==="Escape"){box.innerHTML="";TR.sugg=[];const i=$("#trq");if(i)i.setAttribute("aria-expanded","false");return}
  if(ev.key!=="ArrowDown"&&ev.key!=="ArrowUp")return;
@@ -7032,7 +7050,7 @@ function trShow(e,all,q){
     `<div><b>${esc(x.tok)}</b><span>${x.e?esc(x.e.en)+" = "+esc(x.e.es.join(", ")):"sin traducción en la base"}</span>${x.e?`<button data-w="${esc(x.e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(x.e.en)}">${ic("vol",16)}</button>`:""}</div>`).join("")}</div></div>`:""}
   ${rel.length?`<div class="trex"><span class="lab">Palabras parecidas</span><div class="trrel">${rel.map(x=>
     `<button data-w="${esc(x.en)}" data-act="trPick" data-a0="d:w">${esc(capFirst(x.en))} <small>${esc(capFirst(x.es[0]||""))}</small></button>`).join("")}</div></div>`:""}
- </article>`}
+ </article>`;_armSheets(box)}
 function trRepeat(btn){const word=btn.dataset.w,feed=$("#trfeed");
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){if(feed){feed.className="trfeed no";feed.textContent="Este navegador no escucha micrófono. Escúchala en lento y repítela en voz alta tres veces."}return}
