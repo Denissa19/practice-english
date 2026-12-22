@@ -25,7 +25,7 @@
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 html{touch-action:manipulation}html,body{overflow-x:clip}
 body{font-family:var(--body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 :focus-visible{outline:3px solid rgba(232,28,58,.5);outline-offset:2px}
 svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
@@ -36,16 +36,31 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .navlab{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7288b3;padding:20px 12px 7px}
 .navbtn{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:13px;font-weight:600;font-size:14.5px;color:#c4d2ec;text-align:left;transition:.18s;min-height:44px;position:relative;z-index:1}
 .navgrp{margin-top:8px;position:relative;z-index:1}
-.navgrphead{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;font-weight:800;font-size:14.5px;color:#fff;min-height:44px}
+.navgrphead{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;font-weight:800;font-size:14.5px;color:#fff;min-height:44px;text-align:left;border-radius:13px;transition:.18s}
+.navgrphead:hover{background:rgba(255,255,255,.07)}
 .navgrphead .ic{color:#dbe5f7;width:21px;height:21px}
 .navgrp .gsubin{margin-left:21px;padding-left:12px;border-left:1.5px solid rgba(255,255,255,.14)}
 .navgrp .navbtn{min-height:40px;padding:8px 11px;font-size:14px;border-radius:11px}
 .navgrp .navbtn .ic{width:18px;height:18px}
+/* Las opciones viven dentro de su sección, cerradas: solo se ven
+   los nombres de sección y al tocar una se abre lo que tiene
+   dentro. La flecha gira y la sección donde estás queda marcada. */
+.navgrphead .gchev{margin-left:auto;display:flex;color:#8fa3c9;transition:transform .25s}
+.navgrp.open .navgrphead{background:rgba(255,255,255,.07)}
+.navgrp.open .gchev{transform:rotate(180deg)}
+.navgrphead.has{color:#fff}
+.navgrphead.has .gdot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.navgrp .gsubin{animation:focus .3s cubic-bezier(.22,.9,.3,1) both;transform-origin:50% 0}
+.mobpanel{grid-column:1/-1;display:grid;gap:2px;padding:4px 4px 10px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:6px;animation:focus .3s cubic-bezier(.22,.9,.3,1) both;transform-origin:50% 100%}
+.mobnav .mobpanel button{flex-direction:row;justify-content:flex-start;gap:11px;font-size:14.5px;font-weight:700;color:#dbe5f7;padding:11px 13px;min-height:48px;text-align:left}
+.mobnav .mobpanel button .ic{width:19px;height:19px}
+.mobnav .mobpanel button.on{background:#fff;color:var(--navy)}
+.mobnav .mobpanel button.on .ic{color:var(--red)}
 .navbtn:hover{background:rgba(255,255,255,.07);color:#fff}
 .navbtn.on{background:#fff;color:var(--navy);box-shadow:0 8px 20px rgba(0,0,0,.25)}.navbtn.on .ic{color:var(--red)}
-.sidefoot{margin-top:auto;position:relative;z-index:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:13px 15px}
+.sidefoot{margin-top:auto;position:relative;z-index:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 13px}
 .sidefoot .t{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8fa3c9}
-.xprow{display:flex;align-items:baseline;gap:7px;margin-top:5px}.xprow b{font-family:var(--disp);font-size:27px;color:#fff}.xprow span{font-size:12px;color:#9db1d6;font-weight:600}
+.xprow{display:flex;align-items:baseline;gap:7px;margin-top:5px}.xprow b{font-family:var(--disp);font-size:21px;color:#fff}.xprow span{font-size:11px;color:#9db1d6;font-weight:600}
 .xpbar{height:7px;background:rgba(255,255,255,.14);border-radius:99px;margin-top:9px;overflow:hidden}
 .xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--amber));border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .sidefoot p{font-size:11.5px;color:#8fa3c9;margin-top:8px;line-height:1.45}
@@ -392,8 +407,8 @@ textarea.light:focus,input.light:focus{outline:none;border-color:var(--navy)}
 .levels b{font-family:var(--disp);font-size:21px;display:block}
 .levels span{font-size:10.5px;font-weight:700;opacity:.65;line-height:1.3;display:block;margin-top:3px}
 .empty{text-align:center;padding:56px 20px;color:var(--mut);background:#fff;border:1.5px dashed var(--line);border-radius:20px}
-.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,100px);background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:14px 22px;border-radius:99px;box-shadow:0 18px 40px rgba(7,22,51,.4);z-index:99;transition:.4s cubic-bezier(.2,.8,.2,1);display:flex;gap:9px;align-items:center;max-width:92vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}.toast b{color:var(--amber)}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,100px);opacity:0;visibility:hidden;pointer-events:none;background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:14px 22px;border-radius:99px;box-shadow:0 18px 40px rgba(7,22,51,.4);z-index:99;transition:.4s cubic-bezier(.2,.8,.2,1);display:flex;gap:9px;align-items:center;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}.toast b{color:var(--amber)}
 .upbtn{position:fixed;right:22px;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:59;display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:#fff;font-weight:800;font-size:13.5px;padding:12px 18px;border-radius:99px;box-shadow:0 14px 34px rgba(7,22,51,.4);opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .3s,transform .3s}
 .upbtn .ic{width:17px;height:17px;transform:rotate(180deg)}
 .upbtn.on{opacity:1;pointer-events:auto;transform:none}
@@ -416,10 +431,10 @@ footer a{font-weight:700;color:var(--navy)}
 @media(max-width:840px){
 .shell{grid-template-columns:1fr}.side{display:none}
 main{padding:14px 14px calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.mobtop{display:flex;align-items:center;gap:12px;padding:4px 2px 14px}
+.mobtop{display:flex;align-items:center;gap:8px;padding:2px 2px 12px}
 .mobtop .logo{color:var(--navy);padding:0;font-size:19px}.mobtop .logo small{display:none}
-.mobxp{margin-left:auto;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-weight:800;font-size:13px;box-shadow:var(--shadow)}
-.mobxp .ic{color:#e79a00;width:16px;height:16px}
+.mobxp{margin-left:auto;display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:99px;font-weight:800;font-size:11.5px;box-shadow:var(--shadow)}
+.mobxp .ic{color:#e79a00;width:13px;height:13px}
 .mobnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(10,31,68,.97);border-radius:22px;padding:8px 6px;z-index:60;box-shadow:0 18px 44px rgba(7,22,51,.45)}
 .mobnav button{display:flex;flex-direction:column;align-items:center;gap:3px;color:#93a7cd;font-size:10px;font-weight:800;padding:8px 2px;border-radius:15px;min-height:54px}
 .mobnav button .ic{width:21px;height:21px}.mobnav button.on{background:#fff;color:var(--navy)}.mobnav button.on .ic{color:var(--red)}
@@ -789,11 +804,11 @@ span.ucheck:hover{border-color:var(--line);color:var(--mut)}
 
 .altlang{font-family:var(--body);font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.01em;margin-left:9px;white-space:normal}
 .lessonhero .altlang,.payband .altlang,.coursehero .altlang,.hero .altlang{color:rgba(255,255,255,.72);white-space:nowrap}
-.langbtn{display:inline-flex;gap:2px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px;margin:14px 10px 4px}
-.langbtn button{padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:800;color:#c6d4ee;min-height:36px}
+.langbtn{display:inline-flex;gap:2px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:2px;margin:12px 10px 4px}
+.langbtn button{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;color:#c6d4ee;min-height:28px}
 .langbtn button.on{background:#fff;color:var(--navy)}
 .mobtop .langbtn{margin:0 0 0 8px;background:#fff;border-color:var(--line)}
-.mobtop .langbtn button{color:var(--mut);padding:6px 11px;min-height:34px}
+.mobtop .langbtn button{color:var(--mut);padding:4px 9px;min-height:27px}
 .mobtop .langbtn button.on{background:var(--navy);color:#fff}
 select.light{width:100%;border:1.5px solid var(--line);border-radius:16px;font:inherit;font-size:15px;padding:15px 42px 15px 16px;background:#fbfcfe;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230a1f44' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;color:var(--ink)}
 select.light:focus{outline:none;border-color:var(--navy)}
@@ -1042,6 +1057,104 @@ footer{gap:8px 22px}
 .songpager .pdots button span{display:none}
 .songpager .pdots button.cur span{display:inline}
 .hero-in{padding:28px 22px}.hero h1{margin-top:14px}}
+/* ===== traductor: sección propia en el menú lateral =====
+   Traductor vive al mismo nivel que Aprender, Call center y
+   Ajustes: un toque en el menú y se abre su página, con el título
+   grande, el buscador en píldora y las herramientas debajo. */
+.navsec{margin-top:8px;position:relative;z-index:1}
+.navsec.on{background:#fff;color:var(--navy);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.navsec.on .ic{color:var(--red)}
+.navsec .gchev{margin-left:auto;display:flex;color:#8fa3c9}
+.navsec.on .gchev{color:var(--red)}
+.sideword{position:relative;z-index:1;margin-top:18px;margin-bottom:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:13px;text-align:left;width:100%}
+.sideword .t{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8fa3c9}
+.sideword .wart{height:86px;border-radius:12px;margin-top:10px}
+.sideword b{font-family:var(--disp);font-size:21px;color:#fff;display:block;margin-top:10px;line-height:1.1;overflow-wrap:anywhere}
+.sideword span.es{font-size:13px;color:#b9c8e6;font-weight:600;display:block;margin-top:2px}
+.sideword .row{display:flex;gap:8px;margin-top:11px}
+.sideword .row button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:800;padding:9px 8px;border-radius:99px;min-height:38px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.sideword .row button:hover{background:rgba(255,255,255,.2)}
+.sideword .row .ic{width:15px;height:15px}
+.trhero{background:linear-gradient(180deg,#f6f9ff,#e9f1fd);color:var(--navy);border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.trhero-in{padding:clamp(30px,4.5vw,52px) clamp(18px,4vw,52px) 6px}
+.trhero h1{font-size:clamp(34px,5.4vw,58px);font-weight:800}
+.trhero h1 em{font-style:normal;color:var(--red)}
+.trhero p{color:var(--mut);line-height:1.6;margin:14px auto 0;max-width:640px;font-size:16px}
+.trdir{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.trdir button{padding:9px 17px;border-radius:99px;font-weight:800;font-size:13px;min-height:40px;background:#fff;color:var(--mut);border:1.5px solid var(--line)}
+.trdir button:hover{border-color:var(--navy);color:var(--navy)}
+.trdir button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.trsearch{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 6px 6px 22px;margin:14px auto 0;max-width:800px;box-shadow:0 16px 38px rgba(10,31,68,.13);text-align:left}
+.trsearch:focus-within{border-color:var(--navy)}
+.trsearch>.ic{color:var(--mut);flex:none}
+.trsearch input{flex:1;min-width:0;border:0;font:inherit;font-size:17px;color:var(--ink);background:none;min-height:52px}
+.trsearch input:focus{outline:none}
+.trsearch .trmic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#1769e0;background:#eef4ff}
+.trsearch .trmic.on{background:var(--red);color:#fff;animation:pulse 1.4s infinite}
+.trsearch .trgo{flex:none;width:54px;height:54px;border-radius:50%;background:#1769e0;color:#fff;display:grid;place-items:center}
+.trsearch .trgo:hover{background:#0f56c4}
+.trsky{display:block;width:100%;height:clamp(96px,15vw,168px);margin-top:14px}
+.trsugg{position:relative;z-index:2;background:#fff;color:var(--ink);border-radius:20px;margin:10px auto 0;max-width:800px;overflow:hidden;box-shadow:0 18px 40px rgba(10,31,68,.18);text-align:left}
+.trsugg button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 18px;min-height:52px;border-bottom:1px solid #eef2f9}
+.trsugg button:last-child{border:0}
+.trsugg button:hover,.trsugg button.sel{background:#f2f5fc}
+.trsugg b{font-family:var(--disp);font-size:16px;color:var(--navy)}
+.trsugg span{color:var(--mut);font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trsugg .pill{margin-left:auto;flex:none}
+.trchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center;justify-content:center}
+.trchips>span{font-size:12px;font-weight:800;color:var(--mut)}
+.trchips button{padding:8px 14px;border-radius:99px;background:#fff;border:1.5px solid var(--line);color:var(--navy);font-weight:700;font-size:13px;min-height:38px}
+.trchips button:hover{border-color:var(--navy)}
+.trcard{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:clamp(20px,3.4vw,34px);margin-top:18px}
+.trhead{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.trhead .wart{width:min(300px,100%);height:168px;border-radius:20px}
+.trmain{flex:1;min-width:min(280px,100%)}
+.trmain .en{font-family:var(--disp);font-size:clamp(36px,6vw,58px);font-weight:800;color:var(--navy);line-height:1.02;overflow-wrap:anywhere}
+.trmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.trmean{margin-top:18px;display:grid;gap:9px}
+.trmean div{display:flex;gap:12px;align-items:baseline;background:#f2f5fc;border-radius:15px;padding:13px 16px}
+.trmean .n{font-family:var(--disp);font-weight:800;color:var(--red2);flex:none}
+.trmean b{font-size:18px;color:var(--navy);line-height:1.35}
+.trbtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.trbtns .btn{min-height:48px}
+.trfeed{min-height:24px;margin-top:12px;font-weight:800;font-size:14.5px;color:var(--mut);line-height:1.5}
+.trfeed.ok{color:#067a5a}.trfeed.no{color:var(--red2)}
+.trex{margin-top:20px;border-top:1px solid #eef2f9;padding-top:18px}
+.trex .lab{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+.trex .en{font-size:18px;font-weight:700;color:var(--navy);line-height:1.5;margin-top:8px}
+.trex .es{color:var(--mut);font-size:14.5px;line-height:1.5;margin-top:4px}
+.trrel{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.trrel button{padding:9px 15px;border-radius:99px;border:1.5px solid var(--line);background:#fbfcfe;font-weight:700;font-size:13.5px;min-height:40px;color:var(--navy)}
+.trrel button:hover{border-color:var(--navy)}
+.trrel button small{color:var(--mut);font-weight:600}
+.trlearn{text-align:center;margin-top:38px}
+.trlearn h2{font-size:clamp(28px,4vw,42px);font-weight:800;color:var(--navy)}
+.trlearn>p{color:var(--mut);margin-top:9px;font-size:16px}
+.trtools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px;text-align:left}
+.trtool{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);text-align:left;width:100%;transition:.16s}
+.trtool:hover{border-color:var(--navy);transform:translateY(-3px)}
+.trtool .tic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.trtool .tic .ic{width:26px;height:26px}
+.trtool b{font-family:var(--disp);font-size:19px;color:var(--navy);display:block;line-height:1.15}
+.trtool span.d{color:var(--mut);font-size:14px;line-height:1.55;display:block;margin-top:6px}
+.trtool .wlink{color:#1769e0;font-weight:800;font-size:17px;display:block;margin-top:5px}
+.trtool .wes{color:var(--mut);font-size:14px;font-weight:600;display:block;margin-top:1px}
+.trdark{margin-top:18px;background:linear-gradient(140deg,#122c5c,#071633 75%);border-radius:26px;padding:clamp(24px,3.4vw,38px);display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 24px 60px rgba(7,22,51,.3)}
+.trdark h3{color:#fff;font-size:clamp(25px,3.4vw,38px);font-weight:800;max-width:520px}
+.trdark h3 em{font-style:normal;color:#5ec8e6}
+.trdark p{color:#c9d6f2;line-height:1.6;margin-top:10px;max-width:520px;font-size:15px}
+.trdark .row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:980px){.trtools{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.trtools{grid-template-columns:1fr}.trtool{padding:18px}}
+@media(max-width:820px){.trhead .wart{width:100%;height:150px}.trsearch{padding-left:15px}.trsearch input{font-size:16px}}
+.trwordby{display:grid;gap:9px;margin-top:16px}
+.trwordby div{display:flex;gap:12px;align-items:center;background:#f2f5fc;border-radius:15px;padding:12px 16px;flex-wrap:wrap}
+.trwordby b{font-family:var(--disp);color:var(--navy);font-size:16px}
+.trwordby span{color:var(--mut);font-weight:600;font-size:14px}
+.trwordby button{margin-left:auto;width:38px;height:38px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--navy);flex:none}
+.homeq{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.homeq input{flex:1;min-width:min(260px,100%);padding:13px 18px;border-radius:99px;border:1.5px solid var(--line);font:inherit;font-size:15px;background:#fbfcfe;min-height:50px}
+.homeq input:focus{outline:none;border-color:var(--navy)}
 </style>
 </head>
 <body>
@@ -1054,13 +1167,13 @@ footer{gap:8px 22px}
    <span><b style="color:var(--navy)">PracticeEnglish</b> · Gratis para aprender.</span>
    <span><a href="mailto:codedenissa19@gmail.com">codedenissa19@gmail.com</a></span>
    <span><b style="color:var(--navy)">© 2026 Practice English.</b></span>
-   <span><a href="#terminos" onclick="event.preventDefault();go('terms')">Términos y Condiciones</a></span>
-   <span><a href="#talentos" onclick="event.preventDefault();go('talent')">¿Buscas talentos? Contáctate con nosotros</a></span>
+   <span><a href="#terminos" data-act="go" data-a0="s:terms" data-prevent="1">Términos y Condiciones</a></span>
+   <span><a href="#talentos" data-act="go" data-a0="s:talent" data-prevent="1">¿Buscas talentos? Contáctate con nosotros</a></span>
   </footer>
  </div></main>
 </div>
 <nav class="mobnav" id="mobnav" aria-label="Navegación"></nav>
-<button class="upbtn" id="upbtn" hidden aria-label="Volver al inicio de esta página" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"></button>
+<button class="upbtn" id="upbtn" hidden aria-label="Volver al inicio de esta página" data-act="scrollTopBtn"></button>
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* ================= datos ================= */
@@ -2410,19 +2523,19 @@ if("speechSynthesis" in window){speechSynthesis.getVoices();
    que es como se aprende un concepto nuevo. */
 const CONTACT="codedenissa19@gmail.com";
 const I18N={
-"Inicio":"Home","Aprender":"Learn","Mi progreso":"My progress","Sigue con esto":"Keep going with this","Tu siguiente paso, sin pensar":"Your next step, no thinking needed","Repaso de hoy":"Today's review","Repaso":"Review","Canciones":"Songs","Aprende inglés con canciones":"Learn English with songs","La traducción":"The translation","Ver qué significa":"See what it means","Antes de seguir":"Before you go on","Anterior":"Back","La letra":"The lyrics","Frases clave":"Key phrases","Vocabulario de la canción":"Song vocabulary","Completa la letra":"Complete the lyrics","Ahora cántala":"Now sing it","Inglés con canciones":"English with songs","Curso A1 a C2":"A1 to C2 course","Lo que más cuesta":"The hard topics","Entrevista":"Interview","Empleo":"Jobs","Para agentes":"For agents","Mi coach":"My coach","Práctica":"Practice","Mi nivel":"My level","Menú":"Menu","Temas sueltos":"All topics","Tarjetas":"Flashcards","Tu sesión":"Your session","XP ganados":"XP earned","Curso":"Course",
+"Inicio":"Home","Aprender":"Learn","Mi progreso":"My progress","Sigue con esto":"Keep going with this","Tu siguiente paso, sin pensar":"Your next step, no thinking needed","Repaso de hoy":"Today's review","Repaso":"Review","Canciones":"Songs","Aprende inglés con canciones":"Learn English with songs","La traducción":"The translation","Ver qué significa":"See what it means","Antes de seguir":"Before you go on","Anterior":"Back","La letra":"The lyrics","Frases clave":"Key phrases","Vocabulario de la canción":"Song vocabulary","Completa la letra":"Complete the lyrics","Ahora cántala":"Now sing it","Inglés con canciones":"English with songs","Curso A1 a C2":"A1 to C2 course","Lo que más cuesta":"The hard topics","Entrevista":"Interview","Empleo":"Jobs","Para agentes":"For agents","Mi coach":"My coach","Practíca":"Practice","Mi nivel":"My level","Menú":"Menu","Temas sueltos":"All topics","Tarjetas":"Flashcards","Tu sesión":"Your session","XP ganados":"XP earned","Curso":"Course",
 "La idea":"The idea","Paso a paso":"Step by step","Cómo elegir":"How to choose","Ejemplos en una llamada":"Examples on a call","Errores frecuentes":"Common mistakes","Resumen":"Summary","Qué vas a aprender":"What you'll learn","Los conceptos":"The concepts","Las reglas":"The rules","Escucha y repite":"Listen and repeat","Vocabulario de la unidad":"Unit vocabulary","Vocabulario":"Vocabulary","Tu tarea de speaking":"Your speaking task","Quiz":"Quiz","Quiz de la unidad":"Unit quiz","Quiz terminado":"Quiz done","Video de la lección":"Lesson video","Ver video":"Watch video","Video en camino":"Video on the way","Video listo":"Video ready","En camino":"On the way","Ver el video · 1:08":"Watch the video · 1:08","Practica hablando":"Practice speaking","Este tema en el curso":"This topic in the course","El verbo to be":"The verb to be","Preguntas con do y does":"Questions with do and does","La -s del presente":"The present -s","Los tiempos verbales":"Verb tenses","Pasado simple y presente perfecto":"Past simple and present perfect","Preposiciones":"Prepositions","Comparativos y superlativos":"Comparatives and superlatives","A, an y the":"A, an and the","Las frases con if":"Sentences with if","Lección completa":"Full lesson","Ver los nueve":"See all nine","Volver a los nueve":"Back to the nine","Siguiente":"Next","Otra vez":"Try again","Ver resultado":"See result","Reintentar":"Retry","LENTO":"SLOW","Escuchar":"Listen","Escuchar todas seguidas":"Play them all","Escuchar el vocabulario":"Listen to the vocabulary","Audio propio":"Our own audio","Gramática":"Grammar","Conversación":"Conversation","Trabajo":"Work","Cultura y mundo":"Culture and world",
 "Empezar el curso A1 a C2":"Start the A1 to C2 course","Simular mi entrevista":"Simulate my interview","Los temas que más se usan en una llamada":"The topics you use most on a call","Todos los temas":"All topics","Del curso a la contratación":"From the course to getting hired","Aprende y practica":"Learn and practice","Verifica tu speaking":"Verify your speaking","Te referimos, con tu permiso":"We refer you, with your permission","Ver empleo":"See jobs","Entrar al estudio":"Enter the studio","Ver la ruta completa":"See the full path","Ir al curso A1 a C2":"Go to the A1 to C2 course","Seguir el curso":"Continue the course","Marcar como hecha":"Mark as done","Hecha":"Done","Marcar":"Mark","Hacer la lección":"Do the lesson","Repasar la lección":"Review the lesson","Hacer el examen":"Take the exam","Repetir":"Repeat","Cómo estudiarlo":"How to study it","Puedes saltar":"You can skip ahead","Guarda tu avance":"Save your progress","Copiar mi código":"Copy my code","Restaurar":"Restore",
 "Las métricas":"The metrics","Ley y beneficios":"Law and benefits","Tu sueldo":"Your pay","Lo que nadie te explica del call center":"What nobody explains about the call center","Las métricas de tu trabajo":"The metrics of your work","Las métricas de la operación":"The operation's metrics","Lo que te da la ley en República Dominicana":"What Dominican law gives you","Los beneficios que sí son extra":"The benefits that are actually extra","Cómo leer una oferta":"How to read an offer","Lo que se está pagando":"What companies are paying","Los rangos que vale la pena defender":"The ranges worth defending","Compara dos ofertas con números":"Compare two offers with numbers","Calculadora de oferta":"Offer calculator","Cómo negociar sin pelear":"How to negotiate without a fight","Frases para decirlo en inglés":"Phrases to say it in English","Ver tu sueldo":"See your pay","Copiar la frase":"Copy the phrase","Copiar":"Copy","Descargar":"Download",
 "Tú nunca pagas por trabajar.":"You never pay to work.","Asesoría en customer service":"Customer service guidance","Prepárate para que te refiramos":"Get ready for a referral","Tu verificación de speaking":"Your speaking verification","Ranking de agentes":"Agent ranking","Nombre completo":"Full name","Ciudad":"City","Correo":"Email","Teléfono / WhatsApp":"Phone / WhatsApp","Años de experiencia":"Years of experience","Disponibilidad":"Availability","Roles que te interesan":"Roles you're interested in","Generar mi paquete":"Create my package","Mejorar mi speaking primero":"Improve my speaking first","Horarios mañaneros":"Morning shifts","Horarios de mañana y tarde":"Morning and afternoon shifts","Horarios nocturnos (graveyard)":"Night shifts (graveyard)","Flexible, cualquier horario":"Flexible, any schedule","Elige tu disponibilidad":"Choose your availability","¿Buscas talentos? Contáctate con nosotros":"Looking for talent? Contact us","Para call centers":"For call centers","Preparar mi vacante":"Prepare my opening","Empresa":"Company","Puesto y nivel":"Role and level","Horario y modalidad":"Schedule and modality","Contacto":"Contact","Escríbenos":"Write to us",
 "Dictado de llamada":"Call dictation","Consejos para escuchar":"Listening tips","Reproducir":"Play","Lento":"Slow","Otra frase":"Another phrase","Revisar":"Check","Todavía no":"Not yet","La sé":"I know it","Cómo escribir el correo":"How to write the email","Revisar mi correo":"Check my email","Sé honesto contigo":"Be honest with yourself","Repetir examen":"Retake the test","Probar mi speaking":"Test my speaking","Temas hechos para tu nivel":"Topics made for your level","Tu siguiente paso":"Your next step","Todos":"All","Tus gustos":"Your interests","Lo que sé de ti":"What I know about you","Lo que te recomiendo ahora":"What I recommend now","Mira esto en inglés":"Watch this in English","Escucha esto esta semana":"Listen to this this week","Antes de grabar la real":"Before you record the real one","El día que grabes la de verdad":"The day you record the real one","Pregunta por pregunta":"Question by question","Respuesta modelo":"Model answer","Qué corregir":"What to fix","Repetición en voz alta":"Say it out loud","En una llamada":"On a call","En la vida real":"In real life","Vocabulario del puesto":"Job vocabulary","Qué pide cada puesto":"What each role asks for","Respuestas completas":"Complete answers","Historias con final":"Stories with an ending","No es el acento. Es esto.":"It isn't the accent. It's this.","Gratis, completo":"Free, complete","Extras opcionales":"Optional extras","Primeros pasos":"First steps","Te defiendes":"You get by","Conversas de verdad":"You really converse","Listo para trabajar":"Ready to work","Casi nativo":"Almost native","Maestría":"Mastery","Pronunciación":"Pronunciation","Fluidez":"Fluency","Contacto de Practice English":"Practice English contact","Términos y Condiciones":"Terms and Conditions","Lo que sí puedes hacer":"What you can do","Lo que está prohibido":"What isn't allowed","Derechos de autor":"Copyright","Tus datos y tu privacidad":"Your data and privacy","Lo que no prometemos":"What we don't promise","Cómo funciona":"How it works","Qué no hacemos":"What we don't do","Prepara tu vacante":"Prepare your opening","Explorar el vocabulario · Más de 10.000 palabras":"Explore the vocabulary · Over 10,000 words","Practicar vocabulario":"Practice vocabulary","Curso completo · gratis":"Full course · free","Vocabulario · gratis":"Vocabulary · free","Más de 10.000 palabras en tarjetas":"Over 10,000 words as flashcards","Explorar el vocabulario":"Explore the vocabulary","Verla en Vocabulario":"See it in Vocabulary","Temas que se usan mucho":"Topics you will use a lot","Vocabulario: más de 10.000 palabras":"Vocabulary: over 10,000 words","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Toca un nivel y estudia sus palabras en tarjetas.":"Tap a level and study its words as flashcards.","Página":"Page","palabras":"words","Más de 10.000 palabras de A1 a C2":"Over 10,000 words from A1 to C2","Niveles: CEFR-J v1.5 (Tono Laboratory, TUFS) y Octanove C1/C2 (CC BY-SA 4.0). Traducciones: FreeDict / WikDict (CC BY-SA 4.0), revisadas a mano en las más frecuentes. Cada tarjeta suena con una voz distinta.":"Levels: CEFR-J v1.5 (Tono Laboratory, TUFS) and Octanove C1/C2 (CC BY-SA 4.0). Translations: FreeDict / WikDict (CC BY-SA 4.0), hand-checked for the most frequent words. Every card speaks with a different voice."};
-Object.assign(I18N,{"Tu camino":"Your path","Lo que sigue para ti":"What is next for you","Temas útiles destacados":"Useful topics to explore","Para leer y practicar hoy":"Read and practice today","Ver los 38 temas":"See all 38 topics","Leer y practicar":"Read and practice","Elige una habilidad y empieza":"Pick a skill and start","Práctica diaria":"Daily practice","Conversación real":"Real conversation","Responde turno a turno, como en la vida real":"Answer turn by turn, like real life","Escuchar y escribir":"Listen and write","Dictado con voz real, a tu ritmo":"Dictation with a real voice, at your pace","Gramática sin enredos":"Grammar without the tangle","Elige la forma correcta y entiende por qué":"Pick the right form and see why","Palabras con imagen":"Words with pictures","Vocabulario con imagen y audio":"Vocabulary with pictures and audio","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Escribir rápido":"Type faster","Velocidad y precisión para chat":"Speed and accuracy for chat","Chat y correos":"Chat and email","Mensajes de trabajo que suenan bien":"Work messages that sound right","Qué quieres hacer":"What do you want to do","Adivinar significados":"Guess the meanings","Buscar palabras":"Search words","Nivel de las palabras":"Word level","Seguir practicando":"Keep practicing","Adivina el significado y escúchala":"Guess the meaning and hear it","Adivina significados con imagen":"Guess meanings with pictures","Ajustes":"Settings","Mi perfil":"My profile","Configuración":"Configuration","¿Buscas talentos?":"Looking for talent?","Idioma de la interfaz":"Interface language","Tu código de progreso":"Your progress code","Contacto y términos":"Contact and terms","Sin medir":"Not measured yet","Tu nivel todavía":"Your level so far","Empieza el curso":"Start the course"});
+Object.assign(I18N,{"Tu camino":"Your path","Lo que sigue para ti":"What is next for you","Temas útiles destacados":"Useful topics to explore","Para leer y practicar hoy":"Read and practice today","Ver los 38 temas":"See all 38 topics","Leer y practicar":"Read and practice","Elige una habilidad y empieza":"Pick a skill and start","Practíca diaria":"Daily practice","Conversación real":"Real conversation","Responde turno a turno, como en la vida real":"Answer turn by turn, like real life","Escuchar y escribir":"Listen and write","Dictado con voz real, a tu ritmo":"Dictation with a real voice, at your pace","Gramática sin enredos":"Grammar without the tangle","Elige la forma correcta y entiende por qué":"Pick the right form and see why","Palabras con imagen":"Words with pictures","Vocabulario con imagen y audio":"Vocabulary with pictures and audio","Más de 10.000 palabras, de A1 a C2":"Over 10,000 words, from A1 to C2","Escribir rápido":"Type faster","Velocidad y precisión para chat":"Speed and accuracy for chat","Chat y correos":"Chat and email","Mensajes de trabajo que suenan bien":"Work messages that sound right","Qué quieres hacer":"What do you want to do","Adivinar significados":"Guess the meanings","Buscar palabras":"Search words","Nivel de las palabras":"Word level","Seguir practicando":"Keep practicing","Adivina el significado y escúchala":"Guess the meaning and hear it","Adivina significados con imagen":"Guess meanings with pictures","Ajustes":"Settings","Mi perfil":"My profile","Configuración":"Configuration","¿Buscas talentos?":"Looking for talent?","Idioma de la interfaz":"Interface language","Tu código de progreso":"Your progress code","Contacto y términos":"Contact and terms","Sin medir":"Not measured yet","Tu nivel todavía":"Your level so far","Empieza el curso":"Start the course","Tu nivel, tu XP y tu racha":"Your level, XP and streak","Examen corto de 5 minutos":"Short 5-minute test","Lo que te recomienda estudiar":"What it recommends you study","Idioma y tu código de progreso":"Language and your progress code","Nivel sin medir":"Level not measured yet","Traductor":"Translator","Traductor inglés-español":"English-Spanish translator","Busca una palabra…":"Search a word…","Palabra del día":"Word of the day","Escucharla":"Hear it","Verla":"See it","Buscar":"Search","Inglés → Español":"English → Spanish","Español → Inglés":"Spanish → English","Escuchar":"Listen","Lento":"Slow","Repetir con micrófono":"Repeat with the microphone","En una frase real":"In a real sentence","Palabras parecidas":"Similar words","Prueba con":"Try","Buscadas hace poco":"Recently searched","Significados":"Meanings","Palabra por palabra":"Word by word","¿Quisiste decir…?":"Did you mean…?","Busca cualquier palabra en nuestra base de más de 10.000 palabras de A1 a C2, con significado, nivel, imagen y audio.":"Search any word in our base of over 10,000 words from A1 to C2, with meaning, level, picture and audio.","¿Quieres aprender inglés?":"Do you want to learn English?","¡Aprende inglés gratis, a tu ritmo!":"Learn English free, at your own pace!","Conjugar":"Conjugate","Más de 10.000 palabras en inglés y español, de A1 a C2.":"Over 10,000 words in English and Spanish, from A1 to C2.","Presente, pasado y futuro: I work, I worked, I will work.":"Present, past and future: I work, I worked, I will work.","Aprende vocabulario fácilmente, con imagen y audio.":"Learn vocabulary easily, with pictures and audio.","Elige la forma correcta y entiende por qué.":"Pick the right form and understand why.","Escucha cada palabra y repítela con tu micrófono.":"Hear every word and repeat it with your microphone.","Inglés para tu trabajo":"English for your job","Curso A1 a C2, práctica de entrevista y vocabulario de call center. Gratis, sin registro.":"A1 to C2 course, interview practice and call center vocabulary. Free, no sign-up."});
 S.lang="es";
 function setLang(l){S.lang=l;document.documentElement.lang=l;renderChrome();
  const v=S.view;go(v==="lesson"||v==="studio"?"course":v)}
 function langBtn(){return `<span class="langbtn" role="group" aria-label="Idioma de la interfaz / Interface language">
- <button class="${S.lang==="es"?"on":""}" onclick="setLang('es')">ES</button>
- <button class="${S.lang==="en"?"on":""}" onclick="setLang('en')">EN</button></span>`}
+ <button class="${S.lang==="es"?"on":""}" data-act="setLang" data-a0="s:es">ES</button>
+ <button class="${S.lang==="en"?"on":""}" data-act="setLang" data-a0="s:en">EN</button></span>`}
 let _langBusy=false;
 function applyLang(root){if(_langBusy)return;_langBusy=true;
  try{(root||document.body).querySelectorAll("#app,#side,#mobtop,#mobnav,footer").forEach(scope=>{
@@ -2446,18 +2559,20 @@ function applyLang(root){if(_langBusy)return;_langBusy=true;
 const _langObs=new MutationObserver(()=>{if(!_langBusy)applyLang()});
 _langObs.observe(document.body,{childList:true,subtree:true});
 
-/* Panel en tres grupos y nada más: Aprender, Call center y Ajustes.
-   No hay categoría de atajos: cada cosa vive en su grupo. El
-   vocabulario (las tarjetas de palabras) va en Aprender, con su
-   propio botón; los temas sueltos y lo que más cuesta, dentro del
-   Curso; Para agentes y ¿Buscas talentos?, dentro de Call center;
-   Mi nivel, Mi coach y la configuración, dentro de Ajustes, que se
-   reconoce por su engranaje. El Repaso de hoy no va en el menú:
-   solo sale en Inicio, y solo si hay datos guardados. */
+/* Panel con secciones al mismo nivel: Inicio, Traductor, Aprender,
+   Call center y Ajustes. Traductor es sección propia del menú
+   lateral: un toque y se abre su página, no vive escondido dentro
+   de Aprender ni como buscador suelto en el panel. El vocabulario
+   (las tarjetas de palabras) va en Aprender, con su propio botón;
+   los temas sueltos y lo que más cuesta, dentro del Curso; Para
+   agentes y ¿Buscas talentos?, dentro de Call center; Mi nivel,
+   Mi coach y la configuración, dentro de Ajustes, que se reconoce
+   por su engranaje. El Repaso de hoy no va en el menú: solo sale
+   en Inicio, y solo si hay datos guardados. */
 const srsCount=()=>Object.keys(S.ai.srs||{}).length;
 const hasHistory=()=>S.done.size>0||S.xp>0||!!S.level||!!S.speaking||srsCount()>0;
 const NAVGRPS=[
- ["Aprender","book",[["course","Curso A1 a C2","trend"],["vocab","Vocabulario","az"],["practice","Práctica","zap"],["songs","Canciones","music"]]],
+ ["Aprender","book",[["course","Curso A1 a C2","trend"],["vocab","Vocabulario","az"],["practice","Practíca","zap"],["songs","Canciones","music"]]],
  ["Call center","head",[["interview","Entrevista","mic"],["jobs","Empleo","head"]]],
  ["Ajustes","gear",[["settings","Mi perfil","user","perfil"],["level","Mi nivel","target"],["coach","Mi coach","cpu"],["settings","Configuración","gear","config"]]]];
 function navActive(v,arg){
@@ -2468,7 +2583,14 @@ function navActive(v,arg){
  if(v==="vocab")return S.view==="vocab"||(S.view==="practice"&&S.tab==="flash");
  if(v==="practice")return S.view==="practice"&&S.tab!=="flash";
  return S.view===v}
-const MOBNAV=[["home","Inicio","home"],["course","Curso","trend"],["vocab","Vocabulario","az"],["interview","Call center","mic"],["settings","Ajustes","gear","perfil"]];
+/* Menú cerrado por secciones: al entrar solo se ven Inicio y los
+   nombres de sección (Aprender, Call center, Ajustes), sin mostrar
+   las opciones. Al tocar una sección se abre lo que tiene dentro;
+   al tocarla otra vez, o al elegir una opción, se cierra. Igual en
+   el panel lateral y en la barra del teléfono. */
+let NAVOPEN=null;
+function toggleNavGrp(i){NAVOPEN=NAVOPEN===i?null:i;renderChrome()}
+function navGo(v,arg){NAVOPEN=null;go(v,arg)}
 /* Pestañas dentro de cada sección: lo que no necesita menú propio
    vive aquí adentro, en la misma página de su sección. */
 const SECTABS={
@@ -2476,20 +2598,31 @@ const SECTABS={
  call:["Call center",[["interview","Entrevista"],["jobs","Empleo"],["agents","Para agentes"],["talent","¿Buscas talentos?"]]],
  ajustes:["Ajustes",[["settings","Mi perfil","perfil"],["level","Mi nivel"],["coach","Mi coach"],["settings","Configuración","config"]]]};
 function secTabs(sec,active){const s=SECTABS[sec];
- return `<nav class="sectabs" aria-label="${s[0]}"><span class="seclab">${sec==="ajustes"?ic("gear"):""}${s[0]}</span>${s[1].map(t=>`<button class="${active===t[0]+(t[2]?":"+t[2]:"")?"on":""}" onclick="go('${t[0]}'${t[2]?`,'${t[2]}'`:""})">${t[1]}</button>`).join("")}</nav>`}
+ return `<nav class="sectabs" aria-label="${s[0]}"><span class="seclab">${sec==="ajustes"?ic("gear"):""}${s[0]}</span>${s[1].map(t=>`<button class="${active===t[0]+(t[2]?":"+t[2]:"")?"on":""}" data-act="go" data-a0="s:${t[0]}" ${t[2]?`data-a1="s:${t[2]}"`:""}>${t[1]}</button>`).join("")}</nav>`}
 function renderChrome(){
+ const wotd=wordOfDay();
  $("#side").innerHTML=`<div class="logo">Practice<b>English</b></div>
  ${langBtn()}
- <button class="navbtn ${S.view==="home"?"on":""}" style="margin-top:12px" onclick="go('home')">${ic("home")}Inicio</button>
- ${NAVGRPS.map(g=>`<div class="navgrp">
-  <div class="navgrphead">${ic(g[1])}${g[0]}</div>
-  <div class="gsubin">${g[2].map(n=>`<button class="navbtn ${navActive(n[0],n[3])?"on":""}" onclick="go('${n[0]}'${n[3]?`,'${n[3]}'`:""})">${ic(n[2])}${n[1]}</button>`).join("")}</div>
- </div>`).join("")}
+ <button class="navbtn ${S.view==="home"?"on":""}" style="margin-top:12px" data-act="navGo" data-a0="s:home">${ic("home")}Inicio</button>
+ <button class="navgrphead navsec ${S.view==="translator"?"on":""}" data-act="navGo" data-a0="s:translator">${ic("az")}Traductor<span class="gchev">${ic("arr",17)}</span></button>
+ ${NAVGRPS.map((g,i)=>{const open=NAVOPEN===i,has=g[2].some(n=>navActive(n[0],n[3]));return `<div class="navgrp ${open?"open":""}">
+  <button class="navgrphead ${has?"has":""}" aria-expanded="${open}" data-act="toggleNavGrp" data-a0="n:${i}">${ic(g[1])}${g[0]}${has&&!open?'<span class="gdot"></span>':""}<span class="gchev">${ic("chev",17)}</span></button>
+  ${open?`<div class="gsubin">${g[2].map(n=>`<button class="navbtn ${navActive(n[0],n[3])?"on":""}" data-act="navGo" data-a0="s:${n[0]}" ${n[3]?`data-a1="s:${n[3]}"`:""}>${ic(n[2])}${n[1]}</button>`).join("")}</div>`:""}
+ </div>`}).join("")}
+ <div class="sideword"><span class="t">Palabra del día</span>
+  ${wordArt(wotd.en,wotd.es)}
+  <b>${esc(wotd.en)}</b><span class="es">${esc(wotd.es)}</span>
+  <span class="row"><button data-w="${esc(wotd.en)}" data-act="speak" data-a0="d:w">${ic("vol")}Escucharla</button>
+  <button data-w="${esc(wotd.en)}" data-act="goTranslator" data-a0="d:w">Verla ${ic("arr")}</button></span></div>
  <div class="sidefoot"><div class="t">Tu sesión</div><div class="xprow"><b>${S.xp}</b><span>XP ganados</span></div>
  <div class="xpbar"><i style="width:${Math.min(100,S.xp/3)}%"></i></div>
 </div>`;
  $("#mobtop").innerHTML=`<div class="logo">Practice<b>English</b></div>${langBtn()}<div class="mobxp">${ic("star")}${S.xp} XP${S.level?" · "+S.level:""}</div>`;
- $("#mobnav").innerHTML=MOBNAV.map(n=>`<button class="${navActive(n[0],n[3])?"on":""}" onclick="go('${n[0]}'${n[3]?`,'${n[3]}'`:""})">${ic(n[2])}${n[1]}</button>`).join("");
+ const mg=NAVOPEN===null?null:NAVGRPS[NAVOPEN];
+ $("#mobnav").innerHTML=(mg?`<div class="mobpanel">${mg[2].map(n=>`<button class="${navActive(n[0],n[3])?"on":""}" data-act="navGo" data-a0="s:${n[0]}" ${n[3]?`data-a1="s:${n[3]}"`:""}>${ic(n[2])}${n[1]}</button>`).join("")}</div>`:"")
+ +`<button class="${S.view==="home"?"on":""}" data-act="navGo" data-a0="s:home">${ic("home")}Inicio</button>`
+ +`<button class="${S.view==="translator"?"on":""}" data-act="navGo" data-a0="s:translator">${ic("az")}Traductor</button>`
+ +NAVGRPS.map((g,i)=>`<button class="${NAVOPEN===i||g[2].some(n=>navActive(n[0],n[3]))?"on":""}" aria-expanded="${NAVOPEN===i}" data-act="toggleNavGrp" data-a0="n:${i}">${ic(g[1])}${g[0]}</button>`).join("");
 }
 /* Banda de siguientes pasos: llena las páginas cortas con lo que
    sigue de verdad, usando lo que ya existe en la app. */
@@ -2505,7 +2638,7 @@ function nextStepsBand(exclude){
  const list=cards.filter(c=>c[0]!==exclude).slice(0,4);
  return `<section class="nextband"><div class="sechead" style="margin-top:0"><div>
   <span class="eyebrow">Sigue con esto</span><h2 class="sec">Tu siguiente paso, sin pensar</h2></div></div>
-  <div class="nextgrid">${list.map(c=>`<button class="todaycard" onclick="${c[5]}">
+  <div class="nextgrid">${list.map(c=>`<button class="todaycard" data-actstr="${c[5]}">
    <span class="sic" style="background:${c[2]}">${ic(c[1])}</span><b>${c[3]}</b><span>${c[4]}</span>
    <span class="go">Empezar ${ic("arr",14)}</span></button>`).join("")}</div></section>`;
 }
@@ -2548,7 +2681,7 @@ function pathBand(exclude){
  return `<section class="nextband"><div class="sechead" style="margin-top:0"><div>
   <span class="eyebrow">Tu camino</span><h2 class="sec">Lo que sigue para ti</h2>
   <p>Tu avance de verdad y el paso que toca ahora, sin pensar mucho.</p></div></div>
-  <div class="pathgrid">${list.map(c=>`<button class="pathcard" onclick="${c[7]}">
+  <div class="pathgrid">${list.map(c=>`<button class="pathcard" data-actstr="${c[7]}">
    ${c[1]}<span class="pmain"><span class="pcat">${c[2]}</span><b>${c[3]}</b>
    <span class="pmeta">${c[4]}</span>
    <span class="prog" role="progressbar" aria-valuenow="${c[5]}" aria-valuemin="0" aria-valuemax="100" aria-label="Avance: ${c[5]}%"><i style="width:${c[5]}%"></i></span>
@@ -2565,7 +2698,7 @@ function featuredBand(){
   ["Family","Personas","Presentar a tu familia en inglés"],
   ["Weather","Conversación","Hablar del clima para romper el hielo"]];
  const cards=picks.map(([key,cat,title])=>{const t=topics.find(x=>x.key===key);if(!t)return "";
-  return `<button class="featcard" onclick="S.ctx=null;go('lesson',${t.i})">
+  return `<button class="featcard" data-act="goLessonTopic" data-a0="n:${t.i}">
    ${wordArt(t.voc[0][0],t.voc[0][1])}
    <span class="fcat">${cat} · Nivel ${t.lv}</span><b>${title}</b>
    <span class="fmeta">${esc(t.es)} · ${t.ph.length} frases con audio</span>
@@ -2573,13 +2706,13 @@ function featuredBand(){
  return `<section class="nextband"><div class="sechead" style="margin-top:0"><div>
   <span class="eyebrow">Para leer y practicar hoy</span><h2 class="sec">Temas útiles destacados</h2>
   <p>Seis temas de la vida real, cada uno con su lección corta y su audio.</p></div>
-  <button class="btn btn-ghost sm" onclick="go('learn')">Ver los 38 temas ${ic("arr",15)}</button></div>
+  <button class="btn btn-ghost sm" data-act="go" data-a0="s:learn">Ver los 38 temas ${ic("arr",15)}</button></div>
   <div class="featgrid">${cards}</div></section>`;
 }
 
 let timers=[];
 function go(v,arg){timers.forEach(clearInterval);timers=[];try{speechSynthesis.cancel()}catch(e){} stopAudio();stopRec();
- S.view=v;try{history.replaceState(null,"",v==="talent"?"#talentos":v==="terms"?"#terminos":location.pathname+location.search)}catch(e){} renderChrome();({home:vHome,course:()=>vCourse(arg),jobs:vJobs,coach:vCoach,interview:vInterview,learn:vLearn,hard:()=>vHard(arg),songs:()=>vSongs(arg),lesson:()=>vLesson(arg),review:vReview,agents:()=>vAgents(arg),talent:vTalent,terms:vTerms,practice:vPractice,vocab:()=>{S.tab="flash";vPractice()},level:vLevel,settings:()=>vSettings(arg),studio:()=>vStudio(arg)}[v]||vHome)();
+ S.view=v;try{history.replaceState(null,"",v==="talent"?"#talentos":v==="terms"?"#terminos":location.pathname+location.search)}catch(e){} renderChrome();({home:vHome,course:()=>vCourse(arg),jobs:vJobs,coach:vCoach,interview:vInterview,learn:vLearn,hard:()=>vHard(arg),songs:()=>vSongs(arg),lesson:()=>vLesson(arg),review:vReview,agents:()=>vAgents(arg),talent:vTalent,terms:vTerms,practice:vPractice,translator:()=>vTranslator(arg),vocab:()=>{S.tab="flash";vPractice()},level:vLevel,settings:()=>vSettings(arg),studio:()=>vStudio(arg)}[v]||vHome)();
  window.scrollTo({top:0,behavior:"instant"})}
 function goPractice(t){S.tab=t;go("practice")}
 /* Secciones por páginas: se avanza con Anterior/Siguiente o tocando
@@ -2602,12 +2735,12 @@ function showSectionPage(key,n,scroll=true){const st=PG[key];if(!st)return;
   el.style.display=+el.dataset.page===st.cur?"":"none"});
  const pager=$("#"+key+"pager"),nav=$("#"+key+"nav");if(!pager||!nav)return;
  pager.innerHTML=`<div class="pdots" style="border:0;padding:0;margin:0">${st.labels.map((t,j)=>
-  `<button class="${j===st.cur?"cur":""}" onclick="showSectionPage('${key}',${j})" aria-label="Página ${j+1}: ${t}"><b>${j+1}</b><span>${t}</span></button>`).join("")}</div>
+  `<button class="${j===st.cur?"cur":""}" data-act="showSectionPage" data-a0="s:${key}" data-a1="n:${j}" aria-label="Página ${j+1}: ${t}"><b>${j+1}</b><span>${t}</span></button>`).join("")}</div>
   <div class="prog"><i style="width:${(st.cur+1)/st.labels.length*100}%"></i></div>`;
  nav.innerHTML=`
-  <button class="btn btn-ghost" ${st.cur===0?"disabled":""} onclick="showSectionPage('${key}',${st.cur-1})">${ic("back",15)}Anterior</button>
+  <button class="btn btn-ghost" ${st.cur===0?"disabled":""} data-act="showSectionPage" data-a0="s:${key}" data-a1="n:${st.cur-1}">${ic("back",15)}Anterior</button>
   <span class="songcount">Página ${st.cur+1} de ${st.labels.length}</span>
-  <button class="btn btn-red next" ${st.cur===last?"disabled":""} onclick="showSectionPage('${key}',${st.cur+1})">${st.cur===last?"Última página":"Siguiente: "+st.labels[st.cur+1]} ${ic("arr",16)}</button>`;
+  <button class="btn btn-red next" ${st.cur===last?"disabled":""} data-act="showSectionPage" data-a0="s:${key}" data-a1="n:${st.cur+1}">${st.cur===last?"Última página":"Siguiente: "+st.labels[st.cur+1]} ${ic("arr",16)}</button>`;
  if(scroll)window.scrollTo({top:0,behavior:"smooth"})}
 
 /* ================= inicio ================= */
@@ -2632,19 +2765,19 @@ function openUnitVideo(uid){openUnit(uid);setTimeout(()=>{const el=document.getE
  el.scrollIntoView({behavior:"smooth",block:"start"});
  const v=el.querySelector("video");if(v){stopAudio();const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}},90)}
 function videoChip(u){const v=lessonVideo(u);
- return v?`<button class="uvid on" onclick="openUnitVideo('${u.uid}')" aria-label="Ver el video explicativo de ${esc(u.es)}, ${v.durLong}"><span class="uvplay">${ic("play",12)}</span>Ver video<span class="uvdur">${v.dur}</span></button>`
- :`<button class="uvid" onclick="openUnitVideo('${u.uid}')" aria-label="El video explicativo de ${esc(u.es)} está en camino. Abrir la lección"><span class="uvplay">${ic("play",11)}</span>Video en camino</button>`}
+ return v?`<button class="uvid on" data-act="openUnitVideo" data-a0="s:${u.uid}" aria-label="Ver el video explicativo de ${esc(u.es)}, ${v.durLong}"><span class="uvplay">${ic("play",12)}</span>Ver video<span class="uvdur">${v.dur}</span></button>`
+ :`<button class="uvid" data-act="openUnitVideo" data-a0="s:${u.uid}" aria-label="El video explicativo de ${esc(u.es)} está en camino. Abrir la lección"><span class="uvplay">${ic("play",11)}</span>Video en camino</button>`}
 const unitOfTopic=t=>UNITS.find(u=>u.t===t);
 function doneCount(l){return UNITS.filter(u=>u.lvl===l&&S.done.has(u.uid)).length+(S.done.has("exam-"+l.id)?1:0)}
 function topicCard(t){const c=CATS[t.cat],u=unitOfTopic(t),v=t.voc.slice(0,3).map(x=>x[0]);
- return `<button class="topic" onclick="S.ctx=null;go('lesson',${t.i})">
+ return `<button class="topic" data-act="goLessonTopic" data-a0="n:${t.i}">
   <span class="tcover" style="background:${c.g}"><span class="covercat">${c.n}</span><span class="coverlv">${u?u.lvl.n:t.lv}</span>
    <span class="coverline">${esc(v[0]||t.key)}</span>
    ${v[1]?`<span class="coverline small">${esc(v.slice(1).join(" · "))}</span>`:""}</span>
   <span class="tbody"><h3>${esc(t.key)}</h3><span class="es">${t.es}</span>
   <span class="meta">${ic("vol")}Empezar<span class="arr">${ic("arr",17)}</span></span></span></button>`}
 function levelStrip(){return `<div class="routestrip">${COURSE.map((l,i)=>`
- ${i?`<span class="rline"></span>`:""}<button class="rnode" onclick="go('course','${l.id}')" aria-label="Nivel ${l.n}: ${l.title}">
+ ${i?`<span class="rline"></span>`:""}<button class="rnode" data-act="go" data-a0="s:course" data-a1="s:${l.id}" aria-label="Nivel ${l.n}: ${l.title}">
  <span class="rdot" style="background:${l.g}">${l.n}</span><b>${l.title}</b><span>${l.units.length} unidades</span></button>`).join("")}</div>`}
 function vHome(){
  const di=new Date().getDate()%DAILY.length,day=DAILY[di];
@@ -2654,30 +2787,30 @@ function vHome(){
   <div class="hero-in">
    <h1>Learn English, <em>step by step.</em></h1>
    <p>10 minutos al día. Gratis.</p>
-   <div class="hero-cta"><button class="btn btn-red" onclick="go('course')">${ic("trend")}Empezar el curso A1 a C2</button>
-   <button class="btn btn-glass" onclick="goBankDeck()">${ic("az")}Practicar vocabulario</button></div>
+   <div class="hero-cta"><button class="btn btn-red" data-act="go" data-a0="s:course">${ic("trend")}Empezar el curso A1 a C2</button>
+   <button class="btn btn-glass" data-act="goBankDeck">${ic("az")}Practicar vocabulario</button></div>
   </div></section>
 
  ${todayPlanHtml()}
 
  <div class="dayband"><div class="dnum">FRASE<br>DEL DÍA</div>
   <div><b class="en">“${day[0]}”</b><span class="es">${day[1]}</span></div>
-  <button class="btn btn-navy sm" onclick="playA('assets/audio/daily-${di}.mp3',1,this)">${ic("vol")}Escuchar</button></div>
+  <button class="btn btn-navy sm" data-act="playA" data-a0="s:assets/audio/daily-${di}.mp3" data-a1="n:1" data-a2="t:">${ic("vol")}Escuchar</button></div>
 
  ${rec?`<div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("cpu")}</span>
   <div style="flex:1;min-width:220px"><b>Tu coach dice: ${esc(rec.why)}</b><p>${esc(rec.detail)}</p></div>
-  <button class="btn btn-red sm" onclick="${rec.action}">${esc(rec.cta)} ${ic("arr",15)}</button></div>`:""}
+  <button class="btn btn-red sm" data-actstr="${rec.action}">${esc(rec.cta)} ${ic("arr",15)}</button></div>`:""}
 
  <div class="paths">
-  <button class="path a" onclick="go('course')"><span class="ring"></span><span class="tag">Curso completo · gratis</span>
+  <button class="path a" data-act="go" data-a0="s:course"><span class="ring"></span><span class="tag">Curso completo · gratis</span>
    <h3>Curso A1 a C2 · 66 lecciones</h3>
    <span class="go">Ver la ruta completa ${ic("arr",16)}</span></button>
-  <button class="path b" onclick="goBank('all')"><span class="ring"></span><span class="tag">Vocabulario · gratis</span>
+  <button class="path b" data-act="goBank" data-a0="s:all"><span class="ring"></span><span class="tag">Vocabulario · gratis</span>
    <h3>Más de 10.000 palabras en tarjetas</h3>
    <span class="go">Buscar palabras ${ic("arr",16)}</span></button>
  </div>
  ${levelStrip()}
- <div class="skills">${SKILLS.map(s=>`<button class="skill" onclick="${s[0]==="flash"?"go('vocab')":`goPractice('${s[0]}')`}"><span class="sic" style="background:${s[4]}">${ic(s[3])}</span><b>${s[1]}</b></button>`).join("")}</div>
+ <div class="skills">${SKILLS.map(s=>`<button class="skill" data-actstr="${s[0]==="flash"?"go('vocab')":`goPractice('${s[0]}')`}"><span class="sic" style="background:${s[4]}">${ic(s[3])}</span><b>${s[1]}</b></button>`).join("")}</div>
 
  ${vocabHomeBand()}
 
@@ -2688,7 +2821,7 @@ function vHome(){
  ${hardSection()}
 
  <div class="sechead"><div><span class="eyebrow">Empieza por aquí</span><h2 class="sec">Temas que se usan mucho</h2></div>
- <button class="btn btn-ghost sm" onclick="go('learn')">Todos los temas ${ic("arr",15)}</button></div>
+ <button class="btn btn-ghost sm" data-act="go" data-a0="s:learn">Todos los temas ${ic("arr",15)}</button></div>
  <div class="topics">${["Vocabulary","How are you","Telling the time","Tenses","Prepositions","Conversation subjects"].map(k=>topicCard(topics.find(t=>t.key===k))).join("")}</div>
 
  ${freeSection()}
@@ -2702,16 +2835,19 @@ function vocabHomeBand(){const w=wordOfDay();return `
    <p>Cada palabra con su imagen y su audio.</p>
 </div>
    <div style="display:flex;gap:9px;flex-wrap:wrap">
-    <button class="btn btn-ghost sm" onclick="goBankDeck()">${ic("cards",15)}Adivinar significados</button>
-    <button class="btn btn-red sm" onclick="goBank('all')">${ic("search",15)}Buscar palabras</button>
+    <button class="btn btn-ghost sm" data-act="goBankDeck">${ic("cards",15)}Adivinar significados</button>
+    <button class="btn btn-red sm" data-act="goBank" data-a0="s:all">${ic("search",15)}Buscar palabras</button>
    </div></div>
-  <div class="lvgrid">${BANK_LV.map(lv=>`<button class="lvcard" onclick="goBank('${lv}')" aria-label="Explorar las palabras ${lv}">
+  <form class="homeq" data-submit="goTranslator" data-a0="q:">
+   <input name="q" placeholder="Traductor: busca una palabra en inglés o en español…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar una palabra en el traductor">
+   <button class="btn btn-navy" type="submit">${ic("search",16)}Traducir</button></form>
+  <div class="lvgrid" style="margin-top:16px">${BANK_LV.map(lv=>`<button class="lvcard" data-act="goBank" data-a0="s:${lv}" aria-label="Explorar las palabras ${lv}">
    <b>${lv}</b><span>${masDe(bankPool(lv).length)} palabras</span></button>`).join("")}</div>
   <div class="wotd">${wordArt(w.en,w.es)}
    <div class="wtx"><span class="eyebrow" style="margin:0">Palabra del día</span>
     <b>${esc(w.en)}</b><span>${esc(w.es)}</span></div>
-   <div class="wbtns"><button class="btn btn-navy sm" data-w="${esc(w.en)}" onclick="speak(this.dataset.w)">${ic("vol",15)}Escucharla</button>
-    <button class="btn btn-ghost sm" onclick="goBankWord('${esc(w.en)}')">Verla en Vocabulario</button></div>
+   <div class="wbtns"><button class="btn btn-navy sm" data-w="${esc(w.en)}" data-act="speak" data-a0="d:w">${ic("vol",15)}Escucharla</button>
+    <button class="btn btn-ghost sm" data-act="goBankWord" data-a0="s:${esc(w.en)}">Verla en Vocabulario</button></div>
   </div>
  </section>`}
 function goBank(lv){PR.f={mode:"explore",lv,deck:[],n:0,known:0,flip:false,q:"",page:0,theme:""};S.tab="flash";go("vocab")}
@@ -2752,8 +2888,8 @@ function vCourse(focus){
   <div class="cprog"><div class="prog" style="flex:1;background:rgba(255,255,255,.16)"><i style="width:${Math.round(done/total*100)}%"></i></div>
    <b>${done} de ${total}</b><span>de esta sesión</span></div>
   <div class="hero-cta" style="margin-top:20px">
-   ${nxt?`<button class="btn btn-red" onclick="openUnit('${nxt.uid}')">${ic("play",16)}${done?"Seguir":"Empezar"}: ${esc(nxt.es)}</button>`:`<button class="btn btn-red" onclick="go('jobs')">${ic("trophy")}Curso completo. A empleo</button>`}
-   <button class="btn btn-glass" onclick="go('level')">${ic("target")}No sé mi nivel · examen de 5 min</button></div>
+   ${nxt?`<button class="btn btn-red" data-act="openUnit" data-a0="s:${nxt.uid}">${ic("play",16)}${done?"Seguir":"Empezar"}: ${esc(nxt.es)}</button>`:`<button class="btn btn-red" data-act="go" data-a0="s:jobs">${ic("trophy")}Curso completo. A empleo</button>`}
+   <button class="btn btn-glass" data-act="go" data-a0="s:level">${ic("target")}No sé mi nivel · examen de 5 min</button></div>
  </section>
  ${levelStrip()}
  <div class="rhythm">
@@ -2761,13 +2897,13 @@ function vCourse(focus){
    <p style="margin-top:10px"><b style="color:var(--red2)">${Object.keys(LESSON_VIDEOS).length} de ${UNITS.length} videos listos.</b></p></div>
   <div><b>Salta si quieres</b><p>Nada está bloqueado.</p></div>
   <div><b>Guarda tu avance</b><p>Copia tu código al salir.</p>
-   <div class="coderow"><button class="btn btn-navy sm" onclick="copyText(progressCode())">Copiar mi código</button>
+   <div class="coderow"><button class="btn btn-navy sm" data-act="copyProgress">Copiar mi código</button>
    <input id="codein" class="light" placeholder="Pega tu código aquí" aria-label="Código de progreso">
-   <button class="btn btn-ghost sm" onclick="restoreCode()">Restaurar</button></div></div>
+   <button class="btn btn-ghost sm" data-act="restoreCode">Restaurar</button></div></div>
  </div>
  <div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("bulb")}</span>
   <div style="flex:1;min-width:220px"><b>¿Te trabas siempre en lo mismo?</b></div>
-  <button class="btn btn-red sm" onclick="go('hard')">Lo que más cuesta ${ic("arr",15)}</button></div>
+  <button class="btn btn-red sm" data-act="go" data-a0="s:hard">Lo que más cuesta ${ic("arr",15)}</button></div>
  ${featuredBand()}
  ${COURSE.map(l=>{const units=UNITS.filter(u=>u.lvl===l),dc=doneCount(l),examDone=S.done.has("exam-"+l.id);
   return `<section class="levelsec" id="lvl-${l.id}">
@@ -2783,13 +2919,13 @@ function vCourse(focus){
    <p>Lo escuchas en una llamada, lo partes en 3 bloques y lo practicas hasta que salga solo.</p>
    <div class="bechips"><span>I am</span><span>You · We · They are</span><span>He · She · It is</span><span>Edad, hambre y frío también van aquí</span></div></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1">
-    <button class="btn btn-red" onclick="openUnitVideo('${bu.uid}')">${ic("play",16)}Ver el video · ${lessonVideo(bu).dur}</button>
-    <button class="btn btn-glass" onclick="openUnit('${bu.uid}')">${S.done.has(bu.uid)?"Repasar la lección":"Hacer la lección"} ${ic("arr",16)}</button></div>
+    <button class="btn btn-red" data-act="openUnitVideo" data-a0="s:${bu.uid}">${ic("play",16)}Ver el video · ${lessonVideo(bu).dur}</button>
+    <button class="btn btn-glass" data-act="openUnit" data-a0="s:${bu.uid}">${S.done.has(bu.uid)?"Repasar la lección":"Hacer la lección"} ${ic("arr",16)}</button></div>
   </div>`})():""}
   <div class="unitlist">
    ${units.map((u,i)=>`<div class="unitrow ${u.key==="be"?"feat ":""}${S.done.has(u.uid)?"done":""}">
      <span class="unum" style="--c:${l.c}">${S.done.has(u.uid)?ic("check",16):i+1}</span>
-     <button class="umain" onclick="openUnit('${u.uid}')">
+     <button class="umain" data-act="openUnit" data-a0="s:${u.uid}">
       <b>${esc(u.title)}${u.key==="be"?` <span class="pill" style="background:#ffe3e9;color:var(--red2);vertical-align:2px">Destacada</span>`:""}</b><span>${esc(u.es)} · ${u.t?CATS[u.t.cat].n:"Gramática y uso"}</span></button>
      ${videoChip(u)}
      <span class="ubadges"><span class="ub">${ic("vol",13)}${u.ph.length} audios</span><span class="ub hide-sm">quiz</span></span>
@@ -2797,9 +2933,9 @@ function vCourse(focus){
     </div>`).join("")}
    <div class="unitrow examrow ${examDone?"done":""}">
      <span class="unum" style="--c:${l.c}">${examDone?ic("trophy",16):ic("target",16)}</span>
-     <button class="umain" onclick="startExam('${l.id}')"><b>Examen del nivel ${l.n}</b>
+     <button class="umain" data-act="startExam" data-a0="s:${l.id}"><b>Examen del nivel ${l.n}</b>
       <span>${l.exam.length} preguntas · se aprueba con ${Math.ceil(l.exam.length*.66)} · ${examDone?"ya lo pasaste, puedes repetirlo":"ciérralo y sube de nivel"}</span></button>
-     <button class="btn btn-red sm" onclick="startExam('${l.id}')">${examDone?"Repetir":"Hacer el examen"}</button>
+     <button class="btn btn-red sm" data-act="startExam" data-a0="s:${l.id}">${examDone?"Repetir":"Hacer el examen"}</button>
    </div>
   </div></section>`}).join("")}
  ${freeSection()}
@@ -2828,8 +2964,8 @@ function courseBar(u){const i=UNITS.indexOf(u),next=UNITS[i+1],lastOfLevel=!next
   <div style="flex:1;min-width:200px"><b>Unidad ${i+1} de ${UNITS.length} · Nivel ${u.lvl.n}</b>
   <p>${S.done.has(u.uid)?"Lección hecha: la web lo detectó cuando terminaste los ejercicios. Repásala cuando quieras.":"Termina los ejercicios y la web marca la lección hecha sola. No tienes que marcar nada."}</p></div>
   ${S.done.has(u.uid)?`<span class="btn btn-ghost sm" style="cursor:default">${ic("check",15)}Hecha</span>`:""}
-  ${lastOfLevel?`<button class="btn btn-red sm" onclick="startExam('${u.lvl.id}')">${ic("target",15)}Examen del nivel ${u.lvl.n}</button>`
-   :`<button class="btn btn-red sm" onclick="openUnit('${next.uid}')">Siguiente: ${esc(next.es)} ${ic("arr",15)}</button>`}
+  ${lastOfLevel?`<button class="btn btn-red sm" data-act="startExam" data-a0="s:${u.lvl.id}">${ic("target",15)}Examen del nivel ${u.lvl.n}</button>`
+   :`<button class="btn btn-red sm" data-act="openUnit" data-a0="s:${next.uid}">Siguiente: ${esc(next.es)} ${ic("arr",15)}</button>`}
  </div>`}
 function refreshCourseBar(){const el=$("#coursebar"),u=unitById(S.ctx);if(el&&u)el.outerHTML=courseBar(u)}
 let EX=null;
@@ -2844,22 +2980,22 @@ function renderExam(){const l=EX.l;
     <h2 class="sec" style="margin-top:18px">${pass?(l.id==="C2"?"C2 cerrado. En serio, felicidades.":"Nivel "+l.n+" aprobado."):"Todavía no, y eso también es información."}</h2>
     <p style="color:var(--mut);line-height:1.65;margin:12px auto 0;max-width:520px">${ok} de ${l.exam.length} correctas. ${pass?(next?"Lo que sigue es "+next.n+": "+next.sub.toLowerCase()+".":"Ya no hay nivel más arriba: lo que queda es usarlo, y para eso está el portafolio y el empleo."):"Repasa las unidades de las preguntas que fallaste — tu coach ya las anotó — y vuelve en unos días. Repetirlo hoy mismo solo mide tu memoria de hoy."}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px">
-     ${pass&&next?`<button class="btn btn-red" onclick="go('course','${next.id}')">Entrar a ${next.n} ${ic("arr",16)}</button>`:""}
-     ${pass&&!next?`<button class="btn btn-red" onclick="go('jobs')">Ver empleo y verificación</button>`:""}
-     <button class="btn btn-ghost" onclick="go('course','${l.id}')">Volver al nivel ${l.n}</button>
-     <button class="btn btn-ghost" onclick="go('coach')">Qué recomienda mi coach</button></div>
+     ${pass&&next?`<button class="btn btn-red" data-act="go" data-a0="s:course" data-a1="s:${next.id}">Entrar a ${next.n} ${ic("arr",16)}</button>`:""}
+     ${pass&&!next?`<button class="btn btn-red" data-act="go" data-a0="s:jobs">Ver empleo y verificación</button>`:""}
+     <button class="btn btn-ghost" data-act="go" data-a0="s:course" data-a1="s:${l.id}">Volver al nivel ${l.n}</button>
+     <button class="btn btn-ghost" data-act="go" data-a0="s:coach">Qué recomienda mi coach</button></div>
    </div></div>`;window.scrollTo({top:0});return}
  const q=l.exam[EX.n];
  $("#app").innerHTML=`<div class="view" style="max-width:780px;margin:0 auto">
-  <button class="back" onclick="go('course','${l.id}')">${ic("back")}Nivel ${l.n}</button>
+  <button class="back" data-act="go" data-a0="s:course" data-a1="s:${l.id}">${ic("back")}Nivel ${l.n}</button>
   <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
    <span class="pill" style="background:${l.c};color:#fff">Examen ${l.n} · ${EX.n+1} de ${l.exam.length}</span>
    <div class="prog" style="flex:1"><i style="width:${EX.n/l.exam.length*100}%"></i></div></div>
   <div class="panel" style="padding:clamp(22px,4vw,36px)">
    <p style="font-family:var(--disp);font-size:clamp(21px,3.4vw,30px);font-weight:700;line-height:1.35;margin-bottom:24px">${esc(q[0]).replace("___",'<span style="color:var(--red);border-bottom:3px solid var(--amber);padding:0 6px">___</span>')}</p>
-   ${q[1].map((o,j)=>`<button class="qopt ${EX.picked!==null?(j===q[2]?"ok":EX.picked===j?"no":""):""}" ${EX.picked!==null?"disabled":""} onclick="pickExam(${j})"><span class="L">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}
+   ${q[1].map((o,j)=>`<button class="qopt ${EX.picked!==null?(j===q[2]?"ok":EX.picked===j?"no":""):""}" ${EX.picked!==null?"disabled":""} data-act="pickExam" data-a0="n:${j}"><span class="L">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}
    ${EX.picked!==null?`<div class="explain ${EX.picked===q[2]?"ok":"no"}">${esc(q[3])}</div>
-   <button class="btn btn-red" onclick="EX.n++;EX.picked=null;renderExam()">${EX.n+1>=l.exam.length?"Ver resultado":"Siguiente"} ${ic("arr",16)}</button>`:""}
+   <button class="btn btn-red" data-act="examNext">${EX.n+1>=l.exam.length?"Ver resultado":"Siguiente"} ${ic("arr",16)}</button>`:""}
   </div></div>`}
 function pickExam(j){const q=EX.l.exam[EX.n];EX.picked=j;EX.ok[EX.n]=j===q[2];answerSound(EX.ok[EX.n]);
  if(j!==q[2])track("error","Nivel "+EX.l.n,false);renderExam()}
@@ -3236,13 +3372,13 @@ function renderPlayer(scroll){
   <div class="prog" role="progressbar" aria-label="Avance de la lección" aria-valuenow="${PL.i+1}" aria-valuemin="1" aria-valuemax="${n}"><i style="width:${Math.round((PL.i+1)/n*100)}%"></i></div>
   <span class="pscore">${ic("check")}${okN} · ${PL.xp} XP</span></div>
  <details class="pindex"><summary>${ic("cards",14)} Ver los pasos de la lección</summary>
-  <div class="pdots">${PL.steps.map((x,i)=>`<button class="${i===PL.i?"cur":EXK.includes(x.k)&&stepDone(x)?(x.ok?"done":"miss"):x.seen?"done":""}" onclick="plGo(${i})"><b>${i+1}</b>${esc(x.t)}</button>`).join("")}</div></details>
+  <div class="pdots">${PL.steps.map((x,i)=>`<button class="${i===PL.i?"cur":EXK.includes(x.k)&&stepDone(x)?(x.ok?"done":"miss"):x.seen?"done":""}" data-act="plGo" data-a0="n:${i}"><b>${i+1}</b>${esc(x.t)}</button>`).join("")}</div></details>
  <div class="lstep">${body}${s.k==="final"?"":feedHtml(s)}</div>
  <div class="pfoot">
-  <button class="btn btn-ghost" ${PL.i===0?"disabled":""} onclick="plBack()">${ic("back",16)}Atrás</button>
-  ${EXK.includes(s.k)&&!stepDone(s)?`<button class="skip" onclick="plSkip()">Saltar este ejercicio</button>`:""}
+  <button class="btn btn-ghost" ${PL.i===0?"disabled":""} data-act="plBack">${ic("back",16)}Atrás</button>
+  ${EXK.includes(s.k)&&!stepDone(s)?`<button class="skip" data-act="plSkip">Saltar este ejercicio</button>`:""}
   <span class="grow"></span>
-  ${last?"":`<button class="btn btn-red" ${stepDone(s)?"":"disabled"} onclick="plNext()">${EXK.includes(s.k)?"Seguir":"Continuar"} ${ic("arr",16)}</button>`}
+  ${last?"":`<button class="btn btn-red" ${stepDone(s)?"":"disabled"} data-act="plNext">${EXK.includes(s.k)?"Seguir":"Continuar"} ${ic("arr",16)}</button>`}
  </div>`;
  if(scroll)el.scrollIntoView({behavior:"smooth",block:"start"});
  const inp=$("#plwrite");if(inp&&s.refocus){s.refocus=false;inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}
@@ -3253,7 +3389,7 @@ function rTeach(s){
  ${s.main?`<p class="lq">${s.main}</p>`:`<h2>${esc(s.t)}</h2>`}
  ${s.html||""}
  ${s.ex?`<div class="lex"><div class="en">${esc(s.ex.en)}</div>
-   ${s.ex.src?`<button class="btn btn-navy sm" style="margin-top:13px" onclick="playA('${s.ex.src}',1,this)">${ic("vol",15)}Escucharla</button>`:""}
+   ${s.ex.src?`<button class="btn btn-navy sm" style="margin-top:13px" data-act="playA" data-a0="s:${s.ex.src}" data-a1="n:1" data-a2="t:">${ic("vol",15)}Escucharla</button>`:""}
    ${s.ex.es?`<details class="trev"><summary>Ver la traducción</summary><p class="es">${esc(s.ex.es)}</p></details>`:""}</div>`:""}
  ${s.body?`<details class="why"><summary>¿Por qué? Toca para verlo</summary><div class="lbody">${s.body}</div></details>`:""}
  ${s.more||""}`;
@@ -3265,10 +3401,10 @@ function rMC(s){
  <p class="lq">${esc(s.q).replace(/___/g,'<span class="blankw">___</span>')}</p>
  ${s.art?`<div class="mc-art">${wordArt(s.art[0],s.art[1])}</div>`:""}
  ${s.hint?`<p class="lhint">${esc(s.hint)}</p>`:""}
- ${s.audio?`<div class="bigplay"><button class="bp" aria-label="Escuchar la frase" onclick="playA('${s.audio.src}',1,this)">${ic("vol")}</button>
-   <button class="btn btn-ghost sm" onclick="playA('${s.audio.src}',.72,this)">Lento</button>
+ ${s.audio?`<div class="bigplay"><button class="bp" aria-label="Escuchar la frase" data-act="playA" data-a0="s:${s.audio.src}" data-a1="n:1" data-a2="t:">${ic("vol")}</button>
+   <button class="btn btn-ghost sm" data-act="playA" data-a0="s:${s.audio.src}" data-a1="n:.72" data-a2="t:">Lento</button>
    <span class="lhint" style="margin:0">Escúchala las veces que quieras antes de responder.</span></div>`:""}
- <div class="lopts ${short?"short":""}">${s.opts.map((o,j)=>`<button class="qopt ${done?(j===s.a?"ok":s.picked===j?"no":""):""}" ${done?"disabled":""} onclick="plPick(${j})"><span class="L">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}</div>`;
+ <div class="lopts ${short?"short":""}">${s.opts.map((o,j)=>`<button class="qopt ${done?(j===s.a?"ok":s.picked===j?"no":""):""}" ${done?"disabled":""} data-act="plPick" data-a0="n:${j}"><span class="L">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}</div>`;
 }
 function plPick(j){
  const s=plStep();if(s.picked!==null&&s.picked!==undefined)return;
@@ -3279,7 +3415,7 @@ function rMatch(s){
   const txt=side==="l"?s.pairs[id][0]:s.pairs[id][1];
   const done=s.matched.includes(id);
   const cls=done?"done":s.shake&&s.shake[side]===id?"wrong":side==="l"&&s.sel===id?"sel":"";
-  return `<button class="pair ${cls}" ${done?"disabled":""} onclick="plPair('${side}',${id})">${esc(txt)}</button>`;
+  return `<button class="pair ${cls}" ${done?"disabled":""} data-act="plPair" data-a0="s:${side}" data-a1="n:${id}">${esc(txt)}</button>`;
  };
  return `${kindHtml("cards","Aparea las parejas")}
  <p class="lq">${esc(s.q||"¿Qué va con qué?")}</p>
@@ -3315,9 +3451,9 @@ function rWrite(s){
   <input id="plwrite" value="${esc(s.checked?(s.ok?s.val:s.answer):(s.val||""))}" ${s.checked?"disabled":""}
    class="${s.checked?(s.ok?"ok":"no"):""}" placeholder="La palabra en inglés" aria-label="Escribe la palabra que falta"
    autocomplete="off" autocapitalize="none" spellcheck="false"
-   onkeydown="if(event.key==='Enter')plCheckWrite()">
-  ${s.checked?"":`<button class="btn btn-navy" onclick="plCheckWrite()">Comprobar</button>
-  <button class="skip" style="font-size:13.5px;font-weight:800;color:var(--mut);padding:12px 6px" onclick="plRevealWrite()">No la sé</button>`}
+   data-keydown="plCheckWrite" data-enter="1">
+  ${s.checked?"":`<button class="btn btn-navy" data-act="plCheckWrite">Comprobar</button>
+  <button class="skip" style="font-size:13.5px;font-weight:800;color:var(--mut);padding:12px 6px" data-act="plRevealWrite">No la sé</button>`}
  </div>`;
 }
 function plCheckWrite(){
@@ -3338,12 +3474,12 @@ function rBuild(s){
  <p class="lhint">Toca las palabras en orden. Si te equivocas, toca una palabra puesta para quitarla.</p>
  ${s.hint2&&!s.checked?`<div class="lfeed no" style="margin-top:16px"><span class="fi">${ic("bulb")}</span><div><b>Casi</b><p>${esc(s.hint2)}</p></div></div>`:""}
  <div class="placed ${s.checked?(s.ok?"ok":"no"):""}" aria-label="Tu frase">
-  ${placed.length?placed.map((id,pos)=>`<button class="tile" ${s.checked?"disabled":""} onclick="plUntile(${pos})">${esc(s.words[id])}</button>`).join(""):`<span class="ph">Tu frase va aquí…</span>`}
+  ${placed.length?placed.map((id,pos)=>`<button class="tile" ${s.checked?"disabled":""} data-act="plUntile" data-a0="n:${pos}">${esc(s.words[id])}</button>`).join(""):`<span class="ph">Tu frase va aquí…</span>`}
  </div>
- <div class="tiles">${s.tiles.map(id=>`<button class="tile" ${placed.includes(id)||s.checked?"disabled":""} onclick="plTile(${id})">${esc(s.words[id])}</button>`).join("")}</div>
+ <div class="tiles">${s.tiles.map(id=>`<button class="tile" ${placed.includes(id)||s.checked?"disabled":""} data-act="plTile" data-a0="n:${id}">${esc(s.words[id])}</button>`).join("")}</div>
  ${s.checked?"":`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-   <button class="btn btn-navy" ${placed.length===s.words.length?"":"disabled"} onclick="plCheckBuild()">Comprobar</button>
-   ${placed.length?`<button class="btn btn-ghost sm" onclick="plClearBuild()">Empezar de nuevo</button>`:""}</div>`}`;
+   <button class="btn btn-navy" ${placed.length===s.words.length?"":"disabled"} data-act="plCheckBuild">Comprobar</button>
+   ${placed.length?`<button class="btn btn-ghost sm" data-act="plClearBuild">Empezar de nuevo</button>`:""}</div>`}`;
 }
 function plTile(id){const s=plStep();if(!s.placed.includes(id))s.placed.push(id);renderPlayer(false)}
 function plUntile(pos){plStep().placed.splice(pos,1);renderPlayer(false)}
@@ -3387,9 +3523,9 @@ function rSpeak(s){
  ${s.transcript?`<p class="lhint" style="margin-top:14px">Te oí decir: <b style="color:var(--navy)">“${esc(s.transcript)}”</b></p>`:""}
  ${s.msg&&!s.checked?`<p class="lhint" style="margin-top:14px">${esc(s.msg)}</p>`:""}
  <div class="speakbox">
-  ${s.src?`<button class="btn btn-navy" onclick="playA('${s.src}',1,this)">${ic("vol",16)}Escucharla</button>
-  <button class="btn btn-ghost sm" onclick="playA('${s.src}',.72,this)">Lento</button>`:""}
-  ${s.checked?"":`<button class="micbtn ${s.listening?"on":""}" style="width:60px;height:60px" onclick="plMic()" aria-label="${s.listening?"Parar el micrófono":"Decirla con el micrófono"}">${ic(s.listening?"stop":"mic")}</button>
+  ${s.src?`<button class="btn btn-navy" data-act="playA" data-a0="s:${s.src}" data-a1="n:1" data-a2="t:">${ic("vol",16)}Escucharla</button>
+  <button class="btn btn-ghost sm" data-act="playA" data-a0="s:${s.src}" data-a1="n:.72" data-a2="t:">Lento</button>`:""}
+  ${s.checked?"":`<button class="micbtn ${s.listening?"on":""}" style="width:60px;height:60px" data-act="plMic" aria-label="${s.listening?"Parar el micrófono":"Decirla con el micrófono"}">${ic(s.listening?"stop":"mic")}</button>
   <span style="font-size:13.5px;font-weight:800;color:var(--mut)">${s.listening?"Te estoy oyendo… habla ahora":"Toca y dila"}</span>`}
  </div>
  ${s.checked?"":`<p class="lhint" style="margin-top:12px">La web necesita oírte para contar este ejercicio. Sin micrófono, sáltalo: no cuenta como hecho.</p>`}`;
@@ -3428,10 +3564,10 @@ function rCards(s){
  return `${kindHtml("cards","Palabras nuevas")}
  <p class="lq">Toca cada tarjeta y di la traducción antes de mirar.</p>
  <p class="lhint"><span id="plcardn">${s.flipped.length} de ${s.voc.length} vistas</span> · después las vas a aparear, así que vale la pena.</p>
- <div class="vgrid" style="margin-top:20px">${s.voc.map((v,j)=>`<button class="vcard ${s.flipped.includes(j)?"flip":""}" onclick="plFlip(this,${j})"><span class="vin">
+ <div class="vgrid" style="margin-top:20px">${s.voc.map((v,j)=>`<button class="vcard ${s.flipped.includes(j)?"flip":""}" data-act="plFlip" data-a0="t:" data-a1="n:${j}"><span class="vin">
   <span class="vf front"><span>English</span>${wordArt(v[0],v[1])}<b>${esc(v[0])}</b></span>
   <span class="vf backf"><span>Español</span>${wordArt(v[0],v[1])}<b>${esc(v[1])}</b></span></span></button>`).join("")}</div>
- ${s.src?`<button class="btn btn-ghost sm" style="margin-top:18px" onclick="playA('${s.src}',.9,this)">${ic("vol",15)}Escucharlas todas</button>`:""}`;
+ ${s.src?`<button class="btn btn-ghost sm" style="margin-top:18px" data-act="playA" data-a0="s:${s.src}" data-a1="n:.9" data-a2="t:">${ic("vol",15)}Escucharlas todas</button>`:""}`;
 }
 function plFlip(btn,j){
  const s=plStep();btn.classList.toggle("flip");
@@ -3534,10 +3670,10 @@ function speakStep(u,pi){
  return {k:"speak",t:"Pronunciar",en:p[0],es:p[1],src:audioSrc(u,i)};
 }
 function reviewPhrasesHtml(u){
- return u.ph.map((p,i)=>`<div class="phrase"><button class="play" aria-label="Escuchar la frase ${i+1}" onclick="playA('${audioSrc(u,i)}',1,this)">${ic("play")}</button>
+ return u.ph.map((p,i)=>`<div class="phrase"><button class="play" aria-label="Escuchar la frase ${i+1}" data-act="playA" data-a0="s:${audioSrc(u,i)}" data-a1="n:1" data-a2="t:">${ic("play")}</button>
   <div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>
-  <button class="slow" onclick="playA('${audioSrc(u,i)}',.72,this)">LENTO</button></div>`).join("")+
-  `<button class="btn btn-navy sm" style="margin-top:6px" onclick="playAll('${u.slug}',${u.ph.length},this)">${ic("play",15)}Escuchar todas seguidas</button>`;
+  <button class="slow" data-act="playA" data-a0="s:${audioSrc(u,i)}" data-a1="n:.72" data-a2="t:">LENTO</button></div>`).join("")+
+  `<button class="btn btn-navy sm" style="margin-top:6px" data-act="playAll" data-a0="s:${u.slug}" data-a1="n:${u.ph.length}" data-a2="t:">${ic("play",15)}Escuchar todas seguidas</button>`;
 }
 
 /* --- hablar libre: errores bienvenidos --- */
@@ -3548,7 +3684,7 @@ function rFree(s){
  ${s.transcript?`<div class="lex"><p style="font-size:15.5px;line-height:1.65;color:#243352">“${esc(s.transcript)}”</p></div>`:""}
  ${s.msg&&!s.checked?`<p class="lhint" style="margin-top:14px">${esc(s.msg)}</p>`:""}
  ${s.checked?"":`<div class="speakbox">
-  <button class="micbtn ${s.listening?"on":""}" style="width:66px;height:66px" onclick="plFreeMic()" aria-label="${s.listening?"Terminar de hablar":"Empezar a hablar"}">${ic(s.listening?"stop":"mic")}</button>
+  <button class="micbtn ${s.listening?"on":""}" style="width:66px;height:66px" data-act="plFreeMic" aria-label="${s.listening?"Terminar de hablar":"Empezar a hablar"}">${ic(s.listening?"stop":"mic")}</button>
   <span style="font-size:14px;font-weight:800;color:var(--mut)">${s.listening?`Te estoy oyendo… <span id="plclock">0</span> s · toca para terminar`:"Toca y habla. Yo cuento el tiempo."}</span>
  </div>
  <p class="lhint" style="margin-top:12px">La web necesita oírte para contar este ejercicio. Sin micrófono, sáltalo: no cuenta como hecho.</p>`}`;
@@ -3650,21 +3786,21 @@ function vReview(){
     <span class="big" style="width:76px;height:76px;margin:0 auto;border-radius:50%;background:#e7f8f1;color:#067a5a;display:grid;place-items:center">${ic("check")}</span>
     <h2 class="sec" style="margin-top:16px">${total?"Repaso al día.":"Todavía no hay nada que repasar."}</h2>
     <p class="hint" style="max-width:480px;margin:10px auto 18px;font-size:14.5px">${total?`Tienes ${total} palabras y frases en tu memoria. El próximo repaso toca <b>${fmtDay(next.due)}</b>. Hoy te conviene una lección corta nueva.`:"Termina una lección y sus palabras y frases quedan programadas solas: mañana, a los 3 días, a la semana y al mes."}</p>
-    <button class="btn btn-red" onclick="go('course')">${ic("trend",16)}Hacer una lección corta</button>
+    <button class="btn btn-red" data-act="go" data-a0="s:course">${ic("trend",16)}Hacer una lección corta</button>
    </div>`}
  ${total?`<div class="coachband" style="max-width:800px;margin:18px auto 0"><span class="sic" style="background:var(--navy);margin:0">${ic("refresh")}</span>
   <div style="flex:1;min-width:220px"><b>Tu memoria viaja en tu código</b>
   <p>Sin cuentas todavía, tus fechas de repaso se guardan cuando copias tu código de progreso en el curso. Cópialo al terminar y pégalo mañana.</p></div>
-  <button class="btn btn-navy sm" onclick="copyText(progressCode())">Copiar mi código</button></div>`:""}
+  <button class="btn btn-navy sm" data-act="copyProgress">Copiar mi código</button></div>`:""}
  ${pathBand()}
  </div>`;
  if(items.length){
   const steps=shuffle(items).map(reviewStep);
   steps.push({k:"final",t:"Repaso terminado",
    sub:"Lo que acertaste vuelve más tarde. Lo que fallaste vuelve hoy mismo, que es cuando todavía se puede rescatar.",
-   actions:`<button class="btn btn-red" onclick="go('course')">${ic("trend",16)}Una lección corta ahora</button>
-    <button class="btn btn-ghost" onclick="copyText(progressCode())">Copiar mi código</button>
-    ${due.length>12?`<button class="btn btn-ghost" onclick="vReview()">Seguir con el repaso (${due.length-12} más)</button>`:""}`});
+   actions:`<button class="btn btn-red" data-act="go" data-a0="s:course">${ic("trend",16)}Una lección corta ahora</button>
+    <button class="btn btn-ghost" data-act="copyProgress">Copiar mi código</button>
+    ${due.length>12?`<button class="btn btn-ghost" data-act="vReview">Seguir con el repaso (${due.length-12} más)</button>`:""}`});
   startPlayer(steps,null);
  }
 }
@@ -3677,19 +3813,19 @@ function todayPlanHtml(){
    <h2 class="sec">Practica hoy!</h2></div>
    <span class="pscore" style="font-size:14px;padding:9px 16px">${ic("zap")}${r?r+(r===1?" día de racha":" días de racha"):"Sin racha todavía"} · ${hoy} ejercicios hoy</span></div>
   <div class="todaygrid">
-   ${srsCount()?`<button class="todaycard" onclick="go('review')"><span class="sic" style="background:var(--navy)">${ic("refresh")}</span>
+   ${srsCount()?`<button class="todaycard" data-act="go" data-a0="s:review"><span class="sic" style="background:var(--navy)">${ic("refresh")}</span>
     <b>1 · Repasa</b><span>${due.length?due.length+(due.length===1?" tarjeta":" tarjetas"):"Nada vence hoy"}</span>
     <span class="go">${due.length?"Repasar ahora":"Ver mi memoria"} ${ic("arr",14)}</span></button>`
-   :!S.level?`<button class="todaycard" onclick="go('level')"><span class="sic" style="background:var(--navy)">${ic("target")}</span>
+   :!S.level?`<button class="todaycard" data-act="go" data-a0="s:level"><span class="sic" style="background:var(--navy)">${ic("target")}</span>
     <b>1 · Tu nivel</b><span>Examen corto de 5 minutos</span>
     <span class="go">Empezar ${ic("arr",14)}</span></button>`
-   :`<button class="todaycard" onclick="goPractice('listening')"><span class="sic" style="background:var(--navy)">${ic("ear")}</span>
+   :`<button class="todaycard" data-act="goPractice" data-a0="s:listening"><span class="sic" style="background:var(--navy)">${ic("ear")}</span>
     <b>1 · Escucha</b><span>Dictado con voz real</span>
     <span class="go">Empezar ${ic("arr",14)}</span></button>`}
-   <button class="todaycard" onclick="${nxt?`openUnit('${nxt.uid}')`:"go('course')"}"><span class="sic" style="background:var(--red)">${ic("trend")}</span>
+   <button class="todaycard" data-actstr="${nxt?`openUnit('${nxt.uid}')`:"go('course')"}"><span class="sic" style="background:var(--red)">${ic("trend")}</span>
     <b>2 · Una lección</b><span>${nxt?esc(nxt.es):"Curso completo"}</span>
     <span class="go">Empezar ${ic("arr",14)}</span></button>
-   <button class="todaycard" onclick="goBankDeck()"><span class="sic" style="background:var(--navy)">${ic("cards")}</span>
+   <button class="todaycard" data-act="goBankDeck"><span class="sic" style="background:var(--navy)">${ic("cards")}</span>
     <b>3 · Palabras</b><span>Adivina significados con imagen</span>
     <span class="go">Practicar ${ic("arr",14)}</span></button>
   </div></section>`;
@@ -3948,7 +4084,7 @@ if:{art:["If it rains,","we'll reschedule."],
 const partHead=(n,t)=>`<div class="parthead" id="parte-${n}"><span class="bn">${n}</span><div><h2>${t}</h2></div></div>`;
 function goPart(n){const el=$("#parte-"+n);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function hardCards(){return `<div class="hardgrid">${HARD.map((h,i)=>{const x=HARDX[h.id];return `
- <button class="hardcard" onclick="go('hard','${h.id}')">
+ <button class="hardcard" data-act="go" data-a0="s:hard" data-a1="s:${h.id}">
   <span class="hcover" style="background:${h.g}"><span class="covercat">Tema ${i+1} de ${HARD.length}</span><span class="coverlv">${h.lv}</span>
    ${x.art.map((a,j)=>`<span class="coverline${j?" small":""}">${esc(a)}</span>`).join("")}</span>
   <span class="hbody"><h3>${h.t}</h3><p>${h.why}</p>
@@ -3958,7 +4094,7 @@ function hardSection(){return `
   <div class="sechead" style="margin:0 0 6px"><div><span class="eyebrow">Gramática</span>
    <h2 class="sec">Lo que más cuesta</h2>
    </div>
-   <button class="btn btn-navy sm" onclick="go('hard')">Ver los nueve ${ic("arr",15)}</button></div>
+   <button class="btn btn-navy sm" data-act="go" data-a0="s:hard">Ver los nueve ${ic("arr",15)}</button></div>
   ${hardCards()}
  </section>`}
 function hardSteps(h,u,next){
@@ -4006,9 +4142,9 @@ function hardSteps(h,u,next){
   sub:"Lo que te llevas de este tema, en tres líneas.",
   html:`<div class="sumlist" style="text-align:left">${x.sum.map(t=>`<div><span class="ci">${ic("check",14)}</span><span>${esc(t)}</span></div>`).join("")}</div>`,
   review:h.call.map(c=>bePhrase(c[0],c[1],c[2])).join(""),
-  actions:`${u?`<button class="btn btn-red" onclick="openUnit('${u.uid}')">Lección completa del curso</button>`:""}
-   ${next?`<button class="btn btn-ghost" onclick="go('hard','${next.id}')">Siguiente: ${next.t} ${ic("arr",15)}</button>`
-    :`<button class="btn btn-ghost" onclick="go('hard')">Volver a los nueve</button>`}`});
+  actions:`${u?`<button class="btn btn-red" data-act="openUnit" data-a0="s:${u.uid}">Lección completa del curso</button>`:""}
+   ${next?`<button class="btn btn-ghost" data-act="go" data-a0="s:hard" data-a1="s:${next.id}">Siguiente: ${next.t} ${ic("arr",15)}</button>`
+    :`<button class="btn btn-ghost" data-act="go" data-a0="s:hard">Volver a los nueve</button>`}`});
  return steps;
 }
 function vHard(id){
@@ -4024,11 +4160,11 @@ function vHard(id){
   <div style="margin-top:18px">${hardCards()}</div>
   <div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("trend")}</span>
    <div style="flex:1;min-width:220px"><b>¿Quieres la ruta completa?</b></div>
-   <button class="btn btn-ghost sm" onclick="go('course')">Ir al curso A1 a C2</button></div>${pathBand("grammar")}</div>`;return}
+   <button class="btn btn-ghost sm" data-act="go" data-a0="s:course">Ir al curso A1 a C2</button></div>${pathBand("grammar")}</div>`;return}
  track("topic",h.t,null);
  const u=hardUnit(h),i=HARD.indexOf(h),next=HARD[i+1],x=HARDX[h.id];
  $("#app").innerHTML=`<div class="view">
- <button class="back" onclick="go('hard')">${ic("back")}Lo que más cuesta</button>
+ <button class="back" data-act="go" data-a0="s:hard">${ic("back")}Lo que más cuesta</button>
  <section class="lessonhero compact" style="background:${h.g}">
   <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:12px">
    <span class="pill" style="background:#fff;color:var(--navy)">Tema ${i+1} de ${HARD.length}</span>
@@ -4059,10 +4195,10 @@ function vLearn(){
  <span class="eyebrow">Temas sueltos · pasos cortos con audio</span>
  <h2 class="sec" style="font-size:clamp(30px,4vw,44px)">38 temas</h2>
  <div class="filters">
-  <div class="search">${ic("search")}<input id="q" placeholder="Buscar: verbos, citas, comida…" value="${esc(S.q)}" oninput="S.q=this.value;vLearnList()"></div>
-  <button class="fbtn ${S.cat==="all"?"on":""}" onclick="S.cat='all';vLearn()">Todos</button>
-  ${Object.entries(CATS).map(([k,c])=>`<button class="fbtn ${S.cat===k?"on":""}" onclick="S.cat='${k}';vLearn()">${c.n}</button>`).join("")}
-  <button class="fbtn" onclick="go('course')" style="background:var(--red);color:#fff;border-color:var(--red)">Curso A1 a C2</button>
+  <div class="search">${ic("search")}<input id="q" placeholder="Buscar: verbos, citas, comida…" value="${esc(S.q)}" data-input="learnSearch" data-a0="v:"></div>
+  <button class="fbtn ${S.cat==="all"?"on":""}" data-act="setCat" data-a0="s:all">Todos</button>
+  ${Object.entries(CATS).map(([k,c])=>`<button class="fbtn ${S.cat===k?"on":""}" data-act="setCat" data-a0="s:${k}">${c.n}</button>`).join("")}
+  <button class="fbtn" data-act="go" data-a0="s:course" style="background:var(--red);color:#fff;border-color:var(--red)">Curso A1 a C2</button>
  </div><div id="llist"></div>${pathBand("course")}</div>`;
  vLearnList();
 }
@@ -4073,7 +4209,7 @@ function vLearnList(){
 }
 function lessonShell(o){
  $("#app").innerHTML=`<div class="view">
- <button class="back" onclick="${o.back}">${ic("back")}${o.backLabel}</button>
+ <button class="back" data-actstr="${o.back}">${ic("back")}${o.backLabel}</button>
  <section class="lessonhero compact" style="background:${o.g}">
   <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:12px">${o.chips}</div>
   <h1>${esc(o.title)}</h1><p><b>${esc(o.es)}</b></p></section>
@@ -4089,9 +4225,9 @@ function vLesson(i){
  const t=topics[i],c=CATS[t.cat],u=unitOfTopic(t),ctx=S.ctx?unitById(S.ctx):null,ex=EXTRA[t.key]||[[],""];
  track("topic",t.es,null);
  const unit=u||{key:t.key,es:t.es,slug:slugify(t.key),ph:t.ph,voc:t.voc,uid:"tema-"+i};
- const actions=`<button class="btn btn-red" onclick="go('interview')">${ic("mic",16)}Simular una entrevista</button>
-  <button class="btn btn-ghost" onclick="vLesson(${i})">${ic("refresh",15)}Repetir la lección</button>
-  ${!ctx&&u?`<button class="btn btn-ghost" onclick="openUnit('${u.uid}')">Verla dentro del curso</button>`:""}`;
+ const actions=`<button class="btn btn-red" data-act="go" data-a0="s:interview">${ic("mic",16)}Simular una entrevista</button>
+  <button class="btn btn-ghost" data-act="vLesson" data-a0="n:${i}">${ic("refresh",15)}Repetir la lección</button>
+  ${!ctx&&u?`<button class="btn btn-ghost" data-act="openUnit" data-a0="s:${u.uid}">Verla dentro del curso</button>`:""}`;
  lessonShell({
   back:ctx?`go('course','${ctx.lvl.id}')`:"go('learn')",
   backLabel:ctx?"Curso · Nivel "+ctx.lvl.n:"Temas sueltos",
@@ -4101,8 +4237,8 @@ function vLesson(i){
  });
 }
 function vNative(u){const n=u.n;
- const actions=`<button class="btn btn-red" onclick="go('interview')">${ic("mic",16)}Simular una entrevista</button>
-  <button class="btn btn-ghost" onclick="openUnit('${u.uid}')">${ic("refresh",15)}Repetir la lección</button>`;
+ const actions=`<button class="btn btn-red" data-act="go" data-a0="s:interview">${ic("mic",16)}Simular una entrevista</button>
+  <button class="btn btn-ghost" data-act="openUnit" data-a0="s:${u.uid}">${ic("refresh",15)}Repetir la lección</button>`;
  lessonShell({
   back:`go('course','${u.lvl.id}')`,backLabel:"Curso · Nivel "+u.lvl.n,
   g:u.lvl.g,chips:lessonChips("Gramática y uso",u.lvl.n),title:n.t,es:n.es,d:n.d,u,
@@ -4133,9 +4269,9 @@ const BE_FIX=[
  ["You is the account holder.",["You am the account holder.","You is the account holder.","You are the account holder."],2,"Aunque le hables a una sola persona, you nunca lleva is. You are, siempre."],
  ["I have hungry.",["I am hungry.","I has hungry.","I have hunger today."],0,"Hambre, frío, sueño y miedo son adjetivos en inglés, así que van con be: I'm hungry, I'm cold, I'm sleepy."]];
 let BED=null,BEF=null;
-const bePhrase=(src,en,es)=>`<div class="phrase"><button class="play" aria-label="Escuchar: ${esc(en)}" onclick="playA('assets/audio/${src}.mp3',1,this)">${ic("play")}</button>
+const bePhrase=(src,en,es)=>`<div class="phrase"><button class="play" aria-label="Escuchar: ${esc(en)}" data-act="playA" data-a0="s:assets/audio/${src}.mp3" data-a1="n:1" data-a2="t:">${ic("play")}</button>
  <div><b>${esc(en)}</b><span>${esc(es)}</span></div>
- <button class="slow" onclick="playA('assets/audio/${src}.mp3',.72,this)">LENTO</button></div>`;
+ <button class="slow" data-act="playA" data-a0="s:assets/audio/${src}.mp3" data-a1="n:.72" data-a2="t:">LENTO</button></div>`;
 function beSteps(u){
  const drill=(j,label)=>{const q=BE_DRILL[j];
   return {k:"mc",label:label||"Elige: am, is o are",icon:"zap",t:"Práctica: "+q[0].replace(" ___","…"),
@@ -4251,9 +4387,9 @@ function beSteps(u){
   sub:"Un verbo, tres formas, y ya lo usaste escuchando, escribiendo y hablando.",
   html:`<div style="text-align:left;margin-top:20px">
    <div class="rule"><span class="rnum">1</span><p><b>El ritmo de los 3 bloques.</b> <i>I am. You are. We are. They are. He is. She is. It is.</i><br>
-    <button class="btn btn-navy sm" style="margin-top:10px" onclick="playA('assets/audio/be-chant.mp3',1,this)">${ic("vol",15)}Escuchar el ritmo</button></p></div>
+    <button class="btn btn-navy sm" style="margin-top:10px" data-act="playA" data-a0="s:assets/audio/be-chant.mp3" data-a1="n:1" data-a2="t:">${ic("vol",15)}Escuchar el ritmo</button></p></div>
    <div class="rule"><span class="rnum">2</span><p><b>La presentación modelo.</b> <i>I'm Ana. I'm from Santo Domingo. I'm twenty-five years old, and I'm ready to work.</i><br>
-    <button class="btn btn-navy sm" style="margin-top:10px" onclick="playA('assets/audio/be-model.mp3',1,this)">${ic("vol",15)}Escuchar el modelo</button></p></div>
+    <button class="btn btn-navy sm" style="margin-top:10px" data-act="playA" data-a0="s:assets/audio/be-model.mp3" data-a1="n:1" data-a2="t:">${ic("vol",15)}Escuchar el modelo</button></p></div>
    <div class="rule"><span class="rnum">3</span><div style="flex:1;min-width:0">
     <p><b>Dila tres veces.</b> La tercera ya no la estás leyendo, la estás diciendo.</p>
     <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px">
@@ -4267,8 +4403,8 @@ function beSteps(u){
    ["be-l2","I'm hungry, and she's cold.","Tengo hambre y ella tiene frío."],
    ["be-l3","They're my friends, and they're at home.","Son mis amigos y están en casa."],
    ["be-l4","It's hot today, but I'm fine.","Hace calor hoy, pero estoy bien."]].map(c=>bePhrase(c[0],c[1],c[2])).join(""),
-  actions:`<button class="btn btn-red" onclick="go('interview')">${ic("mic",16)}Simular una entrevista</button>
-   <button class="btn btn-ghost" onclick="openUnit('${u.uid}')">${ic("refresh",15)}Repetir la lección</button>`,
+  actions:`<button class="btn btn-red" data-act="go" data-a0="s:interview">${ic("mic",16)}Simular una entrevista</button>
+   <button class="btn btn-ghost" data-act="openUnit" data-a0="s:${u.uid}">${ic("refresh",15)}Repetir la lección</button>`,
   onEnter:s=>{
    const r=lessonExercisesDone();
    if(!r.ok){s.note=`Todavía no cuenta como hecha: hiciste ${r.done} de ${r.total} ejercicios. Vuelve a los que saltaste y la web la marca sola.`;return false}
@@ -4281,7 +4417,7 @@ function beSteps(u){
 }
 function vBe(u){
  $("#app").innerHTML=`<div class="view">
- <button class="back" onclick="go('course','${u.lvl.id}')">${ic("back")}Curso · Nivel ${u.lvl.n}</button>
+ <button class="back" data-act="go" data-a0="s:course" data-a1="s:${u.lvl.id}">${ic("back")}Curso · Nivel ${u.lvl.n}</button>
  <section class="lessonhero compact" style="background:linear-gradient(125deg,#0a1f44,#122c5c 55%,#a30d27 135%)">
   <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:12px">
    <span class="pill" style="background:var(--red);color:#fff">Lección destacada de A1</span>
@@ -4362,7 +4498,7 @@ function vCoach(){
    <h3 style="color:#fff">${ic("cpu")}Lo que te recomiendo ahora</h3>
    <p style="font-family:var(--disp);font-size:24px;font-weight:800;line-height:1.2;margin:14px 0 8px">${esc(rec.why[0].toUpperCase()+rec.why.slice(1))}</p>
    <p style="color:#b9c8e6;line-height:1.65;font-size:14.5px">${esc(rec.detail)}</p>
-   <button class="btn btn-red sm" style="margin-top:16px" onclick="${rec.action}">${esc(rec.cta)} ${ic("arr",15)}</button></div>`:""}
+   <button class="btn btn-red sm" style="margin-top:16px" data-actstr="${rec.action}">${esc(rec.cta)} ${ic("arr",15)}</button></div>`:""}
   <div class="panel"><h3>${ic("target")}Lo que sé de ti</h3>
    <div class="kv" style="margin:16px 0">
     <div><b>${S.level||S.done.size?lv:"Sin medir"}</b><span>Tu nivel</span></div>
@@ -4370,13 +4506,13 @@ function vCoach(){
     <div><b>${S.xp}</b><span>XP</span></div>
     <div><b>${streak()}</b><span>Días de racha</span></div></div>
    ${weak.length?`<p class="hint" style="margin-bottom:8px"><b>Donde más fallas:</b> esto es lo que voy a seguir poniéndote enfrente hasta que salga solo.</p>
-    ${weak.slice(0,5).map(w=>{const u=UNITS.find(x=>x.es===w[0]);return `<div class="check n"><span class="ci">${ic("bulb")}</span><span style="flex:1"><b>${esc(w[0])}</b> · ${w[1]} ${w[1]===1?"error":"errores"}</span>${u?`<button class="btn btn-ghost sm" onclick="openUnit('${u.uid}')">Repasar</button>`:""}</div>`}).join("")}`
+    ${weak.slice(0,5).map(w=>{const u=UNITS.find(x=>x.es===w[0]);return `<div class="check n"><span class="ci">${ic("bulb")}</span><span style="flex:1"><b>${esc(w[0])}</b> · ${w[1]} ${w[1]===1?"error":"errores"}</span>${u?`<button class="btn btn-ghost sm" data-act="openUnit" data-a0="s:${u.uid}">Repasar</button>`:""}</div>`}).join("")}`
    :`<p class="hint">Todavía no te he visto fallar. Haz una lección y empiezo a afinar.</p>`}
    ${topicsTop.length?`<p class="hint" style="margin:16px 0 8px"><b>Lo que más practicas:</b></p><div class="rolechips" style="margin:0">${topicsTop.map(t=>`<span style="background:#eef2fb;border-color:var(--line);color:var(--navy)">${esc(t[0])} · ${t[1]}</span>`).join("")}</div>`:""}
    ${S.speaking?`<p class="hint" style="margin:16px 0 0"><b>Tu última entrevista:</b> ${S.speaking.avg}/100 como ${esc(S.speaking.role)}. ${S.speaking.avg>=80?"Estás en rango de verificación.":"Tu punto más flojo ya está en mis recomendaciones."}</p>`:""}
   </div>
   <div class="panel"><h3>${ic("heart")}Tus gustos</h3>
-   <div class="filters" style="margin:0">${INTERESTS.map(i=>`<button class="fbtn ${S.ai.interests.includes(i[0])?"on":""}" onclick="toggleInterest('${i[0]}')">${i[1]}</button>`).join("")}</div></div>
+   <div class="filters" style="margin:0">${INTERESTS.map(i=>`<button class="fbtn ${S.ai.interests.includes(i[0])?"on":""}" data-act="toggleInterest" data-a0="s:${i[0]}">${i[1]}</button>`).join("")}</div></div>
  </div><div>
   <div class="panel"><h3>${ic("ear")}Escucha esto esta semana</h3>
    <p class="hint">${S.level||S.done.size?`Podcasts en tu nivel (${lv}).`:"Podcasts para empezar, en A1."} Gratis en tu app de podcasts.</p>
@@ -4448,7 +4584,7 @@ function vAgents(tab){if(tab)AGT=tab;
  ${secTabs("call","agents")}
  <span class="eyebrow">Call center · Para agentes</span>
  <h2 class="sec" style="font-size:clamp(30px,4vw,44px)">Para agentes</h2>
- <div class="agenttabs">${tabs.map(t=>`<button class="${AGT===t[0]?"on":""}" onclick="vAgents('${t[0]}')">${t[1]}</button>`).join("")}</div>
+ <div class="agenttabs">${tabs.map(t=>`<button class="${AGT===t[0]?"on":""}" data-act="vAgents" data-a0="s:${t[0]}">${t[1]}</button>`).join("")}</div>
  ${AGT==="metricas"?agentsMetrics():AGT==="ley"?agentsLaw():agentsPay()}
  </div>`;if(AGT==="sueldo")calcOffer()}
 function agentsMetrics(){return `
@@ -4459,7 +4595,7 @@ function agentsMetrics(){return `
  <div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("bulb")}</span>
   <div style="flex:1;min-width:220px"><b>Antes de aceptar un proyecto, pregunta las metas</b>
   <p>Cuál es la meta de AHT, cómo se califica el QA, qué tumba una llamada y qué parte del bono depende de ti y qué parte del equipo. Una meta imposible es una rebaja de sueldo disfrazada.</p></div>
-  <button class="btn btn-red sm" onclick="vAgents('sueldo')">Ver tu sueldo ${ic("arr",15)}</button></div>`}
+  <button class="btn btn-red sm" data-act="vAgents" data-a0="s:sueldo">Ver tu sueldo ${ic("arr",15)}</button></div>`}
 function metricCard(m){return `<div class="metric"><div class="abbr">${m[0]}</div><div class="full">${m[1]}</div>
  <div class="mform">${m[3]}</div>
  ${moreText(m[2]+" "+m[4],"¿Qué es? Toca para verlo")}</div>`}
@@ -4497,12 +4633,12 @@ function agentsPay(){return `
  <div class="panel"><h3>${ic("trend")}Calculadora de oferta</h3>
   <p class="hint">Pon los números de una oferta. Te damos el mes completo y tu hora real después del pasaje y la comida.</p>
   <div class="calcgrid">
-   <label>RD$ por hora<input id="c-rate" class="light" type="number" inputmode="decimal" value="265" oninput="calcOffer()"></label>
-   <label>Horas pagadas a la semana<input id="c-hours" class="light" type="number" inputmode="decimal" value="40" oninput="calcOffer()"></label>
-   <label>Bono mensual que sí cobras (RD$)<input id="c-bonus" class="light" type="number" inputmode="decimal" value="0" oninput="calcOffer()"></label>
-   <label>Comida y otros créditos (RD$ al mes)<input id="c-food" class="light" type="number" inputmode="decimal" value="5000" oninput="calcOffer()"></label>
-   <label>Lo que gastas en pasaje (RD$ al mes)<input id="c-bus" class="light" type="number" inputmode="decimal" value="3000" oninput="calcOffer()"></label>
-   <label>Horas al mes en el camino<input id="c-commute" class="light" type="number" inputmode="decimal" value="40" oninput="calcOffer()"></label>
+   <label>RD$ por hora<input id="c-rate" class="light" type="number" inputmode="decimal" value="265" data-input="calcOffer"></label>
+   <label>Horas pagadas a la semana<input id="c-hours" class="light" type="number" inputmode="decimal" value="40" data-input="calcOffer"></label>
+   <label>Bono mensual que sí cobras (RD$)<input id="c-bonus" class="light" type="number" inputmode="decimal" value="0" data-input="calcOffer"></label>
+   <label>Comida y otros créditos (RD$ al mes)<input id="c-food" class="light" type="number" inputmode="decimal" value="5000" data-input="calcOffer"></label>
+   <label>Lo que gastas en pasaje (RD$ al mes)<input id="c-bus" class="light" type="number" inputmode="decimal" value="3000" data-input="calcOffer"></label>
+   <label>Horas al mes en el camino<input id="c-commute" class="light" type="number" inputmode="decimal" value="40" data-input="calcOffer"></label>
   </div><div id="calcres"></div>
   <p class="hint" style="margin:16px 0 0">El mes se calcula con 4.33 semanas. No incluye horas extra, recargo nocturno ni el descuento de la TSS (5.91% de tu salario cotizable), porque eso cambia con tu horario.</p></div>
  ${partHead(4,"Cómo negociar sin pelear","Negociar no es amenazar. Es llegar con números, con tu experiencia ordenada y con otra opción real.")}
@@ -4522,12 +4658,12 @@ function agentsPay(){return `
      ["Pedirlo por escrito","That works for me. Could you put the rate, the bonus conditions and the review date in writing so we're both clear?","Me funciona. ¿Me lo puede poner por escrito, con la hora, las condiciones del bono y la fecha de revisión?"],
      ["Decir que no","Thank you for the offer. The rate is below what I can accept for this role, so I'll have to pass. I'd love to stay in touch if something opens up at a higher band.","Gracias por la oferta. La hora está por debajo de lo que puedo aceptar para este puesto, así que voy a pasar. Me encantaría seguir en contacto si se abre algo en un rango mejor."]].map(s=>`
   <div class="script"><b class="t">${s[0]}</b><p>“${s[1]}”</p><p class="es">${s[2]}</p>
-   <button class="btn btn-ghost sm" style="margin-top:11px" onclick="copyText(${J(s[1])},'<b>Frase copiada.</b> Practícala en voz alta antes de la llamada.')">Copiar la frase</button></div>`).join("")}
+   <button class="btn btn-ghost sm" style="margin-top:11px" data-act="copyText" data-a0="s:${esc(s[1])}" data-a1="s:'<b>Frase copiada.</b> Practícala en voz alta antes de la llamada.">Copiar la frase</button></div>`).join("")}
  </div></div>
  <div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("mic")}</span>
   <div style="flex:1;min-width:220px"><b>Tu inglés es tu mejor argumento</b>
   <p>Un nivel más de inglés mueve tu hora más que cualquier truco.</p></div>
-  <button class="btn btn-red sm" onclick="go('interview')">Simular mi entrevista ${ic("arr",15)}</button></div>`}
+  <button class="btn btn-red sm" data-act="go" data-a0="s:interview">Simular mi entrevista ${ic("arr",15)}</button></div>`}
 function calcOffer(){const el=$("#calcres");if(!el)return;
  const n=id=>{const e=$("#"+id);return e?parseFloat(e.value)||0:0};
  const rate=n("c-rate"),hrs=n("c-hours")*4.33,base=rate*hrs,total=base+n("c-bonus")+n("c-food"),net=total-n("c-bus");
@@ -4586,14 +4722,14 @@ function vTalent(){
    <label>Contacto<input id="co-mail" class="light" placeholder="Correo de reclutamiento"></label>
   </div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-   <button class="btn btn-red" onclick="makeVacancy()">Preparar mi vacante</button>
+   <button class="btn btn-red" data-act="makeVacancy">Preparar mi vacante</button>
    <a class="btn btn-ghost" href="mailto:${CONTACT}?subject=${encodeURIComponent("Vacante para Practice English")}" style="text-decoration:none">Enviarla por correo</a></div>
   <div id="vacancy"></div>
  </div>
  <div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("chat")}</span>
   <div style="flex:1;min-width:220px"><b>Contacto de Practice English</b>
   <p>Un solo correo, el de verdad: <a href="mailto:${CONTACT}" style="color:var(--red2);font-weight:800">${CONTACT}</a></p></div>
-  <button class="btn btn-ghost sm" onclick="go('jobs')">Volver a Empleo</button></div>
+  <button class="btn btn-ghost sm" data-act="go" data-a0="s:jobs">Volver a Empleo</button></div>
  </div>`}
 
 /* ================= términos y derechos ================= */
@@ -4613,7 +4749,7 @@ function vTerms(){
   ["Usar lo que aprendes","Las frases, el inglés y los consejos que te llevas en la cabeza son tuyos para tu trabajo, tu entrevista y tu vida. Para eso existe esta página."],
   ["Citar con crédito","Puedes citar una frase corta o un dato con crédito a Practice English y con el enlace, por ejemplo en un trabajo o una publicación. Citar no es republicar la lección entera."]];
  $("#app").innerHTML=`<div class="view">
- <button class="back" onclick="go('home')">${ic("back")}Practice English</button>
+ <button class="back" data-act="go" data-a0="s:home">${ic("back")}Practice English</button>
  <span class="eyebrow">Derechos y términos</span>
  <h2 class="sec" style="font-size:clamp(30px,4vw,44px)">Términos y Condiciones</h2>
  <p style="color:var(--mut);margin:12px 0 4px;line-height:1.6"><b style="color:var(--navy)">© 2026 Practice English.</b> Gratis para aprender.</p>
@@ -4650,13 +4786,13 @@ function vTerms(){
  <div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("chat")}</span>
   <div style="flex:1;min-width:220px"><b>¿Dudas o un permiso?</b>
   <p>Escríbenos a <a href="mailto:${CONTACT}" style="color:var(--red2);font-weight:800">${CONTACT}</a>. Si es para aprender o para compartir el enlace, ya tienes el sí.</p></div>
-  <button class="btn btn-red sm" onclick="go('course')">Ir al curso A1 a C2 ${ic("arr",15)}</button></div>
+  <button class="btn btn-red sm" data-act="go" data-a0="s:course">Ir al curso A1 a C2 ${ic("arr",15)}</button></div>
  </div>`}
 
 let RF={roles:[],consent:false};
 function speakingBars(){const s=S.speaking;
  if(!s)return `<p class="hint">Todavía no tengo una entrevista tuya en esta sesión. Graba una en el estudio y aquí aparece tu perfil de speaking con lo que la práctica puede medir.</p>
-  <button class="btn btn-red sm" onclick="go('interview')">${ic("mic",15)}Grabar mi entrevista</button>`;
+  <button class="btn btn-red sm" data-act="go" data-a0="s:interview">${ic("mic",15)}Grabar mi entrevista</button>`;
  const rows=[["Pronunciación",null,"La evalúa una persona escuchándote. Una transcripción no puede oír tu acento, y no vamos a fingir que sí."],
  ["Fluidez",s.fluency,"Largo de tus respuestas, pausas y muletillas en tu entrevista de "+s.role+"."],
  ["Vocabulario",s.vocab,"Palabras del puesto que usaste bien, sin sonar a guión."],
@@ -4683,7 +4819,7 @@ function vJobs(){
    <p class="hint">Toca una guía.</p>
    ${GUIDES.map((g,i)=>`<details class="guide"><summary><b>${g[0]}</b><span class="pill lv">${g[1]}</span></summary>
     <p>${g[2]}</p><div class="model" style="font-size:14px">“${g[3]}”</div>
-    <button class="btn btn-ghost sm" style="margin-top:10px" onclick="copyText(${J(g[3])},'<b>Frase copiada.</b> Pégala en tus notas.')">Copiar la frase</button></details>`).join("")}
+    <button class="btn btn-ghost sm" style="margin-top:10px" data-act="copyText" data-a0="s:${esc(g[3])}" data-a1="s:'<b>Frase copiada.</b> Pégala en tus notas.">Copiar la frase</button></details>`).join("")}
   </div>
   <div class="panel" id="referido"><h3>${ic("arr")}Prepárate para que te refiramos</h3>
    
@@ -4701,14 +4837,14 @@ function vJobs(){
      <option>Flexible, cualquier horario (Flexible)</option></select></label>
    </div>
    <p class="hint" style="margin:16px 0 8px"><b>Roles que te interesan</b></p>
-   <div class="filters" style="margin:0 0 6px">${ROLES.map(r=>`<button class="fbtn ${RF.roles.includes(r.n)?"on":""}" onclick="RF.roles=RF.roles.includes('${r.n}')?RF.roles.filter(x=>x!=='${r.n}'):[...RF.roles,'${r.n}'];vJobsKeep()">${r.n}</button>`).join("")}</div>
-   <button class="consent ${RF.consent?"on":""}" onclick="RF.consent=!RF.consent;vJobsKeep()" aria-pressed="${RF.consent}">
+   <div class="filters" style="margin:0 0 6px">${ROLES.map(r=>`<button class="fbtn ${RF.roles.includes(r.n)?"on":""}" data-act="toggleRole" data-a0="s:${r.n}">${r.n}</button>`).join("")}</div>
+   <button class="consent ${RF.consent?"on":""}" data-act="toggleConsent" aria-pressed="${RF.consent}">
     <span class="ci">${ic(RF.consent?"check":"clock")}</span>
     <span><b>${RF.consent?"Sí, autorizo que compartan mi contacto":"Todavía no autorizo compartir mi contacto"}</b>
     <small>Sin este permiso, ninguna empresa recibe tu correo ni tu teléfono. Puedes quitarlo cuando quieras, y el paquete lo dice en letras claras.</small></span></button>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-    <button class="btn btn-red" onclick="makePacket()">Generar mi paquete</button>
-    <button class="btn btn-ghost" onclick="go('interview')">Mejorar mi speaking primero</button></div>
+    <button class="btn btn-red" data-act="makePacket">Generar mi paquete</button>
+    <button class="btn btn-ghost" data-act="go" data-a0="s:interview">Mejorar mi speaking primero</button></div>
    <p class="hint" style="margin:14px 0 0">Se arma en tu navegador. Tú decides a quién se lo mandas.</p><div id="packet"></div>
   </div>
  </div><div>
@@ -4725,13 +4861,13 @@ function vJobs(){
   <div class="panel"><h3>${ic("target")}Para agentes</h3>
    <p class="hint">Métricas, ley y sueldo, con números.</p>
    <div style="display:flex;gap:9px;flex-wrap:wrap">
-    <button class="btn btn-navy sm" onclick="go('agents','metricas')">Las métricas</button>
-    <button class="btn btn-ghost sm" onclick="go('agents','ley')">Ley y beneficios</button>
-    <button class="btn btn-red sm" onclick="go('agents','sueldo')">Tu sueldo</button></div></div>
+    <button class="btn btn-navy sm" data-act="go" data-a0="s:agents" data-a1="s:metricas">Las métricas</button>
+    <button class="btn btn-ghost sm" data-act="go" data-a0="s:agents" data-a1="s:ley">Ley y beneficios</button>
+    <button class="btn btn-red sm" data-act="go" data-a0="s:agents" data-a1="s:sueldo">Tu sueldo</button></div></div>
   <div class="panel" style="background:var(--navy);border-color:var(--navy);color:#fff">
    <h3 style="color:#fff">${ic("chat")}¿Buscas talentos? Contáctate con nosotros</h3>
    <p style="color:#b9c8e6;line-height:1.65;font-size:14.5px;margin-top:12px">Agentes verificados y el formulario de vacante, aquí mismo en Call center.</p>
-   <button class="btn btn-red sm" style="margin-top:14px" onclick="go('talent')">Ver la parte de empresas ${ic("arr",15)}</button>
+   <button class="btn btn-red sm" style="margin-top:14px" data-act="go" data-a0="s:talent">Ver la parte de empresas ${ic("arr",15)}</button>
   </div>
  </div></div>
  ${pathBand("interview")}
@@ -4744,8 +4880,8 @@ function vJobsKeep(){const ids=["rf-name","rf-city","rf-mail","rf-phone","rf-exp
 function val(id){const e=$("#"+id);return e?e.value.trim():""}
 function packetBox(el,text,filename){el.innerHTML=`<div class="model" style="margin-top:16px;white-space:pre-wrap;font-size:13.5px">${esc(text)}</div>
  <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
- <button class="btn btn-navy sm" onclick="copyText(window._lastDoc)">Copiar</button>
- <button class="btn btn-ghost sm" onclick="downloadDoc('${filename}')">Descargar</button></div>`;
+ <button class="btn btn-navy sm" data-act="copyLastDoc">Copiar</button>
+ <button class="btn btn-ghost sm" data-act="downloadDoc" data-a0="s:${filename}">Descargar</button></div>`;
  window._lastDoc=text}
 function downloadDoc(name){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([window._lastDoc||""],{type:"text/plain;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -4787,7 +4923,7 @@ function vInterview(){
  <h2 class="sec" style="font-size:clamp(30px,4vw,44px)">7 preguntas, como la real</h2>
  <div style="display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 26px">
   ${[["clock","90 segundos por pregunta"],["mic","Micrófono o teclado"],["target","Nota y correcciones"],["book","Respuesta modelo en cada una"]].map(a=>`<span class="fbtn" style="display:inline-flex;gap:8px;align-items:center;cursor:default">${ic(a[0],16)}${a[1]}</span>`).join("")}</div>
- <div class="roles">${ROLES.map(r=>`<button class="role" style="background:${r.c}" onclick="go('studio','${r.id}')">
+ <div class="roles">${ROLES.map(r=>`<button class="role" style="background:${r.c}" data-act="go" data-a0="s:studio" data-a1="s:${r.id}">
    <span class="sic">${ic(r.ic)}</span><h3>${r.n}</h3><p>${r.d}</p>
    <span class="rm"><span>7 PREGUNTAS</span><span>≈ 10 MIN</span><span style="margin-left:auto">${ic("arr",17)}</span></span></button>`).join("")}
   <div class="role" style="background:#fff;border:1.5px dashed #c4d0e6;color:var(--navy)">
@@ -4812,7 +4948,7 @@ function vStudio(id){
 function renderStudio(){
  const q=IV.qs[IV.n];
  $("#app").innerHTML=`<div class="view">
- <button class="back" onclick="go('interview')">${ic("back")}Cambiar de rol</button>
+ <button class="back" data-act="go" data-a0="s:interview">${ic("back")}Cambiar de rol</button>
  <section class="studio">
   <div class="st-top"><span class="rec ${IV.phase==="live"?"live":""}" id="recpill"><i></i>${IV.phase==="live"?"GRABANDO":"ESTUDIO"}</span>
    <span style="font-weight:800;font-size:14px">${IV.r.n}</span><span style="color:#8fa3c9;font-size:13px;font-weight:600">${IV.r.es}</span>
@@ -4831,18 +4967,18 @@ const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 function renderStudioBtns(){
  const q=IV.qs[IV.n],b=$("#stbtns"),a=$("#ansbox");
  if(IV.phase==="ready"){
-  b.innerHTML=`<button class="btn btn-glass" onclick="playA('assets/audio/'+IV.qs[IV.n].aid+'-q.mp3',1,this)">${ic("vol")}Escuchar la pregunta</button>
-  <button class="btn btn-red" onclick="startAnswer()">${ic("mic")}Estoy listo, a responder</button>
+  b.innerHTML=`<button class="btn btn-glass" data-act="playA" data-a0="s:assets/audio/${IV.qs[IV.n].aid}-q.mp3" data-a1="n:1" data-a2="t:">${ic("vol")}Escuchar la pregunta</button>
+  <button class="btn btn-red" data-act="startAnswer">${ic("mic")}Estoy listo, a responder</button>
   <span style="color:#8fa3c9;font-size:13px;font-weight:600">Tómate 10 segundos para pensar tu ejemplo.</span>`;
   a.innerHTML="";return}
  if(IV.phase==="live"){
-  b.innerHTML=`<button class="micbtn ${IV.listening?"on":""}" id="micbtn" onclick="toggleMic()" aria-label="Micrófono">${ic(IV.listening?"stop":"mic")}</button>
+  b.innerHTML=`<button class="micbtn ${IV.listening?"on":""}" id="micbtn" data-act="toggleMic" aria-label="Micrófono">${ic(IV.listening?"stop":"mic")}</button>
   <div style="font-size:13.5px;color:#b9c8e6;line-height:1.45;max-width:300px"><b style="color:#fff">${IV.listening?"Te estoy escuchando…":"Toca el micrófono y habla en inglés"}</b><br>Si tu navegador no lo permite, escribe abajo.</div>
-  <button class="btn btn-red" style="margin-left:auto" onclick="finishAnswer()">Terminé ${ic("check",16)}</button>`;
-  a.innerHTML=`<textarea class="ans" id="ans" placeholder="Your answer will appear here as you speak… (o escríbela tú)" oninput="IV.ans=this.value;wc()">${esc(IV.ans)}</textarea>
+  <button class="btn btn-red" style="margin-left:auto" data-act="finishAnswer">Terminé ${ic("check",16)}</button>`;
+  a.innerHTML=`<textarea class="ans" id="ans" placeholder="Your answer will appear here as you speak… (o escríbela tú)" data-input="ivAns" data-a0="v:">${esc(IV.ans)}</textarea>
   <div class="wordcount" id="wc"></div>`;wc();return}
- b.innerHTML=`<button class="btn btn-glass" onclick="playA('assets/audio/'+IV.qs[IV.n].aid+'-m.mp3',1,this)">${ic("vol")}Escuchar la respuesta modelo</button>
- ${IV.n<6?`<button class="btn btn-red" onclick="nextQ()">Pregunta ${IV.n+2} ${ic("arr",16)}</button>`:`<button class="btn btn-red" onclick="finalReport()">${ic("trophy")}Ver mi resultado</button>`}`;
+ b.innerHTML=`<button class="btn btn-glass" data-act="playA" data-a0="s:assets/audio/${IV.qs[IV.n].aid}-m.mp3" data-a1="n:1" data-a2="t:">${ic("vol")}Escuchar la respuesta modelo</button>
+ ${IV.n<6?`<button class="btn btn-red" data-act="nextQ">Pregunta ${IV.n+2} ${ic("arr",16)}</button>`:`<button class="btn btn-red" data-act="finalReport">${ic("trophy")}Ver mi resultado</button>`}`;
  a.innerHTML=IV.ans.trim()?`<div class="wordcount" style="margin-top:16px">TU RESPUESTA</div><p style="position:relative;color:#dbe5f7;line-height:1.65;font-size:15px;margin-top:7px">“${esc(IV.ans.trim())}”</p>`:"";
 }
 function wc(){const el=$("#wc");if(!el)return;const n=IV.ans.trim()?IV.ans.trim().split(/\s+/).length:0;
@@ -4910,8 +5046,8 @@ function finishAnswer(){
  <div class="panel"><h3>${ic("book")}Respuesta modelo</h3><p class="hint">Cambia los datos por los tuyos.</p>
   <div class="model">${esc(q.m)}</div>
   <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">
-   <button class="btn btn-navy sm" onclick="playA('assets/audio/'+IV.qs[IV.n].aid+'-m.mp3',1,this)">${ic("vol")}Escucharla</button>
-   <button class="btn btn-ghost sm" onclick="playA('assets/audio/'+IV.qs[IV.n].aid+'-m.mp3',.78,this)">Lento, para repetir</button></div></div></div>`;
+   <button class="btn btn-navy sm" data-act="playA" data-a0="s:assets/audio/${IV.qs[IV.n].aid}-m.mp3" data-a1="n:1" data-a2="t:">${ic("vol")}Escucharla</button>
+   <button class="btn btn-ghost sm" data-act="playA" data-a0="s:assets/audio/${IV.qs[IV.n].aid}-m.mp3" data-a1="n:.78" data-a2="t:">Lento, para repetir</button></div></div></div>`;
  $("#feedback").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function nextQ(){IV.n++;IV.phase="ready";IV.sec=90;IV.ans="";renderStudio();window.scrollTo({top:0,behavior:"smooth"})}
@@ -4937,8 +5073,8 @@ function finalReport(){
   <div style="flex:1;min-width:260px"><h2 class="sec">${avg>=85?"Estás para grabar la real.":avg>=70?"Casi. Una vuelta más y la rompes.":avg>=50?"Buen primer intento. Ahora a pulir.":"Este es el punto de partida, no el final."}</h2>
    <p style="color:var(--mut);line-height:1.65;margin-top:12px">Promedio de tus siete respuestas como <b>${IV.r.n}</b>. ${weak?`Tu pregunta más floja fue <b>“${esc(weak.q)}”</b> con ${weak.score}: empieza por ahí, con la respuesta modelo al lado.`:""}</p>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-    <button class="btn btn-red" onclick="go('studio','${IV.r.id}')">${ic("refresh")}Repetir la entrevista</button>
-    <button class="btn btn-ghost" onclick="goPractice('grammar')">Reforzar gramática</button></div></div>
+    <button class="btn btn-red" data-act="go" data-a0="s:studio" data-a1="s:${IV.r.id}">${ic("refresh")}Repetir la entrevista</button>
+    <button class="btn btn-ghost" data-act="goPractice" data-a0="s:grammar">Reforzar gramática</button></div></div>
  </div></div>
  <div class="panel"><h3>${ic("target")}Pregunta por pregunta</h3><div style="margin-top:8px">
   ${rs.map((r,i)=>`<div class="check ${r.score>=70?"y":"n"}"><span class="ci">${ic(r.score>=70?"check":"bulb")}</span>
@@ -4954,14 +5090,186 @@ function finalReport(){
 
 /* ================= práctica ================= */
 let PR={};
+/* ===== traductor =====
+   Busca en la misma base de más de 10.000 palabras del vocabulario
+   (A1 a C2), en inglés o en español, con sugerencias mientras
+   escribes. Cada palabra trae sus significados, su nivel, su imagen,
+   audio normal y lento, una frase real de las lecciones si existe,
+   palabras parecidas y práctica de pronunciación con micrófono. */
+const TR={q:"",dir:"en",hist:[],said:{},sugg:[],suggSel:-1};
+let _trIdx=null,_trMap=null;
+function trIndex(){if(_trIdx)return _trIdx;const map=new Map();
+ bankWords().forEach(w=>{const k=bankNorm(w.en);
+  if(!map.has(k))map.set(k,{en:w.en,es:[],lvs:[],nen:k});
+  const e=map.get(k);
+  w.es.split(",").map(s=>s.trim()).filter(Boolean).forEach(m=>{if(!e.es.includes(m))e.es.push(m)});
+  if(!e.lvs.includes(w.lv))e.lvs.push(w.lv)});
+ _trMap=map;_trIdx=[...map.values()];
+ _trIdx.forEach(e=>{e.nmean=e.es.map(m=>bankNorm(m));e.nes=bankNorm(e.es.join(", "))});
+ return _trIdx}
+function trScore(e,qn){let s=99;
+ if(e.nen===qn)s=0;else if(e.nmean.includes(qn))s=1;
+ else if(e.nen.startsWith(qn))s=2;else if(e.nmean.some(m=>m.startsWith(qn)))s=3;
+ else if(e.nen.includes(qn))s=4;else if(e.nes.includes(qn))s=5;
+ if(s===99)return 99;
+ const esSide=s===1||s===3||s===5;
+ if(TR.dir==="en"&&esSide)s+=.5;
+ if(TR.dir==="es"&&!esSide)s+=.5;
+ return s}
+function trSearch(q,limit){const qn=bankNorm((q||"").trim());if(!qn)return[];
+ return trIndex().map(e=>[trScore(e,qn),e]).filter(x=>x[0]<99)
+  .sort((a,b)=>a[0]-b[0]||a[1].en.length-b[1].en.length||a[1].en.localeCompare(b[1].en))
+  .slice(0,limit||30).map(x=>x[1])}
+function trExample(en){const w=en.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ const re=new RegExp("\\b"+w+"\\b","i");
+ for(const t of topics)for(const p of t.ph)if(re.test(p[0]))return{en:p[0],es:p[1],topic:t.es};
+ return null}
+function trRelated(e){const root=e.nen.replace(/[^a-z]/g,"").slice(0,4);
+ if(root.length<3)return[];
+ return trIndex().filter(x=>x!==e&&x.nen.replace(/[^a-z]/g,"").startsWith(root))
+  .sort((a,b)=>a.en.length-b.en.length).slice(0,8)}
+function goTranslator(q){TR.q=(q||"").trim();NAVOPEN=null;go("translator",TR.q||undefined)}
+function trSetDir(d){TR.dir=d;vTranslator(TR.q)}
+function trPick(word){TR.q=word;const i=$("#trq");if(i)i.value=word;trSubmit()}
+function trType(v){TR.q=v;TR.suggSel=-1;const box=$("#trsugg");if(!box)return;
+ if(v.trim().length<2){box.innerHTML="";TR.sugg=[];return}
+ TR.sugg=trSearch(v,7);
+ box.innerHTML=TR.sugg.length?`<div class="trsugg" role="listbox">${TR.sugg.map((e,j)=>
+  `<button type="button" role="option" data-w="${esc(e.en)}" data-act="trPick" data-a0="d:w"><b>${esc(e.en)}</b><span>${esc(e.es.join(", "))}</span><span class="pill lv">${e.lvs[0]||""}</span></button>`).join("")}</div>`:""}
+function trKey(ev){const box=$("#trsugg");if(!box||!TR.sugg.length)return;
+ if(ev.key==="Escape"){box.innerHTML="";TR.sugg=[];return}
+ if(ev.key!=="ArrowDown"&&ev.key!=="ArrowUp")return;
+ ev.preventDefault();
+ TR.suggSel=ev.key==="ArrowDown"?Math.min(TR.sugg.length-1,TR.suggSel+1):Math.max(-1,TR.suggSel-1);
+ [...box.querySelectorAll("button")].forEach((b,j)=>b.classList.toggle("sel",j===TR.suggSel));
+ if(TR.suggSel>=0){const i=$("#trq");if(i)i.value=TR.sugg[TR.suggSel].en;TR.q=TR.sugg[TR.suggSel].en}}
+function trSubmit(){const q=TR.q.trim();const box=$("#trsugg");if(box)box.innerHTML="";TR.sugg=[];
+ if(!q)return;
+ if(!TR.hist.includes(q)){TR.hist.unshift(q);TR.hist=TR.hist.slice(0,6)}
+ const res=trSearch(q,30);trShow(res[0]||null,res,q);
+ const r=$("#trres");if(r)r.scrollIntoView({behavior:"smooth",block:"start"})}
+function trWordBy(q){trIndex();return q.trim().split(/\s+/).map(tok=>{
+ const qn=bankNorm(tok.replace(/[^a-záéíóúñü'-]/gi,""));
+ const e=_trMap.get(qn)||_trIdx.find(x=>x.nmean.includes(qn))||null;
+ return{tok,e}})}
+function trShow(e,all,q){
+ const box=$("#trres");if(!box)return;
+ if(!e){const close=trSearch(q.slice(0,Math.max(3,q.length-2)),8);
+  const by=q.trim().includes(" ")?trWordBy(q):[];
+  box.innerHTML=`<div class="trcard"><h2 class="sec">“${esc(q)}” todavía no está en la base</h2>
+   <p style="color:var(--mut);line-height:1.6;margin-top:10px">Prueba con la palabra sin conjugar (por ejemplo, <b>work</b> en vez de <b>worked</b>) o revisa la ortografía.</p>
+   ${by.length?`<div class="trex"><span class="lab">Palabra por palabra</span><div class="trwordby">${by.map(x=>
+     `<div><b>${esc(x.tok)}</b><span>${x.e?esc(x.e.en)+" = "+esc(x.e.es.join(", ")):"sin traducción en la base"}</span>${x.e?`<button data-w="${esc(x.e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(x.e.en)}">${ic("vol",16)}</button>`:""}</div>`).join("")}</div></div>`:""}
+   ${close.length?`<div class="trex"><span class="lab">¿Quisiste decir…?</span><div class="trrel">${close.map(x=>
+     `<button data-w="${esc(x.en)}" data-act="trPick" data-a0="d:w">${esc(x.en)} <small>${esc(x.es[0]||"")}</small></button>`).join("")}</div></div>`:""}
+  </div>`;return}
+ const ex=trExample(e.en),rel=trRelated(e),theme=wordTheme(e.en,e.es[0]||"");
+ const others=(all||[]).filter(x=>x!==e).slice(0,8);
+ const by=q&&q.trim().includes(" ")&&bankNorm(q.trim())!==e.nen?trWordBy(q):[];
+ box.innerHTML=`<article class="trcard">
+  <div class="trhead">${wordArt(e.en,e.es[0]||"")}
+   <div class="trmain">
+    ${q?"":`<span class="eyebrow" style="margin:0">Palabra del día</span>`}
+    <div class="en">${esc(e.en)}</div>
+    ${/^[a-z]+$/i.test(e.en)&&e.en.length>2?`<div style="color:var(--mut);font-weight:700;margin-top:6px;letter-spacing:.14em">${esc(e.en.toLowerCase().split("").join(" · "))}</div>`:""}
+    <div class="trmeta">${e.lvs.map(lv=>`<span class="pill lv">Nivel ${lv}</span>`).join("")}${theme?`<span class="pill" style="background:#e7f8f1;color:#065f46">${esc(theme)}</span>`:""}</div>
+    <div class="trmean"><span class="lab" style="font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)">Significados</span>
+     ${e.es.map((m,j)=>`<div><span class="n">${j+1}</span><b>${esc(m)}</b></div>`).join("")}</div>
+    <div class="trbtns">
+     <button class="btn btn-red" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w">${ic("vol",17)}Escuchar</button>
+     <button class="btn btn-navy" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" data-a1="n:.55">${ic("vol",17)}Lento</button>
+     <button class="btn btn-ghost" data-w="${esc(e.en)}" data-act="trRepeat" data-a0="t:">${ic("mic",17)}Repetir con micrófono</button>
+     <button class="btn btn-ghost" data-w="${esc(e.en)}" data-act="goBankWord" data-a0="d:w">${ic("az",17)}Verla en Vocabulario</button>
+    </div>
+    <div class="trfeed" id="trfeed" role="status"></div>
+   </div></div>
+  ${ex?`<div class="trex"><span class="lab">En una frase real · ${esc(ex.topic)}</span>
+    <p class="en">${esc(ex.en)}</p><p class="es">${esc(ex.es)}</p>
+    <div class="trbtns"><button class="btn btn-navy sm" data-w="${esc(ex.en)}" data-act="speak" data-a0="d:w">${ic("vol",15)}Escuchar la frase</button>
+    <button class="btn btn-ghost sm" data-w="${esc(ex.en)}" data-act="speak" data-a0="d:w" data-a1="n:.6">${ic("vol",15)}Lento</button></div></div>`:""}
+  ${by.length?`<div class="trex"><span class="lab">Palabra por palabra</span><div class="trwordby">${by.map(x=>
+    `<div><b>${esc(x.tok)}</b><span>${x.e?esc(x.e.en)+" = "+esc(x.e.es.join(", ")):"sin traducción en la base"}</span>${x.e?`<button data-w="${esc(x.e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(x.e.en)}">${ic("vol",16)}</button>`:""}</div>`).join("")}</div></div>`:""}
+  ${rel.length?`<div class="trex"><span class="lab">Palabras parecidas</span><div class="trrel">${rel.map(x=>
+    `<button data-w="${esc(x.en)}" data-act="trPick" data-a0="d:w">${esc(x.en)} <small>${esc(x.es[0]||"")}</small></button>`).join("")}</div></div>`:""}
+  ${others.length?`<div class="trex"><span class="lab">También coincide con tu búsqueda</span><div class="trrel">${others.map(x=>
+    `<button data-w="${esc(x.en)}" data-act="trPick" data-a0="d:w">${esc(x.en)} <small>${esc(x.es.join(", "))} · ${x.lvs[0]||""}</small></button>`).join("")}</div></div>`:""}
+ </article>`}
+function trRepeat(btn){const word=btn.dataset.w,feed=$("#trfeed");
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){if(feed){feed.className="trfeed no";feed.textContent="Este navegador no escucha micrófono. Escúchala en lento y repítela en voz alta tres veces."}return}
+ try{speechSynthesis.cancel()}catch(e){}
+ recog=new SR();recog.lang="en-US";recog.interimResults=false;recog.maxAlternatives=3;
+ if(feed){feed.className="trfeed";feed.textContent="Te escucho… di: "+word}
+ recog.onresult=ev=>{const alts=[...ev.results[0]].map(r=>bankNorm(r.transcript).replace(/[^a-z ]/g,"").trim());
+  const target=bankNorm(word).replace(/[^a-z ]/g,"").trim();
+  const ok=alts.some(a=>a===target||a.split(" ").includes(target));
+  answerSound(ok);
+  if(feed){feed.className="trfeed "+(ok?"ok":"no");
+   feed.textContent=ok?"¡Eso es! Se te entendió “"+word+"” perfecto.":"Escuché “"+(alts[0]||"…")+"”. Escúchala en lento y repítela otra vez."}
+  if(ok&&!TR.said[word]){TR.said[word]=1;addXP(3,"Pronunciación practicada.")}};
+ recog.onerror=ev=>{if(feed){feed.className="trfeed no";
+  feed.textContent=ev.error==="not-allowed"?"Necesito permiso del micrófono para escucharte.":"No te escuché bien. Inténtalo otra vez."}};
+ try{recog.start()}catch(e){if(feed){feed.className="trfeed no";feed.textContent="No pude abrir el micrófono."}}}
+function trDictate(){const btn=$("#trmic");
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast("Este navegador no transcribe voz. Escribe la palabra.");return}
+ recog=new SR();recog.lang=TR.dir==="es"?"es-ES":"en-US";recog.interimResults=false;
+ if(btn)btn.classList.add("on");
+ recog.onresult=ev=>{const t=ev.results[0][0].transcript.trim().replace(/[.?¡!]/g,"");
+  if(t)trPick(t)};
+ recog.onerror=ev=>toast(ev.error==="not-allowed"?"Necesito permiso del micrófono para escucharte.":"No te escuché bien. Inténtalo otra vez.");
+ recog.onend=()=>{if(btn)btn.classList.remove("on")};
+ try{recog.start()}catch(e){if(btn)btn.classList.remove("on");toast("No pude abrir el micrófono.")}}
+function vTranslator(arg){if(typeof arg==="string")TR.q=arg;
+ const w=wordOfDay(),ti=topics.findIndex(t=>t.key==="Tenses");
+ $("#app").innerHTML=`<div class="view">
+ <section class="trhero"><div class="trhero-in">
+  <h1>Traductor <em>inglés-español</em></h1>
+  <p>Busca cualquier palabra en nuestra base de más de 10.000 palabras de A1 a C2, con significado, nivel, imagen y audio.</p>
+  <div class="trdir" role="group" aria-label="Dirección de la traducción">
+   <button class="${TR.dir==="en"?"on":""}" aria-pressed="${TR.dir==="en"}" data-act="trSetDir" data-a0="s:en">Inglés → Español</button>
+   <button class="${TR.dir==="es"?"on":""}" aria-pressed="${TR.dir==="es"}" data-act="trSetDir" data-a0="s:es">Español → Inglés</button></div>
+  <form class="trsearch" data-submit="trSubmit">
+   ${ic("search")}<input id="trq" placeholder="Traducir texto en inglés o español" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Palabra a traducir" value="${esc(TR.q)}" data-input="trType" data-a0="v:" data-keydown="trKey">
+   <button type="button" class="trmic" id="trmic" data-act="trDictate" aria-label="Dictar la palabra">${ic("mic")}</button>
+   <button class="trgo" type="submit" aria-label="Buscar">${ic("arr")}</button></form>
+  <div id="trsugg"></div>
+  <div class="trchips"><span>Prueba con</span>${["customer","appointment","schedule","grateful","deadline","entrevista"].map(x=>`<button data-act="trPick" data-a0="s:${x}">${x}</button>`).join("")}</div>
+  ${TR.hist.length?`<div class="trchips"><span>Buscadas hace poco</span>${TR.hist.map(x=>`<button data-w="${esc(x)}" data-act="trPick" data-a0="d:w">${esc(x)}</button>`).join("")}</div>`:""}
+ </div><svg class="trsky" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><circle cx="1015" cy="42" r="26" fill="#ffb224"/><g fill="#ffffff" opacity=".85"><ellipse cx="180" cy="38" rx="52" ry="15"/><ellipse cx="215" cy="30" rx="36" ry="13"/><ellipse cx="690" cy="30" rx="46" ry="13"/><ellipse cx="720" cy="23" rx="30" ry="11"/></g><g fill="#b9cbe8"><rect x="70" y="72" width="42" height="92"/><rect x="300" y="58" width="48" height="106"/><rect x="560" y="66" width="44" height="98"/><rect x="820" y="52" width="50" height="112"/><rect x="1060" y="70" width="44" height="94"/></g><g fill="#7e97c4"><rect x="130" y="92" width="38" height="72"/><rect x="372" y="84" width="40" height="80"/><path d="M640 164V78l24-26 24 26v86z"/><rect x="905" y="88" width="40" height="76"/><rect x="1120" y="96" width="36" height="68"/></g><g fill="#122c5c"><rect x="196" y="104" width="34" height="60"/><rect x="452" y="98" width="36" height="66"/><rect x="742" y="102" width="34" height="62"/><rect x="978" y="106" width="32" height="58"/></g><g fill="#eaf1fd" opacity=".9"><rect x="82" y="86" width="7" height="9"/><rect x="96" y="86" width="7" height="9"/><rect x="82" y="104" width="7" height="9"/><rect x="96" y="104" width="7" height="9"/><rect x="314" y="74" width="7" height="9"/><rect x="329" y="74" width="7" height="9"/><rect x="314" y="92" width="7" height="9"/><rect x="329" y="92" width="7" height="9"/><rect x="574" y="82" width="7" height="9"/><rect x="589" y="82" width="7" height="9"/><rect x="835" y="68" width="7" height="9"/><rect x="850" y="68" width="7" height="9"/><rect x="835" y="86" width="7" height="9"/><rect x="850" y="86" width="7" height="9"/><rect x="1073" y="85" width="7" height="9"/><rect x="1087" y="85" width="7" height="9"/></g><path d="M0 190V152c140-26 260-30 400-12 120 15 220 10 340-8 150-22 300-16 460 14v44z" fill="#57b368"/><path d="M0 190v-22c180-20 340-18 520-4 190 15 420 12 680-10v36z" fill="#2e9e5b"/><path d="M470 168c70-34 190-34 260 0" fill="none" stroke="#f3e9d2" stroke-width="7" stroke-linecap="round"/><g stroke="#f3e9d2" stroke-width="4" stroke-linecap="round"><path d="M520 152v14M570 143v18M620 143v18M670 152v14"/></g><g><circle cx="250" cy="140" r="17" fill="#1f7a45"/><rect x="246" y="150" width="8" height="18" rx="3" fill="#7a4a21"/><circle cx="930" cy="138" r="19" fill="#1f7a45"/><rect x="926" y="149" width="8" height="19" rx="3" fill="#7a4a21"/><circle cx="90" cy="150" r="13" fill="#1f7a45"/><rect x="87" y="158" width="7" height="14" rx="3" fill="#7a4a21"/><circle cx="1115" cy="148" r="14" fill="#1f7a45"/><rect x="1111" y="157" width="7" height="15" rx="3" fill="#7a4a21"/></g><g><circle cx="405" cy="146" r="7" fill="#f2b183"/><path d="M405 153v17M405 160l-10 8M405 160l11 6M405 170l-8 14M405 170l9 14" stroke="#122c5c" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="782" cy="144" r="7" fill="#8a5a3b"/><path d="M782 151v17M782 158l-11 7M782 158l10 8M782 168l-9 14M782 168l8 14" stroke="#e81c3a" stroke-width="5" stroke-linecap="round" fill="none"/></g></svg></section>
+ <div id="trres"></div>
+ <section class="trlearn">
+  <h2>¿Quieres aprender inglés?</h2>
+  <p>¡Aprende inglés gratis, a tu ritmo!</p>
+  <div class="trtools">
+   <button class="trtool" data-act="focusTrq"><span class="tic" style="background:#1769e0">${ic("az")}</span><span><b>Traductor</b><span class="d">Más de 10.000 palabras en inglés y español, de A1 a C2.</span></span></button>
+   <button class="trtool" data-act="goLessonTopic" data-a0="n:${ti}"><span class="tic" style="background:#e0447c">${ic("refresh")}</span><span><b>Conjugar</b><span class="d">Presente, pasado y futuro: I work, I worked, I will work.</span></span></button>
+   <button class="trtool" data-act="go" data-a0="s:vocab"><span class="tic" style="background:#7b3fe4">${ic("cards")}</span><span><b>Vocabulario</b><span class="d">Aprende vocabulario fácilmente, con imagen y audio.</span></span></button>
+   <button class="trtool" data-act="goPractice" data-a0="s:grammar"><span class="tic" style="background:#0ca678">${ic("pen")}</span><span><b>Gramática</b><span class="d">Elige la forma correcta y entiende por qué.</span></span></button>
+   <button class="trtool" data-w="${esc(w.en)}" data-act="trPick" data-a0="d:w"><span class="tic" style="background:#1b9bd8">${ic("vol")}</span><span><b>Pronunciación</b><span class="d">Escucha cada palabra y repítela con tu micrófono.</span></span></button>
+   <button class="trtool" data-w="${esc(w.en)}" data-act="trPick" data-a0="d:w"><span class="tic" style="background:#f5a623">${ic("clock")}</span><span><b>Palabra del día</b><span class="wlink">${esc(w.en)}</span><span class="wes">${esc(w.es)}</span></span></button>
+  </div>
+ </section>
+ <section class="trdark">
+  <div><h3>Inglés para <em>tu trabajo</em></h3>
+  <p>Curso A1 a C2, práctica de entrevista y vocabulario de call center. Gratis, sin registro.</p></div>
+  <div class="row"><button class="btn btn-red" data-act="go" data-a0="s:course">Empezar el curso A1 a C2 ${ic("arr",15)}</button>
+  <button class="btn btn-glass" data-act="go" data-a0="s:interview">Simular mi entrevista</button></div>
+ </section>
+ </div>`;
+ const q=TR.q.trim();
+ if(q){if(!TR.hist.includes(q)){TR.hist.unshift(q);TR.hist=TR.hist.slice(0,6)}
+  const res=trSearch(q,30);trShow(res[0]||null,res,q)}
+ if(matchMedia("(pointer:fine)").matches){const i=$("#trq");if(i&&!q)i.focus({preventScroll:true})}
+}
 function vPractice(){
  const tabs=[["conv","Conversación real","Responde turno a turno, como en la vida real","chat"],["listening","Escuchar y escribir","Dictado con voz real, a tu ritmo","ear"],["grammar","Gramática sin enredos","Elige la forma correcta y entiende por qué","pen"],["flash","Vocabulario","Palabras con imagen: más de 10.000, de A1 a C2","az"],["typing","Escribir rápido","Velocidad y precisión para chat","keys"],["writing","Chat y correos","Mensajes de trabajo que suenan bien","chat"]];
  const esVocab=S.view==="vocab";
  $("#app").innerHTML=`<div class="view">
- <span class="eyebrow">${esVocab?"Vocabulario":"Práctica diaria"}</span>
+ <span class="eyebrow">${esVocab?"Vocabulario":"Practíca diaria"}</span>
  <h2 class="sec" style="font-size:clamp(30px,4vw,44px)">${esVocab?"Vocabulario con imagen y audio":"Elige una habilidad y empieza"}</h2>
  <p style="color:var(--mut);line-height:1.6;margin-top:10px;max-width:640px;font-size:15px">${esVocab?"Aquí está el vocabulario: más de 10.000 palabras de A1 a C2 en tarjetas que giran. Adivina el significado o busca la palabra que quieras.":"Una cosa a la vez. Toca una tarjeta y practicas eso; la que está en azul es la que tienes abierta."}</p>
- <div class="pickgrid" role="group" aria-label="Qué quieres practicar">${tabs.map(t=>`<button class="pickcard ${S.tab===t[0]?"on":""}" aria-pressed="${S.tab===t[0]}" onclick="S.tab='${t[0]}';vPractice()"><span class="pic">${ic(t[3])}</span><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="pmark">${ic("check")}</span></button>`).join("")}</div>
+ <div class="pickgrid" role="group" aria-label="Qué quieres practicar">${tabs.map(t=>`<button class="pickcard ${S.tab===t[0]?"on":""}" aria-pressed="${S.tab===t[0]}" data-act="setPracticeTab" data-a0="s:${t[0]}"><span class="pic">${ic(t[3])}</span><span><b>${t[1]}</b><small>${t[2]}</small></span><span class="pmark">${ic("check")}</span></button>`).join("")}</div>
  <div id="pr"></div>${pathBand(S.tab)}</div>`;
  timers.forEach(clearInterval);timers=[];
  ({conv:pConv,listening:pListen,grammar:pGrammar,flash:pFlash,typing:pTyping,writing:pWriting}[S.tab]||pListen)();
@@ -5020,15 +5328,15 @@ function convHomeBand(){return `
   <div class="vocabhead" style="margin:0"><div><span class="eyebrow" style="margin:0">Conversación visual</span>
    <h2 class="sec">Habla turno a turno</h2>
    <p>Una decisión por pantalla. Toca el texto para escucharlo.</p></div>
-   <button class="btn btn-red sm" onclick="goConv(0)">${ic("chat",15)}Empezar</button></div>
-  <div class="themechips">${CONV.map((c,i)=>`<button class="fbtn" onclick="goConv(${i})">${esc(c.es)} · ${c.lv}</button>`).join("")}</div>
+   <button class="btn btn-red sm" data-act="goConv" data-a0="n:0">${ic("chat",15)}Empezar</button></div>
+  <div class="themechips">${CONV.map((c,i)=>`<button class="fbtn" data-act="goConv" data-a0="n:${i}">${esc(c.es)} · ${c.lv}</button>`).join("")}</div>
  </section>`}
 function pConv(){
  const el=$("#pr");if(!el)return;
  if(!PR.c||PR.c.sc==null){
   el.innerHTML=`<div class="convwrap">
    <div class="convhead"><b>Conversación visual</b><span>Elige una situación. Una decisión por pantalla.</span></div>
-   <div class="scengrid">${CONV.map((c,i)=>`<button class="scen" onclick="goConv(${i})">${wordArt(c.art[0],c.art[1])}
+   <div class="scengrid">${CONV.map((c,i)=>`<button class="scen" data-act="goConv" data-a0="n:${i}">${wordArt(c.art[0],c.art[1])}
     <b>${esc(c.t)}</b><span>${esc(c.es)} · ${esc(c.who)}</span>
     <span class="pill lv" style="background:#eef2fb;color:var(--navy)">${c.lv}</span></button>`).join("")}</div></div>`;
   return;
@@ -5040,9 +5348,9 @@ function pConv(){
    <h3 style="justify-content:center;margin-top:18px">${ic("trophy")}Conversación completa</h3>
    <p class="hint" style="font-size:15px">${esc(sc.es)} · acertaste ${C.score} de ${sc.turns.length} a la primera · +${C.xp} XP</p>
    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px">
-    <button class="btn btn-red" onclick="goConv(${(C.sc+1)%CONV.length})">Otra conversación ${ic("arr",15)}</button>
-    <button class="btn btn-ghost" onclick="goConv(${C.sc})">${ic("refresh",15)}Repetir esta</button>
-    <button class="btn btn-ghost" onclick="PR.c=null;pConv()">Todas las situaciones</button>
+    <button class="btn btn-red" data-act="goConv" data-a0="n:${(C.sc+1)%CONV.length}">Otra conversación ${ic("arr",15)}</button>
+    <button class="btn btn-ghost" data-act="goConv" data-a0="n:${C.sc}">${ic("refresh",15)}Repetir esta</button>
+    <button class="btn btn-ghost" data-act="convReset">Todas las situaciones</button>
    </div></div></div>`;
   return;
  }
@@ -5051,13 +5359,13 @@ function pConv(){
   :C.wrong.length?`<div class="convfeed no" aria-live="polite">Casi. Prueba otra respuesta.</div>`
   :`<div class="convfeed" aria-live="polite">Tu turno: elige tu respuesta.</div>`;
  el.innerHTML=`<div class="convwrap">
-  <div class="convhead"><button class="btn btn-ghost sm" onclick="PR.c=null;pConv()">${ic("back",15)}Situaciones</button>
+  <div class="convhead"><button class="btn btn-ghost sm" data-act="convReset">${ic("back",15)}Situaciones</button>
    <b>${esc(sc.es)}</b><span>Turno ${C.n+1} de ${sc.turns.length}</span>
    <div class="convprog" role="progressbar" aria-valuenow="${C.n}" aria-valuemin="0" aria-valuemax="${sc.turns.length}" aria-label="Avance de la conversación"><i style="width:${Math.round(C.n/sc.turns.length*100)}%"></i></div></div>
   <div class="convart">${wordArt(t[2][0],t[2][1])}</div>
   ${prev?`<div class="convprev"><div><b>${esc(sc.who.split(" ·")[0])}:</b> ${esc(prev[0])}</div>
    <div class="me"><b>Tú:</b> ${esc(prev[3][prev[4]][0])}</div></div>`:""}
-  <button class="bubble" data-w="${esc(t[0])}" onclick="speak(this.dataset.w)" aria-label="Escuchar: ${esc(t[0])}">
+  <button class="bubble" data-w="${esc(t[0])}" data-act="speak" data-a0="d:w" aria-label="Escuchar: ${esc(t[0])}">
    <span class="who">${esc(sc.who)}${ic("vol")}</span>
    <span class="en">${esc(t[0])}</span>
    <span class="es">${esc(t[1])}</span>
@@ -5066,8 +5374,8 @@ function pConv(){
    const cls=C.picked===j?"ok":C.wrong.includes(j)?"no":"";
    const dis=C.locked||C.wrong.includes(j);
    return `<div class="convopt">
-    <button class="pick ${cls}" ${dis?"disabled":""} onclick="convPick(${j})">${C.picked===j?"✓ ":""}${esc(o[0])}</button>
-    <button class="say" data-w="${esc(o[0])}" onclick="speak(this.dataset.w)" aria-label="Escuchar esta respuesta">${ic("vol")}</button>
+    <button class="pick ${cls}" ${dis?"disabled":""} data-act="convPick" data-a0="n:${j}">${C.picked===j?"✓ ":""}${esc(o[0])}</button>
+    <button class="say" data-w="${esc(o[0])}" data-act="speak" data-a0="d:w" aria-label="Escuchar esta respuesta">${ic("vol")}</button>
    </div>`}).join("")}</div>
   ${feed}
  </div>`;
@@ -5102,12 +5410,12 @@ function pListen(newOne){
   <h3>${ic("ear")}Dictado de llamada</h3>
   <p class="hint">Escucha y escribe.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px">
-   <button class="btn btn-red" onclick="PR.l.plays++;playA('assets/audio/listen-'+PR.l.i+'.mp3',1,this)">${ic("play")}Reproducir</button>
-   <button class="btn btn-ghost" onclick="PR.l.plays++;playA('assets/audio/listen-'+PR.l.i+'.mp3',.72,this)">Lento</button>
-   <button class="btn btn-ghost" onclick="pListen(true)">${ic("refresh",16)}Otra frase</button></div>
-  <input class="light" id="dict" placeholder="Write what you hear…" autocomplete="off" onkeydown="if(event.key==='Enter')checkDict()">
+   <button class="btn btn-red" data-act="playListen" data-a0="n:1" data-a1="t:">${ic("play")}Reproducir</button>
+   <button class="btn btn-ghost" data-act="playListen" data-a0="n:.72" data-a1="t:">Lento</button>
+   <button class="btn btn-ghost" data-act="pListen" data-a0="b:true">${ic("refresh",16)}Otra frase</button></div>
+  <input class="light" id="dict" placeholder="Write what you hear…" autocomplete="off" data-keydown="checkDict" data-enter="1">
   <div id="dictres"></div>
-  <button class="btn btn-navy" style="margin-top:16px" onclick="checkDict()">Revisar</button></div>
+  <button class="btn btn-navy" style="margin-top:16px" data-act="checkDict">Revisar</button></div>
 </div>`;
 }
 const norm=s=>s.toLowerCase().replace(/[.,!?;:'"’]/g,"").replace(/\s+/g," ").trim();
@@ -5123,7 +5431,7 @@ function checkDict(){
   <b>${pct}% correcto</b> en ${L.plays||1} ${L.plays===1?"escucha":"escuchas"}. ${pct===100?"Oído de agente senior.":pct>=80?"Muy bien: eso en una llamada real ya funciona.":"Escúchala lento y compara palabra por palabra."}
   <div style="margin-top:10px;font-size:16px;line-height:1.7">${L.s.split(" ").map((w,i)=>`<span style="${got.includes(norm(w))?"":"color:var(--red);font-weight:800;text-decoration:underline"}">${esc(w)}</span>`).join(" ")}</div>
   <div style="font-size:12.5px;opacity:.75;margin-top:6px">En rojo, lo que se te escapó.</div></div>
-  <button class="btn btn-red sm" onclick="pListen(true)">Siguiente frase ${ic("arr",15)}</button>`;
+  <button class="btn btn-red sm" data-act="pListen" data-a0="b:true">Siguiente frase ${ic("arr",15)}</button>`;
 }
 function pGrammar(fresh){
  if(!PR.g||fresh)PR.g={qs:shuffle(GRAMMAR).slice(0,8),n:0,ok:0,picked:null};
@@ -5131,16 +5439,16 @@ function pGrammar(fresh){
  if(G.n>=G.qs.length){$("#pr").innerHTML=`<div class="panel" style="max-width:680px;padding:32px">
   <h3>${ic("trophy")}${G.ok} de ${G.qs.length} correctas</h3>
   <p class="hint" style="font-size:15px">${G.ok>=7?"Gramática de entrevista aprobada. Ahora dilo en voz alta en el estudio.":G.ok>=5?"Vas bien. Las que fallaste son justo las que se notan al hablar: repásalas en el curso.":"Sin drama: empieza por Tenses y Prepositions en el curso y vuelve."}</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-red" onclick="pGrammar(true)">Otras ocho</button>
-  <button class="btn btn-ghost" onclick="S.cat='gram';go('learn')">Temas de gramática</button></div></div>`;return}
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-red" data-act="pGrammar" data-a0="b:true">Otras ocho</button>
+  <button class="btn btn-ghost" data-act="goLearnCat" data-a0="s:gram">Temas de gramática</button></div></div>`;return}
  const q=G.qs[G.n];
  $("#pr").innerHTML=`<div class="panel" style="max-width:760px;padding:28px">
   <h3>${ic("pen")}Gramática <span style="margin-left:auto;font-size:12.5px;color:var(--mut);font-family:var(--body);font-weight:800">${G.n+1} / ${G.qs.length} · ${G.ok} bien</span></h3>
   <div class="prog" style="margin:16px 0 22px"><i style="width:${G.n/G.qs.length*100}%"></i></div>
   <p style="font-family:var(--disp);font-size:clamp(20px,3vw,27px);font-weight:700;line-height:1.35;margin-bottom:22px">${esc(q.q).replace("___",'<span style="color:var(--red);border-bottom:3px solid var(--amber);padding:0 6px">___</span>')}</p>
-  ${q.o.map((o,j)=>`<button class="qopt ${G.picked!==null?(j===q.a?"ok":G.picked===j?"no":""):""}" ${G.picked!==null?"disabled":""} onclick="pickG(${j})"><span class="L">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}
+  ${q.o.map((o,j)=>`<button class="qopt ${G.picked!==null?(j===q.a?"ok":G.picked===j?"no":""):""}" ${G.picked!==null?"disabled":""} data-act="pickG" data-a0="n:${j}"><span class="L">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}
   ${G.picked!==null?`<div class="explain ${G.picked===q.a?"ok":"no"}"><b>${G.picked===q.a?"Correcto.":"Era “"+esc(q.o[q.a])+"”."}</b> ${q.e}</div>
-  <button class="btn btn-red" onclick="PR.g.n++;PR.g.picked=null;pGrammar()">${G.n+1>=G.qs.length?"Ver resultado":"Siguiente"} ${ic("arr",16)}</button>`:""}</div>`;
+  <button class="btn btn-red" data-act="grammarNext">${G.n+1>=G.qs.length?"Ver resultado":"Siguiente"} ${ic("arr",16)}</button>`:""}</div>`;
 }
 function pickG(j){PR.g.picked=j;const ok=j===PR.g.qs[PR.g.n].a;answerSound(ok);track("skill","grammar",ok);if(ok){PR.g.ok++;S.xp+=5;renderChrome()}else track("error","Gramática",false);pGrammar()}
 function pFlash(fresh){
@@ -5148,13 +5456,13 @@ function pFlash(fresh){
  const F=PR.f;
  if(fresh||!F.deck.length)bankDeck();
  const total=bankWords().length;
- const lvBtn=lv=>`<button class="${F.lv===lv?"on":""}" aria-pressed="${F.lv===lv}" onclick="bankSetLv('${lv}')"><b>${lv==="all"?"Todos":lv}</b><span>${masDe(bankPool(lv).length)} palabras</span></button>`;
+ const lvBtn=lv=>`<button class="${F.lv===lv?"on":""}" aria-pressed="${F.lv===lv}" data-act="bankSetLv" data-a0="s:${lv}"><b>${lv==="all"?"Todos":lv}</b><span>${masDe(bankPool(lv).length)} palabras</span></button>`;
  $("#pr").innerHTML=`
  <div class="bankpanel">
   <div class="bankrow"><span class="banklab">Qué quieres hacer</span>
    <div class="seg" role="group" aria-label="Qué quieres hacer con las palabras">
-    <button class="${F.mode==="deck"?"on":""}" aria-pressed="${F.mode==="deck"}" onclick="bankSetMode('deck')">${ic("cards",16)}Adivinar significados</button>
-    <button class="${F.mode==="explore"?"on":""}" aria-pressed="${F.mode==="explore"}" onclick="bankSetMode('explore')">${ic("search",16)}Buscar palabras <small>${masDe(total)}</small></button>
+    <button class="${F.mode==="deck"?"on":""}" aria-pressed="${F.mode==="deck"}" data-act="bankSetMode" data-a0="s:deck">${ic("cards",16)}Adivinar significados</button>
+    <button class="${F.mode==="explore"?"on":""}" aria-pressed="${F.mode==="explore"}" data-act="bankSetMode" data-a0="s:explore">${ic("search",16)}Buscar palabras <small>${masDe(total)}</small></button>
    </div></div>
   <div class="bankrow"><span class="banklab">Nivel de las palabras</span>
    <div class="lvseg" role="group" aria-label="Nivel de las palabras">${["all",...BANK_LV].map(lvBtn).join("")}</div></div>
@@ -5181,10 +5489,10 @@ function bankSetLv(lv){PR.f.lv=lv;PR.f.page=0;bankDeck();pFlash()}
 function bankBody(){
  const F=PR.f,el=$("#bankbody");if(!el)return;
  if(F.mode==="explore"){
-  el.innerHTML=`<input class="light" id="bankq" placeholder="Busca en inglés o en español: customer, cita, deadline…" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(F.q)}" oninput="bankSearch(this.value)">
+  el.innerHTML=`<input class="light" id="bankq" placeholder="Busca en inglés o en español: customer, cita, deadline…" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(F.q)}" data-input="bankSearch" data-a0="v:">
   <div class="themechips" role="group" aria-label="Listas por tema">
-   <button class="fbtn ${!F.theme?"on":""}" onclick="bankSetTheme('')">Todos los temas</button>
-   ${WA_THEMES.map(([name])=>`<button class="fbtn ${F.theme===name?"on":""}" onclick="bankSetTheme('${name}')">${name}</button>`).join("")}
+   <button class="fbtn ${!F.theme?"on":""}" data-act="bankSetTheme" data-a0="s:">Todos los temas</button>
+   ${WA_THEMES.map(([name])=>`<button class="fbtn ${F.theme===name?"on":""}" data-act="bankSetTheme" data-a0="s:${name}">${name}</button>`).join("")}
   </div>
   <div id="bankgrid" style="margin-top:16px"></div>`;
   bankGrid();return;
@@ -5192,7 +5500,7 @@ function bankBody(){
  if(F.n>=F.deck.length){el.innerHTML=`<div class="panel flash" style="padding:32px;text-align:center">
   <h3 style="justify-content:center">${ic("trophy")}Acertaste ${F.known} de ${F.deck.length}</h3>
   <p class="hint">${F.known>=16?"Vocabulario sólido. A hablarlo, que ahí es donde vale.":"Las que fallaste vuelven a salir: así se fija el vocabulario, repitiendo poco y seguido."}</p>
-  <button class="btn btn-red" onclick="pFlash(true)">Seguir practicando</button></div>`;return}
+  <button class="btn btn-red" data-act="pFlash" data-a0="b:true">Seguir practicando</button></div>`;return}
  const c=F.deck[F.n],opts=(F.optsList||[])[F.n]||[c.es],picked=F.picked;
  const ax=["","ax-x","ax-yr","ax-xr"][F.n%4];
  el.innerHTML=`<div class="flash">
@@ -5202,11 +5510,11 @@ function bankBody(){
    <span class="vf front"><span>${c.lv}</span>${wordArt(c.en,c.es)}<b>${esc(c.en)}</b><small>¿Qué significa? Elige abajo</small></span>
    <span class="vf backf"><span>Español</span>${wordArt(c.en,c.es)}<b>${esc(c.es)}</b><small>${esc(c.en)}</small></span></span></div>
   <div style="display:flex;gap:10px;margin:16px 0;flex-wrap:wrap">
-   <button class="btn btn-ghost sm" data-w="${esc(c.en)}" onclick="speak(this.dataset.w)">${ic("vol",15)}Escuchar</button>
+   <button class="btn btn-ghost sm" data-w="${esc(c.en)}" data-act="speak" data-a0="d:w">${ic("vol",15)}Escuchar</button>
   </div>
-  ${opts.map((o,j)=>`<button class="qopt ${picked!==null&&picked!==undefined?(o===c.es?"ok":picked===j?"no":""):""}" ${picked!==null&&picked!==undefined?"disabled":""} onclick="bankPick(${j})"><span class="L">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}
+  ${opts.map((o,j)=>`<button class="qopt ${picked!==null&&picked!==undefined?(o===c.es?"ok":picked===j?"no":""):""}" ${picked!==null&&picked!==undefined?"disabled":""} data-act="bankPick" data-a0="n:${j}"><span class="L">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}
   ${picked!==null&&picked!==undefined?`<div class="explain ${opts[picked]===c.es?"ok":"no"}">${opts[picked]===c.es?`<b>¡Exacto!</b> ${esc(c.en)} es ${esc(c.es)}.`:`<b>Era “${esc(c.es)}”.</b> ${esc(c.en)} vuelve a salir más adelante.`}</div>
-  <button class="btn btn-red" onclick="bankNext()">${F.n+1>=F.deck.length?"Ver resultado":"Siguiente"} ${ic("arr",16)}</button>`:""}
+  <button class="btn btn-red" data-act="bankNext">${F.n+1>=F.deck.length?"Ver resultado":"Siguiente"} ${ic("arr",16)}</button>`:""}
  </div>`;
  if(picked!==null&&picked!==undefined){const card=$("#bankcard");
   if(card){if(F.flipNow){F.flipNow=false;requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add("flip")))}
@@ -5226,16 +5534,16 @@ function bankGrid(){
  if(F.page>=pages)F.page=pages-1;if(F.page<0)F.page=0;
  const slice=list.slice(F.page*per,F.page*per+per);
  el.innerHTML=(list.length?`<div class="bankgrid">${slice.map(w=>`<div class="bwrap">
-   <button class="vcard" onclick="this.classList.toggle('flip')" aria-label="${esc(w.en)}"><span class="vin">
+   <button class="vcard" data-act="flipCard" data-a0="t:" aria-label="${esc(w.en)}"><span class="vin">
     <span class="vf front"><span>${w.lv}</span>${wordArt(w.en,w.es)}<b>${esc(w.en)}</b></span>
     <span class="vf backf"><span>Español</span>${wordArt(w.en,w.es)}<b>${esc(w.es)}</b></span></span></button>
-   <button class="bsay" data-w="${esc(w.en)}" onclick="speak(this.dataset.w)" aria-label="Escuchar ${esc(w.en)}">${ic("vol")}</button>
+   <button class="bsay" data-w="${esc(w.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(w.en)}">${ic("vol")}</button>
   </div>`).join("")}</div>`
  :`<div class="empty">Ninguna palabra coincide con “${esc(F.q)}”. Prueba con otra.</div>`)
  +`<div class="bankpager">
-   <button class="btn btn-ghost sm" ${F.page<=0?"disabled":""} onclick="bankPage(-1)">${ic("back",15)}Anterior</button>
+   <button class="btn btn-ghost sm" ${F.page<=0?"disabled":""} data-act="bankPage" data-a0="n:-1">${ic("back",15)}Anterior</button>
    <b style="font-size:13px;color:var(--mut)">Página ${F.page+1} de ${pages} · ${masDe(list.length)} palabras</b>
-   <button class="btn btn-ghost sm" ${F.page>=pages-1?"disabled":""} onclick="bankPage(1)">Siguiente ${ic("arr",15)}</button>
+   <button class="btn btn-ghost sm" ${F.page>=pages-1?"disabled":""} data-act="bankPage" data-a0="n:1">Siguiente ${ic("arr",15)}</button>
   </div>`;
 }
 function pTyping(fresh){
@@ -5245,9 +5553,9 @@ function pTyping(fresh){
   <h3>${ic("keys")}Typing de agente <span style="margin-left:auto" class="kv" id="tkv"></span></h3>
   <p class="hint">Los puestos de chat piden 35 a 45 palabras por minuto. El reloj arranca con tu primera tecla.</p>
   <div class="typebox" id="tbox" style="background:#fbfcfe;border:1.5px solid #e8edf8;border-radius:18px;padding:22px;margin-bottom:16px"></div>
-  <input class="light" id="tin" placeholder="Empieza a escribir aquí…" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="typeIn(this.value)">
+  <input class="light" id="tin" placeholder="Empieza a escribir aquí…" autocomplete="off" autocapitalize="off" spellcheck="false" data-input="typeIn" data-a0="v:">
   <div id="tres"></div>
-  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-ghost sm" onclick="pTyping(true)">${ic("refresh",15)}Otro texto</button></div></div>`;
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-ghost sm" data-act="pTyping" data-a0="b:true">${ic("refresh",15)}Otro texto</button></div></div>`;
  drawTyping();
 }
 function drawTyping(){
@@ -5278,7 +5586,7 @@ function endTyping(){
  el.innerHTML=`<div class="explain ${wpm>=35&&acc>=92?"ok":"no"}" style="margin-top:16px">
   <b>${wpm} palabras por minuto, ${acc}% de precisión.</b>
   ${wpm>=45?"Velocidad de chat senior. Con eso atiendes tres conversaciones sin sudar.":wpm>=35?"Ya estás en el rango que piden los puestos de chat.":wpm>=25?"Cerca. La meta de chat es 35: se llega con diez minutos diarios, sin mirar el teclado.":"Empieza por precisión y la velocidad llega sola. Nadie contrata dedos rápidos que escriben mal."}</div>
-  <button class="btn btn-red sm" onclick="pTyping(true)">Otra vuelta</button>`;
+  <button class="btn btn-red sm" data-act="pTyping" data-a0="b:true">Otra vuelta</button>`;
  const i=$("#tin");if(i)i.disabled=true;
 }
 function pWriting(n){
@@ -5287,8 +5595,8 @@ function pWriting(n){
   <h3>${ic("chat")}${t.t}</h3><p class="hint" style="font-size:14.5px">${t.s}</p>
   <textarea class="light" id="wtext" placeholder="Hello…"></textarea>
   <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
-   <button class="btn btn-red" onclick="checkWriting()">Revisar mi correo</button>
-   ${WRITE_TASKS.map((x,i)=>i!==n?`<button class="btn btn-ghost sm" onclick="pWriting(${i})">${x.t}</button>`:"").join("")}</div>
+   <button class="btn btn-red" data-act="checkWriting">Revisar mi correo</button>
+   ${WRITE_TASKS.map((x,i)=>i!==n?`<button class="btn btn-ghost sm" data-act="pWriting" data-a0="n:${i}">${x.t}</button>`:"").join("")}</div>
   <div id="wres"></div></div>
  <div class="panel"><h3>${ic("bulb")}Cómo escribir el correo</h3>
   ${["<b>Saluda con el nombre.</b> “Hello, Mrs. Reyes,” ya te pone por encima de la plantilla.","<b>Responde en la primera línea.</b> El cliente no debería buscar la respuesta.","<b>Da tiempos concretos.</b> “Within three business days” vale más que “soon”.","<b>Cierra con el siguiente paso.</b> Qué pasa ahora y quién lo hace."].map(x=>`<div class="check y"><span class="ci">${ic("check")}</span><span>${x}</span></div>`).join("")}
@@ -5326,15 +5634,15 @@ function vSettings(tab){
     <div><b>${S.xp}</b><span>XP</span></div>
     <div><b>${S.done.size}</b><span>Unidades hechas</span></div>
     <div><b>${streak()}</b><span>Días de racha</span></div>
-    <div><b>${pts}/100</b><span>Ranking · ${tier}</span></div></div>
+    <div id="ranking" style="scroll-margin-top:24px"><b>${pts}/100</b><span>Ranking · ${tier}</span></div></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap">
-    <button class="btn btn-red sm" onclick="go('level')">${ic("target",15)}${S.level?"Repetir mi examen de nivel":"Medir mi nivel · 5 min"}</button>
-    <button class="btn btn-ghost sm" onclick="go('coach')">${ic("cpu",15)}Ver mi coach</button>
-    <button class="btn btn-ghost sm" onclick="go('course')">${ic("trend",15)}${S.done.size?"Seguir el curso":"Empezar el curso"}</button></div>
+    <button class="btn btn-red sm" data-act="go" data-a0="s:level">${ic("target",15)}${S.level?"Repetir mi examen de nivel":"Medir mi nivel · 5 min"}</button>
+    <button class="btn btn-ghost sm" data-act="go" data-a0="s:coach">${ic("cpu",15)}Ver mi coach</button>
+    <button class="btn btn-ghost sm" data-act="go" data-a0="s:course">${ic("trend",15)}${S.done.size?"Seguir el curso":"Empezar el curso"}</button></div>
   </div>
   <div class="panel"><h3>${ic("heart")}Tus gustos</h3>
    <p class="hint">Tu coach usa esto para recomendarte podcasts, películas y series en inglés.</p>
-   <div class="filters" style="margin:0">${INTERESTS.map(i=>`<button class="fbtn ${S.ai.interests.includes(i[0])?"on":""}" onclick="toggleInterest('${i[0]}')">${i[1]}</button>`).join("")}</div></div>
+   <div class="filters" style="margin:0">${INTERESTS.map(i=>`<button class="fbtn ${S.ai.interests.includes(i[0])?"on":""}" data-act="toggleInterest" data-a0="s:${i[0]}">${i[1]}</button>`).join("")}</div></div>
  </div><div>
   <div class="panel"><h3>${ic("mic")}Tu verificación de speaking</h3>
    <p class="hint">Una persona te escucha hablar: <b>pronunciación, fluidez, vocabulario y gramática</b>.</p>
@@ -5347,13 +5655,13 @@ function vSettings(tab){
    ${langBtn()}</div>
   <div class="panel"><h3>${ic("check")}Contacto y términos</h3>
    <p class="hint">Un solo correo, el de verdad: <a href="mailto:${CONTACT}" style="color:var(--red2);font-weight:800">${CONTACT}</a></p>
-   <button class="btn btn-ghost sm" onclick="go('terms')">Términos y Condiciones ${ic("arr",15)}</button></div>
+   <button class="btn btn-ghost sm" data-act="go" data-a0="s:terms">Términos y Condiciones ${ic("arr",15)}</button></div>
  </div><div>
   <div class="panel"><h3>${ic("refresh")}Tu código de progreso</h3>
    <p class="hint">${hasHistory()?"Copia tu código al salir y pégalo cuando vuelvas: tu avance, tu nivel y tu memoria de repaso viajan en él.":"Cuando tengas avance, tu código lo guarda todo: lecciones, nivel y memoria de repaso. Pégalo aquí cuando vuelvas."}</p>
-   <div class="coderow"><button class="btn btn-navy sm" onclick="copyText(progressCode())">Copiar mi código</button>
+   <div class="coderow"><button class="btn btn-navy sm" data-act="copyProgress">Copiar mi código</button>
    <input id="codein" class="light" placeholder="Pega tu código aquí" aria-label="Código de progreso">
-   <button class="btn btn-ghost sm" onclick="restoreCode()">Restaurar</button></div></div>
+   <button class="btn btn-ghost sm" data-act="restoreCode">Restaurar</button></div></div>
  </div></div>`;
  $("#app").innerHTML=`<div class="view">
  ${secTabs("ajustes","settings:"+t)}
@@ -5373,8 +5681,8 @@ function vLevel(){
   <p class="qtip">Quince preguntas y dos de listening. Cinco minutos.</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:22px 0;position:relative">
    ${["Listening","Grammar","Vocabulary","Speaking","Chat & email","Typing"].map(s=>`<span class="pill" style="background:rgba(255,255,255,.13);color:#dbe5f7;padding:8px 14px">${s}</span>`).join("")}</div>
-  <div class="st-btns"><button class="btn btn-red" onclick="startLevel()">${ic("play",16)}Empezar el examen</button>
-  <button class="btn btn-glass" onclick="go('learn')">Mejor estudio primero</button></div></section>
+  <div class="st-btns"><button class="btn btn-red" data-act="startLevel">${ic("play",16)}Empezar el examen</button>
+  <button class="btn btn-glass" data-act="go" data-a0="s:learn">Mejor estudio primero</button></div></section>
  <div>
   <div class="panel"><h3>${ic("target")}Qué pide cada puesto</h3><div style="margin-top:8px">
    ${[["B1","Chat y correo con plantillas, datos simples."],["B2","La mayoría de call centers: llamadas completas sin guión."],["B2+","Paciente y salud: empatía, precisión y vocabulario médico básico."],["C1","QA, trainer, team lead y cuentas exigentes."]].map(a=>`<div class="check y"><span class="pill lv ${a[0].slice(0,2)}" style="flex:none">${a[0]}</span><span>${a[1]}</span></div>`).join("")}
@@ -5396,12 +5704,12 @@ function renderLevelQ(){
   <div class="prog" style="flex:1"><i style="width:${LV.n/LV.qs.length*100}%"></i></div>
   <span class="pill lv ${q.lv}">${q.listen?"Listening":q.lv}</span></div>
  <div class="panel" style="padding:clamp(22px,4vw,36px)">
-  ${q.listen?`<button class="btn btn-red" style="margin-bottom:20px" onclick="playA('assets/audio/listen-'+LV.qs[LV.n].li+'.mp3',1,this)">${ic("play",16)}Reproducir el audio</button>
-  <button class="btn btn-ghost" style="margin-bottom:20px" onclick="playA('assets/audio/listen-'+LV.qs[LV.n].li+'.mp3',.75,this)">Lento</button>`:""}
+  ${q.listen?`<button class="btn btn-red" style="margin-bottom:20px" data-act="playA" data-a0="s:assets/audio/listen-${LV.qs[LV.n].li}.mp3" data-a1="n:1" data-a2="t:">${ic("play",16)}Reproducir el audio</button>
+  <button class="btn btn-ghost" style="margin-bottom:20px" data-act="playA" data-a0="s:assets/audio/listen-${LV.qs[LV.n].li}.mp3" data-a1="n:.75" data-a2="t:">Lento</button>`:""}
   <p style="font-family:var(--disp);font-size:clamp(21px,3.4vw,30px);font-weight:700;line-height:1.35;margin-bottom:24px">${esc(q.q).replace("___",'<span style="color:var(--red);border-bottom:3px solid var(--amber);padding:0 6px">___</span>')}</p>
-  ${q.o.map((o,j)=>`<button class="qopt ${LV.picked!==null?(j===q.a?"ok":LV.picked===j?"no":""):""}" ${LV.picked!==null?"disabled":""} onclick="pickLV(${j})"><span class="L">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}
+  ${q.o.map((o,j)=>`<button class="qopt ${LV.picked!==null?(j===q.a?"ok":LV.picked===j?"no":""):""}" ${LV.picked!==null?"disabled":""} data-act="pickLV" data-a0="n:${j}"><span class="L">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}
   ${LV.picked!==null?`<div class="explain ${LV.picked===q.a?"ok":"no"}">${q.e}</div>
-  <button class="btn btn-red" onclick="nextLV()">${LV.n+1>=LV.qs.length?"Ver mi nivel":"Siguiente"} ${ic("arr",16)}</button>`:""}
+  <button class="btn btn-red" data-act="nextLV">${LV.n+1>=LV.qs.length?"Ver mi nivel":"Siguiente"} ${ic("arr",16)}</button>`:""}
  </div></div>`;
 }
 function pickLV(j){LV.picked=j;LV.ok[LV.n]=j===LV.qs[LV.n].a;answerSound(LV.ok[LV.n]);if(!LV.ok[LV.n])track("error","Nivel "+LV.qs[LV.n].lv,false);renderLevelQ()}
@@ -5425,9 +5733,9 @@ function levelResult(){
   <div style="flex:1;min-width:260px"><h2 class="sec">${msg[0]}</h2>
    <p style="color:var(--mut);line-height:1.65;margin-top:12px">${msg[1]}</p>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-    <button class="btn btn-red" onclick="go('course','${lvl}')">${ic("trend",16)}Entrar al curso en ${lvl}</button>
-    <button class="btn btn-ghost" onclick="go('interview')">${ic("mic",16)}Probar mi speaking</button>
-    <button class="btn btn-ghost" onclick="vLevel()">Repetir examen</button></div></div></div>
+    <button class="btn btn-red" data-act="go" data-a0="s:course" data-a1="s:${lvl}">${ic("trend",16)}Entrar al curso en ${lvl}</button>
+    <button class="btn btn-ghost" data-act="go" data-a0="s:interview">${ic("mic",16)}Probar mi speaking</button>
+    <button class="btn btn-ghost" data-act="vLevel">Repetir examen</button></div></div></div>
   <div class="levels">${LVINFO.map(l=>`<div class="${l[0]===lvl?"you":""}"><b>${l[0]}</b><span>${l[1]}</span>${by[l[0]]?`<span style="font-weight:800;opacity:1">${by[l[0]][0]}/${by[l[0]][1]}</span>`:""}</div>`).join("")}</div>
  </div>
  <div class="sechead"><div><span class="eyebrow">Tu siguiente paso</span><h2 class="sec">Temas hechos para tu nivel</h2></div></div>
@@ -5591,7 +5899,7 @@ function playMelody(i,btn){const s=SONGS[i];
  showPause(btn);
  _mel={btn,ctx:_ctx,master,vinyl,timer:setTimeout(()=>stopAudio(),(t-_ctx.currentTime)*1000+200)};
  }catch(e){toast("Tu navegador no quiso tocar la melodía.")}}
-function songCard(s,i){return `<button class="songcard" onclick="go('songs',${i})">
+function songCard(s,i){return `<button class="songcard" data-act="go" data-a0="s:songs" data-a1="n:${i}">
  <span class="scover" style="background:${s.g}"><span class="covercat">Aprende inglés con canciones</span><span class="coverlv">${s.lv}</span>
   <span class="minivinyl"></span><span class="coverline">${esc(s.t)}</span><span class="coverline small">${esc(s.by)}</span></span>
  <span class="tbody"><p style="flex:1;font-size:13.5px;color:var(--mut);line-height:1.5">${esc(s.learn)}</p>
@@ -5599,8 +5907,8 @@ function songCard(s,i){return `<button class="songcard" onclick="go('songs',${i}
 function songHomeBand(){return `<section class="songband"><span class="vinyl sm"></span>
  <div style="flex:1;min-width:240px"><span class="eyebrow" style="color:#ff7d92;margin-bottom:6px">Nuevo</span>
  <h2 class="sec" style="color:#fff;font-size:clamp(22px,3vw,29px)">Aprende inglés con canciones</h2>
- <div class="songchips">${SONGS.slice(0,4).map((s,i)=>`<button onclick="go('songs',${i})">${ic("play",13)}${esc(s.t)}</button>`).join("")}</div></div>
- <button class="btn btn-red" onclick="go('songs')">Ver las seis ${ic("arr",16)}</button></section>`}
+ <div class="songchips">${SONGS.slice(0,4).map((s,i)=>`<button data-act="go" data-a0="s:songs" data-a1="n:${i}">${ic("play",13)}${esc(s.t)}</button>`).join("")}</div></div>
+ <button class="btn btn-red" data-act="go" data-a0="s:songs">Ver las seis ${ic("arr",16)}</button></section>`}
 function vSongs(arg){
  if(typeof arg==="number"&&SONGS[arg])return vSong(arg);
  $("#app").innerHTML=`<div class="view">
@@ -5618,7 +5926,7 @@ function vSong(i){const s=SONGS[i];track("topic",s.t,null);SI=i;SP=0;
  SG={i,answers,sel:0,fills:answers.map(()=>null),bank:shuffle([...answers,...s.extra]),checked:false,scored:false};
  SQ={i,n:0,ok:0,picked:null};
  $("#app").innerHTML=`<div class="view">
- <button class="back" onclick="go('songs')">${ic("back")}Todas las canciones</button>
+ <button class="back" data-act="go" data-a0="s:songs">${ic("back")}Todas las canciones</button>
  <div id="songpage"></div>
  <div class="songnav" id="songnav"></div>
  </div>`;
@@ -5629,23 +5937,23 @@ function songPageHTML(i){const s=SONGS[i];
   <div style="display:flex;gap:7px;flex-wrap:wrap"><span class="pill" style="background:#fff;color:var(--navy)">${s.lv}</span><span class="pill" style="background:rgba(255,255,255,.18);color:#fff">${s.teach}</span></div>
   <h1>${esc(s.t)}</h1><p>${esc(s.learn)}</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-   <button class="btn btn-red" onclick="playMelody(${i},this)">${ic("play",16)}Escuchar la melodía</button></div></div></section>
+   <button class="btn btn-red" data-act="playMelody" data-a0="n:${i}" data-a1="t:">${ic("play",16)}Escuchar la melodía</button></div></div></section>
  <div class="panel" style="margin-top:18px"><h3><span class="cnum">1</span>La letra</h3>
   <p class="hint">Escucha la melodía y lee solo en inglés. Trata de adivinar de qué habla; la traducción está casi al final.</p>
   <div class="lyrics enonly">${s.lines.map(l=>`<div class="lyr"><b>${esc(l[0])}</b></div>`).join("")}</div>
   <div class="teachbox"><b>Antes de seguir</b><p>${esc(s.start)}</p></div></div>
  <div class="panel" style="margin-top:18px"><h3><span class="cnum">2</span>Frases clave</h3>
    <p class="hint">Escucha cada frase y trata de decir qué significa antes de abrirla.</p>
-   ${s.ph.map((p,j)=>`<div class="phrase"><button class="play" aria-label="Escuchar la frase ${j+1}" onclick="playA('assets/audio/song-${s.slug}-p${j+1}.mp3',1,this)">${ic("play")}</button>
+   ${s.ph.map((p,j)=>`<div class="phrase"><button class="play" aria-label="Escuchar la frase ${j+1}" data-act="playA" data-a0="s:assets/audio/song-${s.slug}-p${j+1}.mp3" data-a1="n:1" data-a2="t:">${ic("play")}</button>
     <div><b>${esc(p[0])}</b><details class="trev"><summary>Ver qué significa</summary><span>${esc(p[1])}</span><span class="use">${esc(p[2])}</span></details></div>
-    <button class="slow" onclick="playA('assets/audio/song-${s.slug}-p${j+1}.mp3',.72,this)">LENTO</button></div>`).join("")}
-   <button class="btn btn-ghost sm" style="margin-top:6px" onclick="playAll('song-${s.slug}',${s.ph.length},this)">${ic("vol",15)}Las frases seguidas</button></div>`;
+    <button class="slow" data-act="playA" data-a0="s:assets/audio/song-${s.slug}-p${j+1}.mp3" data-a1="n:.72" data-a2="t:">LENTO</button></div>`).join("")}
+   <button class="btn btn-ghost sm" style="margin-top:6px" data-act="playAll" data-a0="s:song-${s.slug}" data-a1="n:${s.ph.length}" data-a2="t:">${ic("vol",15)}Las frases seguidas</button></div>`;
  if(SP===1)return `<div class="panel"><h3><span class="cnum">3</span>Vocabulario de la canción</h3>
    <p class="hint">Di la traducción antes de voltearla.</p>
-   <div class="vgrid" style="grid-template-columns:repeat(2,1fr)">${s.voc.map(v=>`<button class="vcard" onclick="this.classList.toggle('flip')"><span class="vin">
+   <div class="vgrid" style="grid-template-columns:repeat(2,1fr)">${s.voc.map(v=>`<button class="vcard" data-act="flipCard" data-a0="t:"><span class="vin">
     <span class="vf front"><span>English</span>${wordArt(v[0],v[1])}<b>${esc(v[0])}</b></span>
     <span class="vf backf"><span>Español</span>${wordArt(v[0],v[1])}<b>${esc(v[1])}</b></span></span></button>`).join("")}</div>
-   <button class="btn btn-ghost sm" style="margin-top:16px" onclick="playA('assets/audio/song-${s.slug}-vocab.mp3',.9,this)">${ic("vol")}Escuchar el vocabulario</button></div>`;
+   <button class="btn btn-ghost sm" style="margin-top:16px" data-act="playA" data-a0="s:assets/audio/song-${s.slug}-vocab.mp3" data-a1="n:.9" data-a2="t:">${ic("vol")}Escuchar el vocabulario</button></div>`;
  if(SP===2)return `<div class="panel" id="songgap"></div>`;
  if(SP===3)return `<div class="panel" id="songquiz"></div>
  <div class="panel" style="margin-top:18px"><h3><span class="cnum">6</span>La traducción</h3>
@@ -5654,19 +5962,19 @@ function songPageHTML(i){const s=SONGS[i];
  return `<div class="panel taskpanel"><h3><span class="cnum">7</span>Ahora cántala</h3>
   <p>Canta encima siguiendo la letra en inglés, la del paso 1.</p>
   <div class="lyrics enonly" style="margin-top:14px">${s.lines.map(l=>`<div class="lyr"><b>${esc(l[0])}</b></div>`).join("")}</div>
-  <button class="btn btn-red sm" style="margin-top:16px" onclick="playMelody(${i},this)">${ic("music",15)}Melodía otra vez, y a cantar</button></div>
- ${SONGS[i+1]?`<button class="coachband" style="width:100%;text-align:left;cursor:pointer;margin-top:16px" onclick="go('songs',${i+1})"><span class="sic" style="background:var(--navy);margin:0">${ic("music")}</span>
+  <button class="btn btn-red sm" style="margin-top:16px" data-act="playMelody" data-a0="n:${i}" data-a1="t:">${ic("music",15)}Melodía otra vez, y a cantar</button></div>
+ ${SONGS[i+1]?`<button class="coachband" style="width:100%;text-align:left;cursor:pointer;margin-top:16px" data-act="go" data-a0="s:songs" data-a1="n:${i+1}"><span class="sic" style="background:var(--navy);margin:0">${ic("music")}</span>
   <span style="flex:1;min-width:200px"><b>Siguiente canción: ${esc(SONGS[i+1].t)}</b><p>${SONGS[i+1].lv} · ${SONGS[i+1].teach}</p></span>${ic("arr",18)}</button>`:""}`}
 function renderSongPage(){const i=SI,last=SONGPAGES.length-1;
  const pager=`<div class="songpager"><div class="pdots" style="border:0;padding:0;margin:0">${SONGPAGES.map((t,j)=>
-  `<button class="${j===SP?"cur":""}" onclick="goSongPage(${j})" aria-label="Página ${j+1}: ${t}"><b>${j+1}</b><span>${t}</span></button>`).join("")}</div>
+  `<button class="${j===SP?"cur":""}" data-act="goSongPage" data-a0="n:${j}" aria-label="Página ${j+1}: ${t}"><b>${j+1}</b><span>${t}</span></button>`).join("")}</div>
   <div class="prog"><i style="width:${(SP+1)/SONGPAGES.length*100}%"></i></div></div>`;
  $("#songpage").innerHTML=pager+`<div class="songpage">${songPageHTML(i)}</div>`;
  $("#songnav").innerHTML=`
-  <button class="btn btn-ghost" ${SP===0?"disabled":""} onclick="goSongPage(${SP-1})">${ic("back",15)}Anterior</button>
+  <button class="btn btn-ghost" ${SP===0?"disabled":""} data-act="goSongPage" data-a0="n:${SP-1}">${ic("back",15)}Anterior</button>
   <span class="songcount">Página ${SP+1} de ${SONGPAGES.length}</span>
-  ${SP<last?`<button class="btn btn-red next" onclick="goSongPage(${SP+1})">Siguiente: ${SONGPAGES[SP+1]} ${ic("arr",16)}</button>`
-   :`<button class="btn btn-red next" onclick="go('songs')">Terminar y ver las canciones ${ic("arr",16)}</button>`}`;
+  ${SP<last?`<button class="btn btn-red next" data-act="goSongPage" data-a0="n:${SP+1}">Siguiente: ${SONGPAGES[SP+1]} ${ic("arr",16)}</button>`
+   :`<button class="btn btn-red next" data-act="go" data-a0="s:songs">Terminar y ver las canciones ${ic("arr",16)}</button>`}`;
  if(SP===2)renderGap();if(SP===3)renderSongQ()}
 function goSongPage(n){SP=Math.max(0,Math.min(SONGPAGES.length-1,n));stopAudio();renderSongPage();
  window.scrollTo({top:0,behavior:"smooth"})}
@@ -5677,12 +5985,12 @@ function renderGap(){const el=$("#songgap");if(!el)return;const s=SONGS[SG.i];
  <p class="hint">Toca un hueco y después la palabra que va ahí. Hay dos palabras de más, para que no se resuelva solo.</p>
  <div class="gaplines">${s.gap.map((l,j)=>{const p=l.split(/\{[^}]+\}/),f=SG.fills[j];
   const cls=SG.checked?(f===SG.answers[j]?"ok":"no"):SG.sel===j?"sel":"";
-  return `<p>${esc(p[0])}<button class="blank ${f?"filled":""} ${cls}" onclick="pickBlank(${j})" aria-label="Hueco ${j+1}${f?": "+esc(f):""}">${f?esc(f):"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"}</button>${esc(p[1]||"")}${SG.checked&&f!==SG.answers[j]?` <span class="gapfix">era <b>${esc(SG.answers[j])}</b></span>`:""}</p>`}).join("")}</div>
- <div class="wordbank">${SG.bank.map(w=>`<button ${used.includes(w)||SG.checked?"disabled":""} class="${used.includes(w)?"used":""}" onclick="fillWord('${w.replace(/'/g,"\\'")}')">${esc(w)}</button>`).join("")}</div>
+  return `<p>${esc(p[0])}<button class="blank ${f?"filled":""} ${cls}" data-act="pickBlank" data-a0="n:${j}" aria-label="Hueco ${j+1}${f?": "+esc(f):""}">${f?esc(f):"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"}</button>${esc(p[1]||"")}${SG.checked&&f!==SG.answers[j]?` <span class="gapfix">era <b>${esc(SG.answers[j])}</b></span>`:""}</p>`}).join("")}</div>
+ <div class="wordbank">${SG.bank.map(w=>`<button ${used.includes(w)||SG.checked?"disabled":""} class="${used.includes(w)?"used":""}" data-act="fillWord" data-a0="s:${esc(w)}">${esc(w)}</button>`).join("")}</div>
  ${SG.checked?`<div class="explain ${score===SG.answers.length?"ok":"no"}" style="margin-top:16px">${score===SG.answers.length?`<b>Letra completa.</b> Las ${score} de memoria, sin mirar. Así se queda una canción.`:`Acertaste <b>${score} de ${SG.answers.length}</b>. Mira las correcciones, escucha las frases otra vez y reintenta.`}</div>
-  <button class="btn btn-navy sm" onclick="resetGap()">${ic("refresh",15)}Otra vez</button>`
- :`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-red sm" ${done?"":"disabled"} onclick="checkGap()">${ic("check",15)}Revisar la letra</button>
-   ${used.length?`<button class="btn btn-ghost sm" onclick="resetGap()">Empezar de nuevo</button>`:""}</div>`}`}
+  <button class="btn btn-navy sm" data-act="resetGap">${ic("refresh",15)}Otra vez</button>`
+ :`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-red sm" ${done?"":"disabled"} data-act="checkGap">${ic("check",15)}Revisar la letra</button>
+   ${used.length?`<button class="btn btn-ghost sm" data-act="resetGap">Empezar de nuevo</button>`:""}</div>`}`}
 function pickBlank(j){if(SG.checked)return;if(SG.fills[j])SG.fills[j]=null;SG.sel=j;renderGap()}
 function fillWord(w){if(SG.checked)return;
  let j=SG.sel;if(j===null||SG.fills[j])j=SG.fills.indexOf(null);if(j<0)return;
@@ -5695,14 +6003,14 @@ function checkGap(){SG.checked=true;const score=SG.answers.filter((a,j)=>SG.fill
 function renderSongQ(){const el=$("#songquiz");if(!el)return;const s=SONGS[SQ.i];
  if(SQ.n>=s.quiz.length){el.innerHTML=`<h3>${ic("trophy")}Quiz de la canción: ${SQ.ok} de ${s.quiz.length}</h3>
   <p class="hint" style="font-size:15px;color:var(--ink)">${SQ.ok===s.quiz.length?"Canción entendida, no solo escuchada. Revisa la traducción y a cantarla.":"Vuelve a las frases clave un minuto y reintenta; las respuestas están ahí."}</p>
-  <button class="btn btn-navy sm" onclick="SQ={i:SQ.i,n:0,ok:0,picked:null};renderSongQ()">${ic("refresh",15)}Otra vez</button>`;return}
+  <button class="btn btn-navy sm" data-act="songQRetry">${ic("refresh",15)}Otra vez</button>`;return}
  const q=s.quiz[SQ.n];
  el.innerHTML=`<h3><span class="cnum">5</span>Quiz <span style="margin-left:auto;font-size:12.5px;color:var(--mut);font-family:var(--body);font-weight:800">${SQ.n+1} / ${s.quiz.length}</span></h3>
  <div class="prog" style="margin:14px 0 18px"><i style="width:${SQ.n/s.quiz.length*100}%"></i></div>
  <p style="font-size:16px;font-weight:700;line-height:1.5;margin-bottom:16px">${esc(q[0])}</p>
- ${q[1].map((o,j)=>`<button class="qopt ${SQ.picked!==null?(j===q[2]?"ok":SQ.picked===j?"no":""):""}" ${SQ.picked!==null?"disabled":""} onclick="pickSongQ(${j})"><span class="L">${"ABC"[j]}</span>${esc(o)}</button>`).join("")}
+ ${q[1].map((o,j)=>`<button class="qopt ${SQ.picked!==null?(j===q[2]?"ok":SQ.picked===j?"no":""):""}" ${SQ.picked!==null?"disabled":""} data-act="pickSongQ" data-a0="n:${j}"><span class="L">${"ABC"[j]}</span>${esc(o)}</button>`).join("")}
  ${SQ.picked!==null?`<div class="explain ${SQ.picked===q[2]?"ok":"no"}">${esc(q[3])}</div>
-  <button class="btn btn-red sm" onclick="SQ.n++;SQ.picked=null;renderSongQ()">${SQ.n+1>=s.quiz.length?"Ver resultado":"Siguiente"} ${ic("arr",15)}</button>`:""}`}
+  <button class="btn btn-red sm" data-act="songQNext">${SQ.n+1>=s.quiz.length?"Ver resultado":"Siguiente"} ${ic("arr",15)}</button>`:""}`}
 function pickSongQ(j){const s=SONGS[SQ.i],q=s.quiz[SQ.n];SQ.picked=j;answerSound(j===q[2]);
  if(j===q[2]){SQ.ok++;S.xp+=5;renderChrome()}else track("error",s.t,false);renderSongQ()}
 
@@ -5710,6 +6018,81 @@ $("#upbtn").innerHTML=ic("chev",17)+"Arriba";
 let _upT;addEventListener("scroll",()=>{const b=$("#upbtn");
  if(scrollY>600){clearTimeout(_upT);if(b.hidden){b.hidden=false;requestAnimationFrame(()=>b.classList.add("on"))}}
  else if(!b.hidden){b.classList.remove("on");clearTimeout(_upT);_upT=setTimeout(()=>{if(scrollY<=600)b.hidden=true},320)}},{passive:true});
+
+/* ================= botones sin onclick en línea =================
+   Todos los botones se escuchan desde aquí, con un solo oyente por
+   tipo de evento. Antes cada botón llevaba su onclick="..." dentro
+   del HTML, y en la tarjeta de Muse y en el enlace público esos
+   manejadores en línea no se ejecutan: la página se veía completa
+   pero ningún botón respondía. Ahora cada botón solo dice qué
+   acción es (data-act) y sus datos (data-a0, data-a1… con prefijo
+   de tipo: s: texto, n: número, b: sí/no, t: el propio botón,
+   d: su data-*, v: el valor del campo, q: el texto del buscador,
+   e: el evento), y este oyente llama la función de verdad. */
+function scrollTopBtn(){window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+function goLessonTopic(i){S.ctx=null;go("lesson",i)}
+function examNext(){EX.n++;EX.picked=null;renderExam()}
+function learnSearch(v){S.q=v;vLearnList()}
+function setCat(k){S.cat=k;vLearn()}
+function goLearnCat(k){S.cat=k;go("learn")}
+function toggleRole(n){RF.roles=RF.roles.includes(n)?RF.roles.filter(x=>x!==n):[...RF.roles,n];vJobsKeep()}
+function toggleConsent(){RF.consent=!RF.consent;vJobsKeep()}
+function ivAns(v){IV.ans=v;wc()}
+function focusTrq(){const i=$("#trq");if(i){i.scrollIntoView({behavior:"smooth",block:"center"});i.focus({preventScroll:true})}}
+function setPracticeTab(t){S.tab=t;vPractice()}
+function convReset(){PR.c=null;pConv()}
+function playListen(rate,btn){PR.l.plays++;playA("assets/audio/listen-"+PR.l.i+".mp3",rate,btn)}
+function grammarNext(){PR.g.n++;PR.g.picked=null;pGrammar()}
+function flipCard(el){el.classList.toggle("flip")}
+function songQRetry(){SQ={i:SQ.i,n:0,ok:0,picked:null};renderSongQ()}
+function songQNext(){SQ.n++;SQ.picked=null;renderSongQ()}
+function copyProgress(){copyText(progressCode())}
+function copyLastDoc(){copyText(window._lastDoc)}
+const ACTS={bankNext,bankPage,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pListen,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,toggleConsent,toggleInterest,toggleMic,toggleNavGrp,toggleRole,trDictate,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
+function actArg(v,el,e){const t=v.slice(0,2),r=v.slice(2);
+ if(t==="s:")return r;
+ if(t==="n:")return Number(r);
+ if(t==="b:")return r==="true";
+ if(t==="t:")return el;
+ if(t==="e:")return e;
+ if(t==="v:")return el.value;
+ if(t==="d:")return el.dataset[r];
+ if(t==="q:")return el.q?el.q.value:"";
+ if(t==="z:")return null;
+ return r}
+function runAct(el,e,kind){const fn=ACTS[el.dataset[kind]];if(!fn)return;
+ const args=[];
+ for(let i=0;i<6;i++){const v=el.dataset["a"+i];if(v===undefined)break;args.push(actArg(v,el,e))}
+ if(kind==="keydown"&&!args.length)args.push(e);
+ fn.apply(el,args)}
+/* Las tarjetas de "siguiente paso" guardan su acción como texto
+   corto ("go('course')", "openUnit('A1-0')"). Se lee con una forma
+   cerrada —nombre y hasta dos datos simples— y se llama solo si
+   ese nombre existe en ACTS. Nada se ejecuta como código. */
+function runActStr(el){const m=/^([A-Za-z_$][\w$]*)\((?:'([^']*)'|(-?[\d.]+))?(?:\s*,\s*(?:'([^']*)'|(-?[\d.]+)))?\)$/.exec((el.dataset.actstr||"").trim());
+ if(!m)return;const fn=ACTS[m[1]];if(!fn)return;
+ const args=[];
+ [[m[2],m[3]],[m[4],m[5]]].forEach(p=>{if(p[0]!==undefined)args.push(p[0]);else if(p[1]!==undefined)args.push(Number(p[1]))});
+ fn.apply(el,args)}
+document.addEventListener("click",e=>{
+ const el=e.target.closest&&e.target.closest("[data-act],[data-actstr]");
+ if(!el||el.disabled)return;
+ const inner=e.target.closest("button,a,input,select,textarea");
+ if(inner&&inner!==el&&el.contains(inner))return;
+ if(el.dataset.prevent)e.preventDefault();
+ if(el.dataset.act)runAct(el,e,"act");else runActStr(el)});
+document.addEventListener("input",e=>{
+ const el=e.target.closest&&e.target.closest("[data-input]");
+ if(el)runAct(el,e,"input")});
+document.addEventListener("submit",e=>{
+ const el=e.target.closest&&e.target.closest("[data-submit]");
+ if(!el)return;e.preventDefault();runAct(el,e,"submit")});
+document.addEventListener("keydown",e=>{
+ const el=e.target.closest&&e.target.closest("[data-keydown]");
+ if(!el)return;
+ if(el.dataset.enter&&e.key!=="Enter")return;
+ runAct(el,e,"keydown")});
+
 renderChrome();if(location.hash==="#talentos"){S.view="talent";renderChrome();vTalent()}else if(location.hash==="#terminos"){S.view="terms";renderChrome();vTerms()}else vHome();applyLang();
 </script>
 </body>
