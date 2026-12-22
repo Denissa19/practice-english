@@ -3745,7 +3745,7 @@ function setSide(open){const was=SIDEOPEN;SIDEOPEN=open;clearTimeout(SIDETIMER);
 function toggleSide(){setSide(!SIDEOPEN)}
 function closeSide(){setSide(false)}
 function navGo(v,arg){const sub=NAVGRPS.some(g=>g[2].some(n=>n[0]===v));
- if(!sub)setSide(false);go(v,arg)}
+ if(!sub||matchMedia("(max-width:840px)").matches)setSide(false);go(v,arg)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&SIDEOPEN)closeSide()});
 /* Pestañas dentro de cada sección: lo que no necesita menú propio
    vive aquí adentro, en la misma página de su sección. */
@@ -3762,7 +3762,7 @@ function renderChrome(){
  </div>`};
  const sideEl=$("#side"),sideTop=sideEl?sideEl.scrollTop:0;
  sideEl.innerHTML=`<button class="sideclose" data-act="closeSide" aria-label="Cerrar menú">${ic("x",20)}</button><button class="logo" data-act="navGo" data-a0="s:home" aria-label="Practice English, volver a Inicio" title="Volver a Inicio">Practice<b>English</b></button>
- <div class="sideprefs">${themeBtn()}</div>
+ 
  <button class="navbtn ${S.view==="home"?"on":""}" style="margin-top:12px" data-act="navGo" data-a0="s:home">${ic("home")}Inicio</button>
  ${grp(0)}
  <button class="navgrphead navsec ${S.view==="translator"?"on":""}" data-act="navGo" data-a0="s:translator">${ic("az")}Traductor<span class="gchev">${ic("arr",17)}</span></button>
@@ -3771,7 +3771,7 @@ function renderChrome(){
  <div class="xpbar"><i style="width:${Math.min(100,S.xp/3)}%"></i></div>
 </div>`;
  if(sideEl){sideEl.scrollTop=sideTop;sideEl.scrollLeft=0}
- $("#mobtop").innerHTML=`<button class="menubtn" data-act="toggleSide" aria-label="Abrir menú" aria-expanded="${SIDEOPEN}" aria-controls="side">${ic("menu",22)}</button><button class="logo" data-act="navGo" data-a0="s:home" aria-label="Practice English, volver a Inicio" title="Volver a Inicio">Practice<b>English</b></button>${themeBtn()}<div class="mobxp">${ic("star")}${S.xp} XP${S.level?" · "+S.level:""}</div>`;
+ $("#mobtop").innerHTML=`<button class="menubtn" data-act="toggleSide" aria-label="Abrir menú" aria-expanded="${SIDEOPEN}" aria-controls="side">${ic("menu",22)}</button><button class="logo" data-act="navGo" data-a0="s:home" aria-label="Practice English, volver a Inicio" title="Volver a Inicio">Practice<b>English</b></button><div class="mobxp">${ic("star")}${S.xp} XP${S.level?" · "+S.level:""}</div>`;
 }
 /* Banda de siguientes pasos: llena las páginas cortas con lo que
    sigue de verdad, usando lo que ya existe en la app. */
