@@ -2027,29 +2027,42 @@ html,body{overflow-x:hidden}
 <div class="sideback" data-act="closeSide" aria-hidden="true"></div>
 <button class="upbtn" id="upbtn" hidden aria-label="Volver al inicio de esta página" data-act="scrollTopBtn"></button>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/embedded-1.js?v=20261222-audio2"></script>
-<script src="assets/embedded-2.js?v=20261222-audio2"></script>
-<script src="assets/embedded-3.js?v=20261222-audio2"></script>
-<script src="assets/embedded-4.js?v=20261222-audio2"></script>
-<script src="assets/embedded-5.js?v=20261222-audio2"></script>
-<script src="assets/embedded-6.js?v=20261222-audio2"></script>
-<script src="assets/embedded-7.js?v=20261222-audio2"></script>
-<script src="assets/embedded-8.js?v=20261222-audio2"></script>
-<script src="assets/embedded-9.js?v=20261222-audio2"></script>
-<script src="assets/embedded-10.js?v=20261222-audio2"></script>
-<script src="assets/embedded-11.js?v=20261222-audio2"></script>
-<script src="assets/embedded-12.js?v=20261222-audio2"></script>
-<script src="assets/embedded-13.js?v=20261222-audio2"></script>
-<script src="assets/embedded-14.js?v=20261222-tanda4"></script>
-<script src="assets/embedded-15.js?v=20261222-tanda4"></script>
-<script src="assets/embedded-16.js?v=20261222-tanda4"></script>
-<script src="assets/embedded-17.js?v=20261222-tanda4"></script>
-<script src="assets/embedded-18.js?v=20261222-tanda4"></script>
-<script src="assets/embedded-19.js?v=20261222-tanda4"></script>
-<script src="assets/embedded-20.js?v=20261222-tanda4"></script>
-<script src="assets/embedded-21.js?v=20261222-tanda4"></script>
-<script src="assets/embedded-22.js?v=20261222-tanda4"></script>
-<script src="assets/embedded-23.js?v=20261222-tanda4"></script>
+<script>
+/* Assets pesados (fotos/audio, ~30 MB): NO bloquean el loading.
+   Segundo plano tras primer pintado, de uno en uno; foto/audio
+   piden su archivo al momento si aún no llegó. */
+window.EMBEDDED_ASSETS=window.EMBEDDED_ASSETS||{};
+window.PEAssetFile=function(base){
+ var m;
+ if(m=/^vocab-a1-(\d+)\.jpg$/.exec(base)){var n=+m[1];return "assets/embedded-"+(n<10?(n%4)+1:n<15?n-5:n-1)+".js"}
+ if(base==="vocab-500-0.jpg")return "assets/embedded-3.js";
+ if(base==="vocab-500-1.jpg")return "assets/embedded-4.js";
+ if(m=/^vocab-t12-audio-(\d+)\.mp3$/.exec(base))return "assets/embedded-"+(10+Math.floor(+m[1]/2))+".js";
+ if(m=/^vocab-t3-audio-(\d+)\.mp3$/.exec(base))return "assets/embedded-"+(5+ +m[1])+".js";
+ if(m=/^vocab-t4-audio-(\d+)\.mp3$/.exec(base))return "assets/embedded-"+(14+ +m[1])+".js";
+ if(base==="vocab-500-audio-0.mp3")return "assets/embedded-1.js";
+ return null};
+window._peAssetLoads={};
+window.PELoadAsset=function(base,cb){
+ if(window.EMBEDDED_ASSETS[base]){cb&&cb(true);return}
+ var src=window.PEAssetFile(base);if(!src){cb&&cb(false);return}
+ if(window._peAssetLoads[src]){window._peAssetLoads[src].push(cb);return}
+ window._peAssetLoads[src]=[cb];
+ var sc=document.createElement("script");sc.async=true;
+ sc.src=src+"?v=20261222-lazy";
+ sc.onload=sc.onerror=function(){var q=window._peAssetLoads[src]||[];delete window._peAssetLoads[src];
+  q.forEach(function(f){f&&f(!!window.EMBEDDED_ASSETS[base])})};
+ document.head.appendChild(sc)};
+(function(){var i=1;
+ function next(){if(i>23)return;var src="assets/embedded-"+i+".js";i++;
+  if(window._peAssetLoads[src]){setTimeout(next,300);return}
+  var sc=document.createElement("script");sc.async=true;sc.src=src+"?v=20261222-lazy";
+  sc.onload=sc.onerror=function(){(window.requestIdleCallback||function(f){setTimeout(f,120)})(next,{timeout:900})};
+  document.head.appendChild(sc)}
+ function start(){(window.requestIdleCallback||function(f){setTimeout(f,400)})(next,{timeout:1500})}
+ if(document.readyState==="complete")setTimeout(start,600);
+ else addEventListener("load",function(){setTimeout(start,600)})})();
+</script>
 <script>
 /* ================= datos ================= */
 const CATS={gram:{n:"Gramática",c:"#0a1f44",g:"linear-gradient(140deg,#162f63,#0a1f44 72%)"},voc:{n:"Vocabulario",c:"#0a1f44",g:"linear-gradient(140deg,#162f63,#0a1f44 72%)"},con:{n:"Conversación",c:"#0a1f44",g:"linear-gradient(140deg,#162f63,#0a1f44 72%)"},tra:{n:"Trabajo",c:"#0a1f44",g:"linear-gradient(140deg,#162f63,#0a1f44 72%)"},cul:{n:"Cultura y mundo",c:"#0a1f44",g:"linear-gradient(140deg,#162f63,#0a1f44 72%)"}};
@@ -2921,6 +2934,8 @@ function _loadSheet(el){
  let src=el.getAttribute("data-sheet");if(!src)return;
  el.removeAttribute("data-sheet");
  const base=src.split("/").pop();
+ if(!EMBEDDED_ASSETS[base]&&window.PELoadAsset){el.setAttribute("data-sheet",src);
+  window.PELoadAsset(base,ok=>{if(ok)_loadSheet(el);else el.classList.add("wphoto-missing")});return}
  if(EMBEDDED_ASSETS[base])src=EMBEDDED_ASSETS[base];
  const im=new Image();
  im.onload=()=>{el.style.backgroundImage='url("'+src+'")';el.classList.add("on")};
@@ -3682,12 +3697,8 @@ function _embeddedFileForPack(_pack){
  if(_pack==="vocab-500-audio-0.mp3")return "assets/embedded-1.js";
  return null}
 function _loadEmbeddedPack(_pack,cb){
- const src=_embeddedFileForPack(_pack);if(!src){cb(false);return}
- const sc=document.createElement("script");
- sc.src=src+"?v=20261222-audio2-retry";
- sc.onload=()=>{try{Object.assign(EMBEDDED_ASSETS,window.EMBEDDED_ASSETS||{})}catch(e){}cb(!!EMBEDDED_ASSETS[_pack])};
- sc.onerror=()=>cb(false);
- document.head.appendChild(sc)}
+ if(window.PELoadAsset){window.PELoadAsset(_pack,ok=>{try{Object.assign(EMBEDDED_ASSETS,window.EMBEDDED_ASSETS||{})}catch(e){}cb(ok)});return}
+ cb(false)}
 function playVocabSeg(text,seg,rate,hl,prefix,_retry){
  const _pack=(prefix||"vocab-500-audio-")+seg[0]+".mp3";
  /* Si el pack no llegó (caché viejo o despliegue a medias en Pages),
@@ -3897,7 +3908,7 @@ function renderChrome(){
  <div class="xpbar"><i style="width:${Math.min(100,S.xp/3)}%"></i></div>${langBtn()}
 </div>`;
  if(sideEl){sideEl.scrollTop=sideTop;sideEl.scrollLeft=0}
- $("#mobtop").innerHTML=`<button class="menubtn" data-act="toggleSide" aria-label="Abrir menú" aria-expanded="${SIDEOPEN}" aria-controls="side">${ic("menu",22)}</button><button class="logo" data-act="navGo" data-a0="s:home" aria-label="Practice English, volver a Inicio" title="Volver a Inicio">Practice<b>English</b></button><div class="mobxp">${ic("star")}${S.xp} XP${S.level?" · "+S.level:""}</div>${langBtn()}`;
+ $("#mobtop").innerHTML=`<button class="menubtn" data-act="toggleSide" aria-label="Abrir menú" aria-expanded="${SIDEOPEN}" aria-controls="side">${ic("menu",22)}</button><button class="logo" data-act="navGo" data-a0="s:home" aria-label="Practice English, volver a Inicio" title="Volver a Inicio">Practice<b>English</b></button><div class="mobxp">${ic("star")}${S.xp} XP${S.level?" · "+S.level:""}</div>`;
 }
 /* Banda de siguientes pasos: llena las páginas cortas con lo que
    sigue de verdad, usando lo que ya existe en la app. */
