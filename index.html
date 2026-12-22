@@ -3243,7 +3243,7 @@ stop:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke
 body:'<circle cx="12" cy="4.6" r="2.4"/><path d="M12 8.2v5.3M5 10.8h14M12 13.5 8.6 21M12 13.5 15.4 21"/>',
 vocab2:'<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3"/><path d="m6.7 17.2 2.8-6.7 2.8 6.7M7.8 14.9h3.4" stroke-width="1.7"/>',
 grammar2:'<path d="M6 2h8l4 4v10"/><path d="M14 2v4h4M6 2v20h7"/><path d="M9 8h6M9 11.5h6M9 15h3"/><circle cx="17" cy="17" r="5"/><path d="m15 17 1.5 1.5 3-3.2" stroke-width="1.8"/>',
-pron2:'<path d="M21 14a3 3 0 0 1-3 3h-6l-5 4v-4H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/><path d="M7.5 8v4M11 6.5v7M14.5 8.5v3M18 7.5v5" stroke-width="1.9"/>'};
+pron2:'<path d="M6 3h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7l-5 4v-4H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M8 7.5v4M12 6.5v6M16 7.5v4" stroke-width="2.3"/>'};
 const ic=(n,s)=>`<svg class="ic" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:""} aria-hidden="true">${P[n]||""}</svg>`;
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3711,7 +3711,7 @@ const hasHistory=()=>S.done.size>0||S.xp>0||!!S.level||!!S.speaking||srsCount()>
    luego las escuchas en contexto; Canciones vive ahí dentro) y Reading. Gramática,
    escribir rápido y chat siguen dentro de la página de práctica. */
 const NAVGRPS=[
- ["Aprender","book",[["course","Curso A1 a C2","trend"],["vocab","Vocabulario","vocab2"],["practice","Speaking + Listening","mic","sl"],["learn","Reading","book"]]],
+ ["Aprender","book",[["course","Curso A1 a C2","trend"],["vocab","Vocabulario","vocab2"],["practice","Pronunciación","pron2","sl"],["learn","Reading","book"]]],
  ["Call center","head",[["interview","Entrevista","mic"],["jobs","Empleo","head"]]],
  ["Ajustes","gear",[["settings","Mi perfil","user","perfil"],["level","Mi nivel","target"],["coach","Mi coach","cpu"],["settings","Configuración","gear","config"]]]];
 function navActive(v,arg){
@@ -3781,7 +3781,7 @@ function nextStepsBand(exclude){
  const cards=[
   ["course","trend","var(--red)",nxt?(S.done.size?"Sigue el curso":"Empieza el curso"):"Curso completo",nxt?esc(nxt.es)+" · Nivel "+nxt.lvl.n:"A1 a C2, gratis",nxt?`openUnit('${nxt.uid}')`:"go('course')"],
   ["flash","az","#7b3fe4","Vocabulario","Aprende palabras con foto y audio","goBankDeck()"],
-  ["sl","mic","#1971c2","Speaking + Listening","Di tus palabras y luego escúchalas en contexto","goPractice('sl')"],
+  ["sl","pron2","#1971c2","Pronunciación","Di tus palabras y luego escúchalas en contexto","goPractice('sl')"],
   ["songs","music","#e8590c","Canciones","Seis canciones para aprender cantando","go('songs')"],
   ["interview","mic","#0b7285","Entrevista","7 preguntas, como la real","go('interview')"]];
  const list=cards.filter(c=>c[0]!==exclude).slice(0,4);
@@ -3813,7 +3813,7 @@ function pathBand(exclude){
    esc(w.en)+" = "+esc(w.es),
    skillInfo("vocabulary").meta==="Sin empezar todavía"?masDe(bankWords().length)+" palabras con imagen y audio":skillInfo("vocabulary").meta+" comprobando lo aprendido",
    skillInfo("vocabulary").pct,"Aprender palabras","goBankDeck()"],
-  ["sl",wordArt("headset","audífonos"),"Speaking + Listening",
+  ["sl",wordArt("headset","audífonos"),"Pronunciación",
    "Di tus palabras y escúchalas en contexto",skillInfo("listening").meta,skillInfo("listening").pct,
    "Escuchar, dictado y shadowing en pasos cortos","goPractice('sl')"],
   ["grammar",wordArt("book","libro"),"Gramática sin enredos",
@@ -3902,7 +3902,7 @@ function showSectionPage(key,n,scroll=true){const st=PG[key];if(!st)return;
  if(scroll)window.scrollTo({top:0,behavior:"smooth"})}
 
 /* ================= inicio ================= */
-const SKILLS=[["flash","Vocabulario","Palabras con imagen: más de 10.000, de A1 a C2","az","#7b3fe4"],["sl","Speaking + Listening","Primero dices tus palabras, luego las escuchas","mic","#1971c2"],["grammar","Gramática sin enredos","Reglas que se notan","pen","#0ca678"],["writing","Chat y correos","Escribe como profesional","chat","#e8590c"],["typing","Escribir rápido","Velocidad para chat","keys","#e08a00"]];
+const SKILLS=[["flash","Vocabulario","Palabras con imagen: más de 10.000, de A1 a C2","az","#7b3fe4"],["sl","Pronunciación","Primero dices tus palabras, luego las escuchas","pron2","#1971c2"],["grammar","Gramática sin enredos","Reglas que se notan","pen","#0ca678"],["writing","Chat y correos","Escribe como profesional","chat","#e8590c"],["typing","Escribir rápido","Velocidad para chat","keys","#e08a00"]];
 const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const UNITS=[];COURSE.forEach(l=>l.units.forEach((u,i)=>{const t=u[0]==="d"?topics.find(x=>x.key===u[1]):null,n=u[0]==="n"?NATIVE[u[1]]:null;
  UNITS.push({uid:l.id+"-"+i,lvl:l,idx:UNITS.length,type:u[0],key:u[1],t,n,title:t?t.key:n.t,es:t?t.es:n.es,d:t?t.d:n.d,slug:t?slugify(t.key):u[1],ph:t?t.ph:n.ph,voc:t?t.voc:n.v})}));
@@ -6875,7 +6875,7 @@ function vPractice(){
   $("#app").innerHTML=`<div class="view"><div id="pr"></div></div>`;
   pFlash();return;
  }
- const tabs=[["sl","Speaking + Listening","Primero dices tus palabras, luego las escuchas en contexto","mic","#1971c2"],["grammar","Gramática sin enredos","Elige la forma correcta y entiende por qué","pen","#0ca678"],["typing","Escribir rápido","Velocidad y precisión para chat","keys","#e08a00"],["writing","Chat y correos","Mensajes de trabajo que suenan bien","chat","#e8590c"]];
+ const tabs=[["sl","Pronunciación","Primero dices tus palabras, luego las escuchas en contexto","pron2","#1971c2"],["grammar","Gramática sin enredos","Elige la forma correcta y entiende por qué","pen","#0ca678"],["typing","Escribir rápido","Velocidad y precisión para chat","keys","#e08a00"],["writing","Chat y correos","Mensajes de trabajo que suenan bien","chat","#e8590c"]];
  if(S.tab==="conv"){S.tab="sl";PR.slMode="conv"}
  if(S.tab==="listening"){S.tab="sl";PR.slMode="listen"}
  if(!tabs.some(t=>t[0]===S.tab))S.tab="sl";
@@ -7072,10 +7072,10 @@ function pSpeakListen(){
  const mode=PR.slMode||"ruta";
  const chip=(m,label)=>`<button class="fbtn ${mode===m?"on":""}" aria-pressed="${mode===m}" data-act="slMode" data-a0="s:${m}">${label}</button>`;
  el.innerHTML=`<div class="panel" style="padding:24px">
-  <h3>${ic("mic")}Speaking + Listening</h3>
+  <h3>${ic("pron2")}Pronunciación</h3>
   <div class="slroute" aria-label="Orden de estudio"><b>1 · Vocabulario</b><span>→</span><b class="${mode==="ruta"||mode==="conv"?"on":""}">2 · Speaking</b><span>→</span><b class="${mode==="listen"?"on":""}">3 · Listening</b></div>
   <p class="hint" style="margin-top:10px">Primero dices tus palabras en una frase. Luego las escuchas en contexto. Así se quedan.</p>
-  <div class="slsteps" role="group" aria-label="Qué hacer en Speaking y Listening">
+  <div class="slsteps" role="group" aria-label="Qué hacer en Pronunciación">
    ${chip("ruta","Ruta guiada: tus palabras")}${chip("conv","Speaking · Conversación")}${chip("listen","Listening · Lecciones")}${chip("songs","Canciones")}
   </div>
   <div id="slbody" style="margin-top:16px"></div></div>`;
@@ -7197,7 +7197,7 @@ function bridgeDictCheck(){
 }
 function bridgeToShadow(){PR.b.phase="shadow";PR.b.feed="";pBridge()}
 function bridgeDone(){const B=PR.b;B.phase="done";S.xp+=15;renderChrome();
- track("skill","speaking",true);syncProgressSoon();toast("<b>+15 XP</b> Ruta Speaking + Listening completa");pBridge()}
+ track("skill","speaking",true);syncProgressSoon();toast("<b>+15 XP</b> Ruta Pronunciación completa");pBridge()}
 function bridgeMic(){
  const B=PR.b,it=B.phase==="say"?B.items[B.n]:B.items[0];
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
