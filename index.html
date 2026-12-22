@@ -785,6 +785,7 @@ span.ucheck:hover{border-color:var(--line);color:var(--mut)}
 .sectabs button{padding:10px 16px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:800;font-size:13.5px;min-height:44px;color:var(--navy)}
 .sectabs button:hover{border-color:var(--navy)}
 .sectabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(max-width:840px){.sectabs-curso{display:none}}
 .metricgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .metric{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px}
 .metric .abbr{font-family:var(--disp);font-size:30px;font-weight:800;color:var(--navy);line-height:1}
@@ -3754,7 +3755,7 @@ const SECTABS={
  call:["Call center",[["interview","Entrevista"],["jobs","Empleo"],["agents","Para agentes"],["talent","¿Buscas talentos?"]]],
  ajustes:["Ajustes",[["settings","Mi perfil","perfil"],["level","Mi nivel"],["coach","Mi coach"],["settings","Configuración","config"]]]};
 function secTabs(sec,active){const s=SECTABS[sec];
- return `<nav class="sectabs" aria-label="${s[0]}"><span class="seclab">${sec==="ajustes"?ic("gear"):""}${s[0]}</span>${s[1].map(t=>`<button class="${active===t[0]+(t[2]?":"+t[2]:"")?"on":""}" data-act="go" data-a0="s:${t[0]}" ${t[2]?`data-a1="s:${t[2]}"`:""}>${t[1]}</button>`).join("")}</nav>`}
+ return `<nav class="sectabs sectabs-${sec}" aria-label="${s[0]}"><span class="seclab">${sec==="ajustes"?ic("gear"):""}${s[0]}</span>${s[1].map(t=>`<button class="${active===t[0]+(t[2]?":"+t[2]:"")?"on":""}" data-act="go" data-a0="s:${t[0]}" ${t[2]?`data-a1="s:${t[2]}"`:""}>${t[1]}</button>`).join("")}</nav>`}
 function renderChrome(){
  const grp=i=>{const g=NAVGRPS[i],open=navGrpOpen(i),has=g[2].some(n=>navActive(n[0],n[3]));return `<div class="navgrp ${open?"open":""}">
   <button class="navgrphead ${has?"has":""}" aria-expanded="${open}" data-act="toggleNavGrp" data-a0="n:${i}">${ic(g[1])}${g[0]}${has&&!open?'<span class="gdot"></span>':""}<span class="gchev">${ic("chev",17)}</span></button>
