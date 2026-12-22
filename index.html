@@ -484,9 +484,16 @@ textarea.light:focus,input.light:focus{outline:none;border-color:var(--navy)}
 .step .n{font-family:var(--disp);font-size:38px;font-weight:800;color:#e3e9f5;line-height:1}
 .step h3{font-size:17px;margin:10px 0 7px}
 .step p{font-size:13.5px;color:var(--mut);line-height:1.55}
+/* Pie de página: mismo gris claro y misma opacidad en escritorio y móvil.
+   El color va también en hijos/enlaces para que ningún estilo en línea
+   (antes los <b> iban en azul marino) lo deje más fuerte en una plataforma. */
 footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);color:#9ca3af;opacity:.55;font-size:11px;display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;line-height:1.45;transition:opacity .25s}
-footer:hover,footer:focus-within{opacity:1}
-footer a{font-weight:700;color:#9ca3af}
+footer,footer span,footer b,footer a{color:#9ca3af!important}
+footer a{font-weight:700}
+@media(hover:hover) and (pointer:fine){footer:hover,footer:focus-within{opacity:1}}
+@media(max-width:840px){footer{color:#9ca3af;opacity:.55;font-size:11px;gap:8px 22px}footer:hover,footer:focus-within{opacity:.55}}
+html[data-theme="dark"] footer{color:#9ca3af;opacity:.55}
+html[data-theme="dark"] footer span,html[data-theme="dark"] footer b,html[data-theme="dark"] footer a{color:#9ca3af!important}
 .mobtop,.menubtn,.sideclose,.sideback{display:none}
 @media(max-width:1080px){.skills{grid-template-columns:repeat(3,1fr)}.topics,.roles{grid-template-columns:repeat(2,1fr)}.fb{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:840px){
@@ -2031,9 +2038,9 @@ html,body{overflow-x:hidden}
   <div class="mobtop" id="mobtop"></div>
   <div id="app"></div>
   <footer>
-   <span><b style="color:var(--navy)">PracticeEnglish</b> · Gratis para aprender.</span>
+   <span><b>PracticeEnglish</b> · Gratis para aprender.</span>
    <span><a href="mailto:codedenissa19@gmail.com">codedenissa19@gmail.com</a></span>
-   <span><b style="color:var(--navy)">© 2026 Practice English.</b></span>
+   <span><b>© 2026 Practice English.</b></span>
    <span><a href="#terminos" data-act="go" data-a0="s:terms" data-prevent="1">Términos y Condiciones</a></span>
    <span><a href="#talentos" data-act="go" data-a0="s:talent" data-prevent="1">¿Buscas talentos? Contáctate con nosotros</a></span>
    <span>Fuentes: fotos de <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a> · ilustraciones propias de Practice English.</span>
