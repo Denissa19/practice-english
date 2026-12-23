@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-sin-camino">
+<meta name="pe-build" content="20261223-centrado-search">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -2347,6 +2347,12 @@ html,body{overflow-x:hidden}
 </style>
 <style id="pe-fix16-20261223">
 .dashhead{display:block!important}.dashhead .btn{width:100%!important;margin-top:10px}
+</style>
+<style id="pe-fix17-20261223">
+.skillgrid,.topics,.homeaccgrid{justify-items:center}.skillcard,.topiccard,.homeacc{width:100%;text-align:center}
+.skillcard p,.topiccard p,.homeacc p{margin-inline:auto}
+input::placeholder{font-size:14px!important}
+.searchbar input,.vocabsearch input{font-size:15px!important}
 </style>
 </head>
 <body>
@@ -5025,7 +5031,7 @@ function vCourse(focus){
  $("#app").innerHTML=`<div class="view hasback">
  ${secTabs("curso","course")}
  <section class="coursehero">
-  <span class="k"><i></i> Gratis · nada bloqueado</span>
+  <span class="k"><i></i> </span>
   <h1>Curso <em>A1 a C2.</em></h1>
   <div class="cprog"><div class="prog" style="flex:1;background:rgba(255,255,255,.16)"><i style="width:${Math.round(done/total*100)}%"></i></div>
    <b>${done} de ${total}</b><span>de esta sesión</span></div>
