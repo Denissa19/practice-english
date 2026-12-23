@@ -155,7 +155,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
    (100vh cortaba con la barra del navegador) y el espacio final
    va como margen de la caja de sesión, porque el padding inferior
    de un contenedor flex con scroll se pierde en algunos navegadores. */
-.side{position:sticky;top:0;height:100vh;height:100dvh;background:linear-gradient(180deg,#0c2450,#071633 70%);color:#dbe5f7;padding:20px 16px 0;display:flex;flex-direction:column;gap:3px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.side{position:sticky;top:0;height:100vh;height:100dvh;background:linear-gradient(180deg,#0c2450 0%,#7a1028 100%);color:#dbe5f7;padding:20px 16px 0;display:flex;flex-direction:column;gap:3px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .side>*{flex:none}
 /* Sidebar escritorio fijo (20261222-sidebarfix): con sticky dentro
    del grid, al bajar la página el menú colapsaba y solo se veía la
@@ -210,7 +210,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .side .navbtn .ic,.side .navgrphead .ic,.side .themebtn .ic{color:#fff;stroke:#fff;fill:none}
 .side .navbtn.on .ic{color:var(--navy);stroke:var(--navy);fill:none}
 /* Menú lateral 20261223-menu-degradado: degradado azul con rojo de antes; solo cambian los iconos geométricos en cuadro */
-.side{background:linear-gradient(180deg,#0c2450,#071633 70%);color:#dbe5f7;border-right:0;box-shadow:none}
+.side{background:linear-gradient(180deg,#0c2450 0%,#7a1028 100%);color:#dbe5f7;border-right:0;box-shadow:none}
 .side::after{display:block}
 .side .logo{color:#fff}
 .side .logo small{color:#8fa3c9}
@@ -229,7 +229,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .side .navgrp .navbtn>.ic{width:32px;height:32px;padding:6px;border-radius:9px}
 .side .navbtn.on>.ic,.side .navgrphead.has>.ic,.side .navgrphead.on>.ic{border-color:#f3a7b5;background:#fff}
 .side .navbtn.on::after{content:none}
-html[data-theme="dark"] .side{background:linear-gradient(180deg,#0c2450,#071633 70%);color:#dbe5f7}
+html[data-theme="dark"] .side{background:linear-gradient(180deg,#0c2450 0%,#7a1028 100%);color:#dbe5f7}
 html[data-theme="dark"] .side .logo,html[data-theme="dark"] .side .navgrphead{color:#fff}
 html[data-theme="dark"] .side .navbtn{color:#c4d2ec}
 html[data-theme="dark"] .side .navbtn .ic,html[data-theme="dark"] .side .navgrphead .ic{color:var(--navy);stroke:var(--navy)}
