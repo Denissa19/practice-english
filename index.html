@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-claro-menu-azul">
+<meta name="pe-build" content="20261223-intro-audio-compacto">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -2234,6 +2234,23 @@ html,body{overflow-x:hidden}
 .homeacc-ic .ic,.featcard .tic .ic,.catcard .tic .ic,.listcard .tic .ic{display:block!important;margin:0!important}
 .side,html[data-theme="dark"] .side{background:radial-gradient(190px 190px at 0% 102%,rgba(232,28,58,.5),rgba(232,28,58,0) 68%),linear-gradient(180deg,#0c2450 0%,#0a1f44 62%,#071633 100%)!important}
 .side .navbtn>.ic,.side .navgrphead>.ic,html[data-theme="dark"] .side .navbtn>.ic,html[data-theme="dark"] .side .navgrphead>.ic{background:transparent!important;color:#fff!important;stroke:#fff!important}
+</style>
+<style id="pe-fix2-20261223">
+.prog i,.courseprog .cptrack i,.convprog i,.vbar i,.knowtrack i{background:var(--red)!important}
+.introcard{display:flex;gap:14px;align-items:center;justify-content:space-between;max-width:800px;margin:14px auto 0;background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--red);border-radius:18px;padding:14px 16px}
+.introcard b{color:var(--navy)} .introcard p{margin:3px 0 0;color:var(--mut);font-size:13.5px;line-height:1.45}
+.guidebox{background:#f3f6fc;border:1.5px solid #e3e9f5;border-radius:16px;padding:12px 14px;margin:12px 0;color:var(--ink);font-size:14px;line-height:1.5}
+.guidebox b{color:var(--navy);display:block;margin-bottom:3px}.guidebox.slim{display:flex;gap:8px;align-items:baseline}.guidebox.slim b{margin:0;white-space:nowrap}
+@media(max-width:640px){
+ .view{padding:14px 12px 28px!important}.btn{min-height:44px;padding:10px 14px;font-size:14px}.btn.sm{min-height:40px;padding:8px 12px}
+ .lessonhero{padding:18px 16px!important;border-radius:20px}.lessonhero h1{font-size:28px!important}
+ .homeaccgrid .homeacc>button{min-height:0!important;padding:14px!important;gap:8px!important}.homeacc-ic{width:44px;height:44px}
+ .qopt{min-height:48px!important;padding:12px 14px!important;font-size:15px!important}.lopts{gap:8px!important}
+ .knowbtns button{min-height:52px;font-size:16px}.lstep{padding:16px 14px!important}.lq{font-size:20px!important;line-height:1.35}
+ .introcard{flex-direction:column;align-items:stretch}.introcard .btn{justify-content:center}
+ .wao-photo{height:190px}.wao-body{margin-top:-70px}.wao h2{font-size:24px}
+ .featcard,.missioncard{padding:13px!important}.panel{padding:16px!important}
+}
 </style>
 </head>
 <body>
@@ -4504,9 +4521,12 @@ const LESSON_INTROS={
  "clothes-shopping":[["intro-clothes-shopping.mp3","Clothes Shopping"]]};
 let _introAudio=null,_introQueue=[],_introKey=null,_introToken=0;
 const introTx=(es,en)=>S.lang==="en"?en:es;
-function introHtml(key){return ""; /* Barra Intro eliminada a pedido de Deni */
- const list=key?LESSON_INTROS[key]:null;if(!list||!list.length)return "";
- return `<div class="introinvideo" id="introbar">
+function introHtml(key,title,desc){
+ const list=key?LESSON_INTROS[key]:null;
+ const txt=desc||"Primero escucha la idea, mira el ejemplo y después practica paso a paso. Nada de preguntas antes de verlo.";
+ if(!list||!list.length)return `<div class="introcard"><div><b>Antes de empezar</b><p>${esc(txt)}</p></div><button class="btn btn-red sm" data-act="playA" data-a0="s:phrase:${encodeURIComponent("Today we learn "+(title||"English")+". Listen first, look at the example, then practice step by step.")}" data-a1="n:1" data-a2="t:">Escuchar intro</button></div>`;
+
+ return `<div class="introcard" id="introbar"> id="introbar">
   <span class="vplay" style="width:38px;height:38px;border-style:solid;flex:none">${ic("vol",17)}</span>
   <div class="ibtx"><b>${introTx("Intro del tema","Topic intro")}: ${esc(list.map(x=>x[1]).join(" · "))}</b>
    <p>${introTx("Escúchala y da click al contenido de abajo para conocer más","Listen, then click the content below to learn more")}</p>
@@ -5411,7 +5431,7 @@ function renderPlayer(scroll){
   <span class="pscore">${ic("check")}${okN} · ${PL.xp} XP</span></div>
  <details class="pindex"><summary>${ic("cards",14)} Ver los pasos de la lección</summary>
   <div class="pdots">${PL.steps.map((x,i)=>`<button class="${i===PL.i?"cur":EXK.includes(x.k)&&stepDone(x)?(x.ok?"done":"miss"):x.seen?"done":""}" data-act="plGo" data-a0="n:${i}"><b>${i+1}</b>${esc(x.t)}</button>`).join("")}</div></details>
- <div class="lstep">${exAudioBar(s)}${body}${s.k==="final"?"":feedHtml(s)}</div>
+ <div class="lstep">${EXK.includes(s.k)?`<div class="guidebox slim"><b>Cómo hacerlo</b><span>Escucha primero, mira el ejemplo y responde solo con lo que acabas de ver.</span></div>`:""}${exAudioBar(s)}${body}${s.k==="final"?"":feedHtml(s)}</div>
  <div class="pfoot">
   <button class="btn btn-ghost" ${PL.i===0?"disabled":""} data-act="plBack">${ic("back",16)}Atrás</button>
   ${EXK.includes(s.k)&&!stepDone(s)?`<button class="skip" data-act="plSkip">Saltar este ejercicio</button>`:""}
@@ -5430,7 +5450,7 @@ function rTeach(s){
  ${s.ex?`<div class="lex"><div class="en">${esc(s.ex.en)}</div>
    ${s.ex.src?`<button class="btn btn-navy sm" style="margin-top:13px" data-act="playA" data-a0="s:${s.ex.src}" data-a1="n:1" data-a2="t:">${ic("vol",15)}Escucharla</button>`:""}
    ${s.ex.es?`<details class="trev"><summary>Ver la traducción</summary><p class="es">${esc(s.ex.es)}</p></details>`:""}</div>`:""}
- ${s.body?`<details class="why"><summary>¿Por qué? Toca para verlo</summary><div class="lbody">${s.body}</div></details>`:""}
+ ${s.body?`<div class="guidebox"><b>Qué estás viendo</b><div class="lbody">${s.body}</div></div>`:""}
  ${s.more||""}`;
 }
 function rMC(s){
@@ -6372,6 +6392,7 @@ function lessonShell(o){
  <section class="lessonhero compact" style="background:${o.g}">
   <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:12px">${o.chips}</div>
   <h1>${esc(o.title)}</h1><p><b>${esc(o.es)}</b></p></section>
+ ${introHtml(o.introKey,o.title,o.d)}
  ${videoHtml(o.u,null,o.introKey)}
  ${o.below||""}
  <div class="player" id="player"></div></div>`;
