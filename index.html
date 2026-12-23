@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-iconos">
+<meta name="pe-build" content="20261223-menu-degradado">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -191,32 +191,35 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 /* Iconos del menú lateral: contorno blanco, sin relleno */
 .side .navbtn .ic,.side .navgrphead .ic,.side .themebtn .ic{color:#fff;stroke:#fff;fill:none}
 .side .navbtn.on .ic{color:var(--navy);stroke:var(--navy);fill:none}
-/* Menú lateral geométrico 20261223-aprende: blanco, iconos en cuadro outline, activo rosado suave y punto rojo */
-.side{background:#fff;color:var(--navy);border-right:1px solid var(--line);box-shadow:8px 0 28px rgba(10,31,68,.05)}
-.side::after{display:none}
-.side .logo{color:var(--navy)}
-.side .logo small{color:var(--mut)}
-.side .navlab{color:#8a97ad}
-.side .navbtn{color:var(--navy)}
-.side .navgrphead{color:var(--navy)}
-.side .navgrphead:hover,.side .navbtn:hover{background:#f1f5fb;color:var(--navy)}
-.side .navgrp.open .navgrphead,.side .navgrphead.has,.side .navgrphead.on{background:#ffe7ec;color:var(--navy);box-shadow:inset 4px 0 0 var(--red)}
-.side .navbtn.on{background:#ffe7ec;color:var(--navy);box-shadow:inset 4px 0 0 var(--red)}
-.side .navgrp .gsubin{border-left-color:#e3e9f5}
-.side .navgrphead .gchev{color:#8a97ad}
+/* Menú lateral 20261223-menu-degradado: degradado azul con rojo de antes; solo cambian los iconos geométricos en cuadro */
+.side{background:linear-gradient(180deg,#0c2450,#071633 70%);color:#dbe5f7;border-right:0;box-shadow:none}
+.side::after{display:block}
+.side .logo{color:#fff}
+.side .logo small{color:#8fa3c9}
+.side .navlab{color:#7288b3}
+.side .navbtn{color:#c4d2ec}
+.side .navgrphead{color:#fff}
+.side .navgrphead:hover,.side .navbtn:hover{background:rgba(255,255,255,.07);color:#fff}
+.side .navgrp.open .navgrphead{background:rgba(255,255,255,.07);color:#fff;box-shadow:none}
+.side .navgrphead.has,.side .navgrphead.on{background:transparent;color:#fff;box-shadow:none}
+.side .navbtn.on{background:#fff;color:var(--navy);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.side .navgrp .gsubin{border-left-color:rgba(255,255,255,.14)}
+.side .navgrphead .gchev{color:#8fa3c9}
 .side .navbtn .ic,.side .navgrphead .ic,.side .themebtn .ic{color:var(--navy);stroke:var(--navy);fill:none}
 .side .navbtn.on .ic,.side .navgrphead.has .ic,.side .navgrphead.on .ic{color:var(--navy);stroke:var(--navy)}
-.side .navbtn>.ic,.side .navgrphead>.ic{box-sizing:border-box;width:36px;height:36px;padding:7px;border:1.5px solid #d7e0ef;border-radius:10px;background:#fff;flex:none}
+.side .navbtn>.ic,.side .navgrphead>.ic{box-sizing:border-box;width:36px;height:36px;padding:7px;border:1.5px solid rgba(255,255,255,.45);border-radius:10px;background:#fff;color:var(--navy);stroke:var(--navy);flex:none}
 .side .navgrp .navbtn>.ic{width:32px;height:32px;padding:6px;border-radius:9px}
 .side .navbtn.on>.ic,.side .navgrphead.has>.ic,.side .navgrphead.on>.ic{border-color:#f3a7b5;background:#fff}
-.side .navbtn.on::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:auto;flex:none}
-html[data-theme="dark"] .side{background:#fff;color:var(--navy)}
-html[data-theme="dark"] .side .logo,html[data-theme="dark"] .side .navbtn,html[data-theme="dark"] .side .navgrphead{color:var(--navy)}
+.side .navbtn.on::after{content:none}
+html[data-theme="dark"] .side{background:linear-gradient(180deg,#0c2450,#071633 70%);color:#dbe5f7}
+html[data-theme="dark"] .side .logo,html[data-theme="dark"] .side .navgrphead{color:#fff}
+html[data-theme="dark"] .side .navbtn{color:#c4d2ec}
 html[data-theme="dark"] .side .navbtn .ic,html[data-theme="dark"] .side .navgrphead .ic{color:var(--navy);stroke:var(--navy)}
-html[data-theme="dark"] .side .navbtn:hover,html[data-theme="dark"] .side .navgrphead:hover{background:#f1f5fb;color:var(--navy)}
-html[data-theme="dark"] .side .navbtn.on,html[data-theme="dark"] .side .navgrphead.has,html[data-theme="dark"] .side .navgrphead.on{background:#ffe7ec;color:var(--navy)}
-html[data-theme="dark"] .sidefoot{background:#f6f8fc;border-color:var(--line)}
-html[data-theme="dark"] .xprow b{color:var(--navy)}
+html[data-theme="dark"] .side .navbtn:hover,html[data-theme="dark"] .side .navgrphead:hover{background:rgba(255,255,255,.07);color:#fff}
+html[data-theme="dark"] .side .navbtn.on{background:#fff;color:var(--navy)}
+html[data-theme="dark"] .side .navgrphead.has,html[data-theme="dark"] .side .navgrphead.on{background:transparent;color:#fff}
+html[data-theme="dark"] .sidefoot{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .xprow b{color:#fff}
 .sidefoot{margin-top:auto;margin-bottom:16px;position:relative;z-index:1;background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:10px 13px}
 .sidefoot .t{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .xprow{display:flex;align-items:baseline;gap:7px;margin-top:5px}.xprow b{font-family:var(--disp);font-size:21px;color:var(--navy)}.xprow span{font-size:11px;color:var(--mut);font-weight:600}
@@ -4359,7 +4362,7 @@ function featuredBand(){
 let timers=[];
 function go(v,arg){timers.forEach(clearInterval);timers=[];try{speechSynthesis.cancel()}catch(e){} stopAudio();stopRec();
  const _prev=S.view;
- S.view=v;if(v==="practice"&&arg)S.tab=arg;NAVOPEN=null;try{history.replaceState(null,"",v==="talent"?"#talentos":v==="terms"?"#terminos":location.pathname+location.search)}catch(e){} renderChrome();
+ S.view=v;if(v==="practice"&&arg)S.tab=arg;if(v!=="translator")NAVOPEN=null;try{history.replaceState(null,"",v==="talent"?"#talentos":v==="terms"?"#terminos":location.pathname+location.search)}catch(e){} renderChrome();
  /* Vocabulario es la vista más pesada: primero se pinta el botón
     activo y un esqueleto ligero, y el contenido se arma en el
     siguiente frame. El toque se siente instantáneo. */
