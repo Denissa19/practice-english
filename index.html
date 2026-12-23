@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-intro-auto-fix">
+<meta name="pe-build" content="20261223-onboarding-fix">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -2317,6 +2317,12 @@ html,body{overflow-x:hidden}
 <style id="pe-fix10-20261223">
 .side .navgrp{position:relative}.side .navbtn,.side .navgrphead{position:relative;z-index:1;margin:2px 0}
 @media(max-width:760px){.side{width:min(82vw,320px)!important}.side .navbtn,.side .navgrphead{font-size:15px!important;padding:10px 12px!important;min-height:44px}.side .logo{font-size:21px!important}}
+</style>
+<style id="pe-fix11-20261223">
+.happyface{width:58px;height:58px;margin-bottom:10px;animation:pe-laugh 1.8s ease-in-out infinite;transform-origin:50% 80%}
+.happyface svg{width:100%;height:100%}
+@keyframes pe-laugh{0%,100%{transform:rotate(-3deg) translateY(0)}30%{transform:rotate(3deg) translateY(-4px)}55%{transform:rotate(-2deg) translateY(1px)}}
+.obopts button:active{transform:scale(.96);background:#e81c3a;color:#fff}
 </style>
 </head>
 <body>
@@ -4698,7 +4704,8 @@ function toggleHomeAcc(id,btn){
 function courseBackTop(){showSectionPage("course",0)}
 let OB={};try{OB=JSON.parse(localStorage.getItem("pe-onboarding")||"{}")}catch(e){}
 function obSave(){try{localStorage.setItem("pe-onboarding",JSON.stringify(OB))}catch(e){}}
-function onboardPick(k,v){OB[k]=v;OB.step=(OB.step||0)+1;obSave();vHome()}
+function popSound(){try{const C=new (window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain();o.frequency.setValueAtTime(620,C.currentTime);o.frequency.exponentialRampToValueAtTime(980,C.currentTime+.12);g.gain.setValueAtTime(.12,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.16);o.connect(g);g.connect(C.destination);o.start();o.stop(C.currentTime+.17)}catch(e){}}
+function onboardPick(k,v){popSound();OB[k]=v;OB.step=(OB.step||0)+1;obSave();setTimeout(vHome,180)}
 function onboardReset(){OB={};obSave();vHome()}
 function onboardingCard(){
  const qs=[
@@ -4713,7 +4720,7 @@ function onboardingCard(){
   return `<section class="onboard done"><div><b>Tu experiencia ya está personalizada</b><p>${rec} Meta: ${esc(OB.goal||"")} · ${esc(OB.time||"10")} min/día.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-red sm" data-actstr="${OB.level==="test"?"go('level')":"go('mission')"}">${OB.level==="test"?"Hacer el test":"Empezar misión"}</button><button class="btn btn-ghost sm" data-actstr="onboardReset()">Cambiar respuestas</button></div></section>`;
  }
  const q=qs[step];
- return `<div class="modalback"><section class="onboard modalcard"><span class="eyebrow" style="color:#ffb3c0">Personaliza tu experiencia · ${step+1}/4</span><h2>${q[1]}</h2><div class="obopts">${q[2].map(o=>`<button data-actstr="onboardPick('${q[0]}','${o[0]}')">${o[1]}</button>`).join("")}</div><div class="prog" style="margin-top:14px"><i style="width:${(step+1)/4*100}%"></i></div></section></div>`;
+ return `<div class="modalback"><section class="onboard modalcard"><div class="happyface" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff"/><circle cx="23" cy="27" r="3.5" fill="#0a1f44"/><circle cx="41" cy="27" r="3.5" fill="#0a1f44"/><path d="M20 39c4 7 20 7 24 0" fill="none" stroke="#e81c3a" stroke-width="4" stroke-linecap="round"/></svg></div><span class="eyebrow" style="color:#ffb3c0">Personaliza tu experiencia · ${step+1}/4</span><h2>${q[1]}</h2><div class="obopts">${q[2].map(o=>`<button data-actstr="onboardPick('${q[0]}','${o[0]}')">${o[1]}</button>`).join("")}</div><div class="prog" style="margin-top:14px"><i style="width:${(step+1)/4*100}%"></i></div></section></div>`;
 }
 let TOUR=0;
 function startTour(){TOUR=0;showTour()}
@@ -11187,7 +11194,7 @@ function pcPick(i){if(PC.picked!==null)return;PC.picked=i;if(i===PC_Q[PC.q][2])P
 function pcNext(){PC.q++;PC.picked=null;if(PC.q>=PC_Q.length&&PC.score>=5)addXP(10,"Computer skills");renderPc()}
 document.addEventListener("keydown",e=>{if(S.view==="pcskills"&&PC.mode==="find"&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="f"){e.preventDefault();if(PC.step===1)pcAction("find")}});
 
-const ACTS={plCheckB1Write,wordKnow,wordLearn,plAudio,plAudioPause,openUnitSkip,toggleHomeAcc,setThemePref,courseBackTop,pcHome,pcStart,pcAction,pcFind,pcPick,pcNext,bankSetGram,bankSetCatA1,bankSetCatLv,slMode,bridgeStart,bridgeSayDone,bridgePick,bridgeNext,bridgeSlow,bridgeDictCheck,bridgeToShadow,bridgeDone,bridgeMic,lsHome:lsHomeBtn,lsOpen,lsStep,lsPlay,lsPlayAll,lsGist,lsDictCheck,lsShadowDone,lsShadowMic,lsQ,lsQNext,lsNext,lsQuick,lsFilterLv,lsFilterTh,bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,lvListen,lvChoose,vLevelPlan,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,trToggleSave,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
+const ACTS={onboardPick,onboardReset,startTour,tourNext,tourEnd,plCheckB1Write,wordKnow,wordLearn,plAudio,plAudioPause,openUnitSkip,toggleHomeAcc,setThemePref,courseBackTop,pcHome,pcStart,pcAction,pcFind,pcPick,pcNext,bankSetGram,bankSetCatA1,bankSetCatLv,slMode,bridgeStart,bridgeSayDone,bridgePick,bridgeNext,bridgeSlow,bridgeDictCheck,bridgeToShadow,bridgeDone,bridgeMic,lsHome:lsHomeBtn,lsOpen,lsStep,lsPlay,lsPlayAll,lsGist,lsDictCheck,lsShadowDone,lsShadowMic,lsQ,lsQNext,lsNext,lsQuick,lsFilterLv,lsFilterTh,bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,lvListen,lvChoose,vLevelPlan,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,trToggleSave,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
 function actArg(v,el,e){const t=v.slice(0,2),r=v.slice(2);
  if(t==="s:")return r;
  if(t==="n:")return Number(r);
