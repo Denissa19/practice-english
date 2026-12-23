@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-curso-sin-intro">
+<meta name="pe-build" content="20261223-wao-piloto">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -103,6 +103,18 @@ body:not(.pe-ready) .shell{animation:pe-failsafe .4s ease 9s forwards}
 .wordtip{margin-top:14px;background:#fff7e6;border:1px solid #ffe1a8;color:#6b4a00;border-radius:16px;padding:13px 15px;font-size:14px;line-height:1.55}.wordtip b{color:var(--navy)}
 html[data-theme="dark"] .exitem{background:#12244a}
 .knowbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.knowbtns button{min-height:64px;border-radius:18px;font-size:19px;font-weight:800;color:#fff;padding:14px 10px;transition:transform .15s ease,box-shadow .15s ease}.knowbtns button:active{transform:scale(.98)}.know-yes{background:#0ca678;box-shadow:0 10px 24px rgba(12,166,120,.28)}.know-learn{background:var(--navy);box-shadow:0 10px 24px rgba(10,31,68,.28)}.knowbtns button[aria-pressed="true"]{outline:3px solid var(--red);outline-offset:2px}.knowhint{margin-top:8px;font-size:13px;color:var(--mut);line-height:1.5}.knowprof{margin-top:16px;background:linear-gradient(140deg,#162f63,#0a1f44 72%);color:#fff;border-radius:20px;padding:18px}.knowprof b.big{display:block;font-size:clamp(19px,3vw,25px);line-height:1.35}.knowtrack{height:10px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin:12px 0 8px}.knowtrack i{display:block;height:100%;background:#ff3b57;border-radius:99px}.knowprof p{margin:0;color:#c7d5ee;font-size:13.5px;line-height:1.55}@media(max-width:640px){.knowbtns{gap:10px}.knowbtns button{min-height:60px;font-size:17px;border-radius:16px}}
+
+/* WAO pilot */
+.wao{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(145deg,#0a1f44,#122c5c 62%,#7a1025);color:#fff;margin:-4px -4px 18px;box-shadow:0 18px 45px rgba(10,31,68,.28)}
+.wao-photo{height:300px;position:relative}.wao-photo .wart{width:100%;height:100%;display:block;background-size:800% 800%!important;filter:saturate(1.08)}
+.wao-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,31,68,.08),rgba(10,31,68,.78))}
+.wao-body{position:relative;margin-top:-118px;padding:0 22px 22px;z-index:2}.wao-kicker{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#ffb3c0}
+.wao h2{font-size:clamp(25px,4vw,40px);line-height:1.05;margin:7px 0 16px;max-width:650px}
+.wao-pieces{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.wao-piece{border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.13);backdrop-filter:blur(8px);color:#fff;border-radius:16px;padding:10px 14px;text-align:left;cursor:pointer;transition:.2s}.wao-piece:hover,.wao-piece:focus-visible{transform:translateY(-2px);background:#fff;color:#0a1f44}.wao-piece b{display:block;font-size:22px}.wao-piece span{font-size:11px;font-weight:800;opacity:.78;text-transform:uppercase;letter-spacing:.06em}
+.wao-audio{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wao-play{width:66px;height:66px;border-radius:50%;border:0;background:#ff2445;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 9px rgba(255,36,69,.2),0 12px 28px rgba(0,0,0,.3)}.wao-play svg{width:28px;height:28px}.wao-slow{border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:99px;padding:10px 16px;font-weight:900;cursor:pointer}.wao-hint{font-size:13px;opacity:.86}
+.wao-opts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}.wao-opts .qopt{background:#fff;color:#0a1f44;border:2px solid transparent;border-radius:16px;padding:16px;font-size:17px;font-weight:850;text-align:left;cursor:pointer}.wao-opts .qopt.ok{background:#16a34a!important;border-color:#bbf7d0!important;color:#fff!important}.wao-opts .qopt.no{background:#dc2626!important;border-color:#fecaca!important;color:#fff!important}.wao-opts .qopt .L{background:#ffe4e9;color:#b31231}.wao-opts .qopt.ok .L,.wao-opts .qopt.no .L{background:#fff;color:#0a1f44}
+.prog i{background:linear-gradient(90deg,var(--navy),var(--red))!important}
+@media(max-width:640px){.wao{border-radius:20px}.wao-photo{height:240px}.wao-body{margin-top:-92px;padding:0 16px 18px}.wao-piece b{font-size:19px}.wao-opts{grid-template-columns:1fr}.wao-play{width:58px;height:58px}}
 </style>
 <!-- Tipografía original de la web, guardada en la propia página: así
      "Learn English" se ve igual que al inicio también en el enlace
@@ -5400,6 +5412,14 @@ function rTeach(s){
 }
 function rMC(s){
  const done=s.picked!==null&&s.picked!==undefined;
+ if(s.wao)return `<div class="wao"><div class="wao-photo">${wordArt("work","trabajar")}</div><div class="wao-body">
+  <div class="wao-kicker">Present continuous · Míralo pasar</div><h2>¿Qué está haciendo ella hoy?</h2>
+  <div class="wao-pieces">${[["She","quién"],["is","be"],["working","verbo + ing"],["today","cuándo"]].map(x=>`<button class="wao-piece" data-act="speak" data-a0="s:${x[0]}" data-a1="n:1"><b>${x[0]}</b><span>${x[1]}</span></button>`).join("")}</div>
+  <div class="wao-audio"><button class="wao-play" aria-label="Escuchar She is working today" data-act="playA" data-a0="s:phrase:She%20is%20working%20today." data-a1="n:1" data-a2="t:">${ic("play")}</button>
+  <button class="wao-slow" data-act="playA" data-a0="s:phrase:She%20is%20working%20today." data-a1="n:.72" data-a2="t:">Lento</button>
+  <span class="wao-hint">Toca cada pieza. Escucha la oración completa.</span></div>
+  <div class="wao-opts">${s.opts.map((o,j)=>`<button class="qopt ${done?(j===s.a?"ok":s.picked===j?"no":""):""}" ${done?"disabled":""} data-act="plPick" data-a0="n:${j}"><span class="L">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}</div>
+ </div></div>`;
  const short=s.opts.every(o=>String(o).length<=26)&&s.opts.length>2;
  return `${kindHtml(s.icon||"target",s.label||"Elige la correcta")}
  <p class="lq">${esc(s.q).replace(/___/g,'<span class="blankw">___</span>')}</p>
@@ -5943,6 +5963,7 @@ function a1SpeakSteps(key){
 
 function lessonSteps(u,rules,authored,task,actions){
  const steps=[...conceptSteps(CONCEPTS[u.key])];
+ if(u.key==="present-continuous")steps.push({k:"mc",wao:true,label:"Present continuous",t:"Míralo pasar",q:"She ___ today.",opts:["is working","works yesterday","working","are work"],a:0,en:"She is working today.",why:"<b>is + working</b> = está trabajando. La acción está en progreso hoy.",okTitle:"¡Eso es! +10 XP",noTitle:"Casi: mira las piezas"});
  steps.push({k:"cards",t:"Palabras nuevas",voc:u.voc,src:NEW_LESSON_KEYS.has(u.key)?null:"https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/audio/"+u.slug+"-vocab.mp3"});
  steps.push({k:"match",t:"Aparear palabras",q:"Aparea el inglés con su significado.",pairs:shuffle(u.voc).slice(0,4)});
  (rules||[]).forEach((r,i)=>{
