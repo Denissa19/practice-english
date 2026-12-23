@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-wao-piloto">
+<meta name="pe-build" content="20261223-wao-volver">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -115,7 +115,7 @@ html[data-theme="dark"] .exitem{background:#12244a}
 .wao-opts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}.wao-opts .qopt{background:#fff;color:#0a1f44;border:2px solid transparent;border-radius:16px;padding:16px;font-size:17px;font-weight:850;text-align:left;cursor:pointer}.wao-opts .qopt.ok{background:#16a34a!important;border-color:#bbf7d0!important;color:#fff!important}.wao-opts .qopt.no{background:#dc2626!important;border-color:#fecaca!important;color:#fff!important}.wao-opts .qopt .L{background:#ffe4e9;color:#b31231}.wao-opts .qopt.ok .L,.wao-opts .qopt.no .L{background:#fff;color:#0a1f44}
 .prog i{background:linear-gradient(90deg,var(--navy),var(--red))!important}
 @media(max-width:640px){.wao{border-radius:20px}.wao-photo{height:240px}.wao-body{margin-top:-92px;padding:0 16px 18px}.wao-piece b{font-size:19px}.wao-opts{grid-template-columns:1fr}.wao-play{width:58px;height:58px}}
-</style>
+.levelback{display:inline-flex;align-items:center;gap:6px;margin:0 auto 10px;background:#fff;color:var(--navy);border:0;border-radius:99px;padding:8px 14px;font-weight:850;font-size:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}.levelback:hover{color:var(--red2)}</style>
 <!-- Tipografía original de la web, guardada en la propia página: así
      "Learn English" se ve igual que al inicio también en el enlace
      compartido, sin depender de que cargue Google Fonts. -->
@@ -4823,7 +4823,6 @@ function vCourse(focus){
  const total=UNITS.length+COURSE.length,done=S.done.size;
  const nxt=UNITS.find(u=>!S.done.has(u.uid));
  $("#app").innerHTML=`<div class="view hasback">
- <button class="backtop" id="coursebacktop" data-act="courseBackTop" hidden>${ic("back")}Volver</button>
  ${secTabs("curso","course")}
  <section class="coursehero">
   <span class="k"><i></i> Gratis · nada bloqueado</span>
@@ -4855,7 +4854,7 @@ function vCourse(focus){
    <span class="biglv">${l.n}</span>
    <div style="flex:1;min-width:200px"><h2>${l.title}</h2><p>${l.sub}</p>
     <div class="canchips">${l.can.map(c=>`<span>${ic("check",13)}${c}</span>`).join("")}</div></div>
-   <div class="lvprog"><b>${dc}/${units.length+1}</b><span>hechas</span></div>
+   <div class="lvprog"><button class="levelback" data-act="courseBackTop" aria-label="Volver">${ic("back",15)}Volver</button><b>${dc}/${units.length+1}</b><span>hechas</span></div>
   </div>
   ${homeAcc("units-"+l.id,"Temas del nivel "+l.n,units.length+" unidades · abre o cierra la lista",`<div class="unitlist">
    ${units.map(u=>`<div class="unitrow ${S.done.has(u.uid)?"done":""}">
