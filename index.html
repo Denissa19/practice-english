@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-popup-tutorial">
+<meta name="pe-build" content="20261223-intro-auto-fix">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -2314,6 +2314,10 @@ html,body{overflow-x:hidden}
 .tourbox h3{margin:4px 0;color:var(--navy)}.tourbox p{color:var(--mut);margin:0 0 12px}
 .tourhi{outline:4px solid var(--red)!important;outline-offset:4px;border-radius:20px}
 </style>
+<style id="pe-fix10-20261223">
+.side .navgrp{position:relative}.side .navbtn,.side .navgrphead{position:relative;z-index:1;margin:2px 0}
+@media(max-width:760px){.side{width:min(82vw,320px)!important}.side .navbtn,.side .navgrphead{font-size:15px!important;padding:10px 12px!important;min-height:44px}.side .logo{font-size:21px!important}}
+</style>
 </head>
 <body>
 <div id="pe-loader" role="status" aria-live="polite">
@@ -4595,10 +4599,10 @@ function introHtml(key,title,desc){
  const txt=desc||"Primero escucha la idea, mira el ejemplo y después practica paso a paso. Nada de preguntas antes de verlo.";
  if(!list||!list.length)return `<div class="introcard"><div><b>Antes de empezar</b><p>${esc(txt)}</p></div><button class="btn btn-red sm" data-act="playA" data-a0="s:phrase:${encodeURIComponent("Today we learn "+(title||"English")+". Listen first, look at the example, then practice step by step.")}" data-a1="n:1" data-a2="t:">Escuchar intro</button></div>`;
 
- return `<div class="introcard" id="introbar"> id="introbar">
+ return `<div class="introcard" id="introbar">
   <span class="vplay" style="width:38px;height:38px;border-style:solid;flex:none">${ic("vol",17)}</span>
   <div class="ibtx"><b>${introTx("Intro del tema","Topic intro")}: ${esc(list.map(x=>x[1]).join(" · "))}</b>
-   <p>${introTx("Escúchala y da click al contenido de abajo para conocer más","Listen, then click the content below to learn more")}</p>
+   <p>${introTx("Bienvenido. Al final de esta lección serás capaz de usar esto en frases reales. Primero escucha, mira el ejemplo y repite.","Listen, then click the content below to learn more")}</p>
    <div class="ibstatus" id="intro-status" role="status"></div></div>
   <button class="btn btn-red sm ibplay" id="intro-play" data-act="playIntro" data-a0="s:${esc(key)}">${ic("play",14)}${introTx("Reproducir intro","Play intro")}</button>
   <button class="btn btn-ghost sm" id="intro-skip" data-act="skipIntro" hidden>${introTx("Saltar","Skip")}</button>
@@ -4630,7 +4634,7 @@ function introNext(){
   if(ok&&window.EMBEDDED_ASSETS[item[0]])start(window.EMBEDDED_ASSETS[item[0]]);
   else introStatus(introTx("No cargó. Toca Reproducir intro.","It did not load. Tap Play intro."),true)});
  else introStatus(introTx("Toca Reproducir intro para escucharla.","Tap Play intro to listen."),true)}
-function autoIntro(key){return} /* Sin reproducción automática de intro */
+function autoIntro(key){if(key&&LESSON_INTROS[key])setTimeout(()=>playIntro(key),350)}
 /* Tocar Video en la lista abre la lección ya puesta en el video, y si
    el video existe empieza a sonar. Nadie tiene que bajar a buscarlo. */
 function openUnitVideo(uid){openUnit(uid);setTimeout(()=>{const el=document.getElementById("lesson-video");if(!el)return;
