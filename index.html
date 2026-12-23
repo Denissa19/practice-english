@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<script>try{var _tp=localStorage.getItem("pe-theme-pref")||"navy";document.documentElement.dataset.theme=_tp==="light"?"light":_tp==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>try{var _tp=localStorage.getItem("pe-theme-pref-v2")||"light";document.documentElement.dataset.theme=_tp==="light"?"light":_tp==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):"dark"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="icon" href="data:,">
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-menu-iconos-linea">
+<meta name="pe-build" content="20261223-claro-menu-azul">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -118,8 +118,8 @@ html[data-theme="dark"] .exitem{background:#12244a}
 .levelback{display:inline-flex;align-items:center;gap:6px;margin:0 auto 10px;background:#fff;color:var(--navy);border:0;border-radius:99px;padding:8px 14px;font-weight:850;font-size:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}.levelback:hover{color:var(--red2)}.pe-fillring{width:76px;height:76px;transform:rotate(-90deg);filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
 .pe-fillring circle{fill:none;stroke-linecap:round}
 .pe-fillring .track{stroke:#fff;stroke-width:9;opacity:.95}
-.pe-fillring .fill{stroke:#ff2445;stroke-width:9;stroke-dasharray:201;stroke-dashoffset:201;animation:pe-fill 1.25s ease-in-out infinite}
-@keyframes pe-fill{0%{stroke-dashoffset:201}55%{stroke-dashoffset:38}100%{stroke-dashoffset:201}}
+.pe-fillring .fill{stroke:#ff2445;stroke-width:9;stroke-dasharray:201;stroke-dashoffset:201;animation:pe-fill 1.4s linear forwards}
+@keyframes pe-fill{0%{stroke-dashoffset:201}100%{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.pe-fillring .fill{animation:none;stroke-dashoffset:70}}
 </style>
 <!-- Tipografía original de la web, guardada en la propia página: así
@@ -2229,6 +2229,12 @@ html,body{overflow-x:hidden}
 .unitrow .ustart{flex:none;min-height:44px;padding:10px 16px;white-space:nowrap}
 @media(max-width:640px){.unitrow .ustart{order:6;flex:1 1 calc(100% - 57px);margin-left:57px;min-height:44px;justify-content:center}}
 </style>
+<style id="pe-fix-20261223">
+.homeacc-ic,.featcard .tic,.catcard .tic,.listcard .tic{display:grid!important;place-items:center!important}
+.homeacc-ic .ic,.featcard .tic .ic,.catcard .tic .ic,.listcard .tic .ic{display:block!important;margin:0!important}
+.side,html[data-theme="dark"] .side{background:radial-gradient(190px 190px at 0% 102%,rgba(232,28,58,.5),rgba(232,28,58,0) 68%),linear-gradient(180deg,#0c2450 0%,#0a1f44 62%,#071633 100%)!important}
+.side .navbtn>.ic,.side .navgrphead>.ic,html[data-theme="dark"] .side .navbtn>.ic,html[data-theme="dark"] .side .navgrphead>.ic{background:transparent!important;color:#fff!important;stroke:#fff!important}
+</style>
 </head>
 <body>
 <div id="pe-loader" role="status" aria-live="polite">
@@ -2249,7 +2255,7 @@ html,body{overflow-x:hidden}
   /* Duración mínima breve: que la animación se aprecie sin hacer esperar de más.
      Si la carga real tarda más, no se agrega tiempo extra. */
   done:function(){if(loadDone)return;loadDone=true;
-   var wait=Math.max(0,1300-(Date.now()-loadStarted));
+   var wait=Math.max(0,1550-(Date.now()-loadStarted));
    setTimeout(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){
    document.body.classList.add("pe-ready");
    var l=document.getElementById("pe-loader");if(l)l.classList.add("off");
@@ -4159,7 +4165,7 @@ function langBtn(){return `<span class="langbtn" role="group" aria-label="Idioma
  <button class="${S.lang==="en"?"on":""}" data-act="setLang" data-a0="s:en">EN</button></span>`}
 /* Tema navy por defecto. En Ajustes: Navy, Claro o Sistema,
    guardado en el navegador. Sistema sigue el dispositivo. */
-let THEME_PREF="navy";try{THEME_PREF=localStorage.getItem("pe-theme-pref")||"navy"}catch(e){}
+let THEME_PREF="light";try{THEME_PREF=localStorage.getItem("pe-theme-pref-v2")||"light"}catch(e){}
 if(!["navy","light","system"].includes(THEME_PREF))THEME_PREF="navy";
 let THEME=document.documentElement.dataset.theme==="dark"?"dark":"light";
 function applyThemePref(){THEME=THEME_PREF==="light"?"light":THEME_PREF==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):"dark";
@@ -4168,7 +4174,7 @@ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if
 function themeBtnInner(){return ic(THEME==="dark"?"sun":"moon",16)+"<span>"+(THEME==="dark"?"Modo claro":"Modo oscuro")+"</span>"}
 function themeBtn(){return `<span class="langbtn" role="group" aria-label="Apariencia">${[["navy","Navy"],["light","Claro"],["system","Sistema"]].map(x=>`<button class="${THEME_PREF===x[0]?"on":""}" aria-pressed="${THEME_PREF===x[0]}" data-act="setThemePref" data-a0="s:${x[0]}">${x[1]}</button>`).join("")}</span>`}
 function setThemePref(pref){if(!["navy","light","system"].includes(pref))return;THEME_PREF=pref;
- try{localStorage.setItem("pe-theme-pref",pref)}catch(e){}
+ try{localStorage.setItem("pe-theme-pref-v2",pref)}catch(e){}
  applyThemePref();renderChrome();if(S.view==="settings")vSettings(S.setTab)}
 function toggleTheme(){setThemePref(THEME==="dark"?"light":"navy")}
 let _langBusy=false;
