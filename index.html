@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261222-sinpuntos">
+<meta name="pe-build" content="20261222-blankfix">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -35,6 +35,10 @@
 body:not(.pe-ready) .shell,body:not(.pe-ready) .sideback,body:not(.pe-ready) .upbtn{visibility:hidden}
 .shell{transition:opacity .4s ease}
 body:not(.pe-ready) .shell{opacity:0}
+@keyframes pe-failsafe{to{opacity:1;visibility:visible}}
+@keyframes pe-loader-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+body:not(.pe-ready) .shell{animation:pe-failsafe .4s ease 9s forwards}
+#pe-loader{animation:pe-loader-failsafe .5s ease 9.5s forwards}
 /* Barra fina arriba para cargas y cambios de sección */
 #pe-topbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:9998;background:transparent;opacity:0;transition:opacity .25s;pointer-events:none}
 #pe-topbar i{display:block;height:100%;width:35%;background:#e81c3a;border-radius:0 99px 99px 0;animation:pe-slide 1s ease-in-out infinite}
@@ -90,7 +94,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
    <main> caía en la primera columna del grid (250px) y el sidebar
    lo tapaba, con tarjetas estrechas y blanco a la derecha. Main
    va explícito en la segunda columna, en todas las vistas. */
-.shell>main{grid-column:2;min-width:0}
+.shell>main{grid-column:2;grid-row:1;min-width:0}
 }
 .side::after{content:"";position:absolute;right:-90px;bottom:-90px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(232,28,58,.35),transparent 65%);pointer-events:none}
 .logo{font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.02em;color:#fff;padding:2px 10px 4px;line-height:1;text-align:left;border-radius:10px}
@@ -2119,8 +2123,17 @@ html,body{overflow-x:hidden}
   })})},wait)},
   bar:function(on){if(on)barOn();else barOff()}
  };
- /* Si algo falla cargando, nunca dejar la pantalla pegada */
- setTimeout(function(){if(!document.body.classList.contains("pe-ready"))window.PELoading.done()},15000);
+ /* Si algo falla cargando, nunca dejar la pantalla pegada ni en
+    blanco: si #app ya tiene contenido se revela; si está vacío se
+    deja el aviso en el loader con botón de recargar. */
+ setTimeout(function(){if(document.body.classList.contains("pe-ready"))return;
+  var app=document.getElementById("app");
+  if(app&&app.innerHTML.trim()){window.PELoading.done();return}
+  var m=document.getElementById("pe-msg");
+  if(m)m.innerHTML=(en?"Something failed while loading.":"Algo falló al cargar.")+
+   ' <button onclick="location.reload()" style="margin-left:8px;padding:8px 16px;border:0;border-radius:99px;background:#e81c3a;color:#fff;font-weight:700;cursor:pointer">'+
+   (en?"Reload":"Recargar")+"</button>";
+ },6000);
  /* Barra fina mientras haya peticiones en curso */
  if(window.fetch){var _f=window.fetch;window.fetch=function(){pending++;barOn();
   return _f.apply(this,arguments).then(function(r){if(--pending<=0){pending=0;barOff()}return r},
@@ -4044,8 +4057,8 @@ function navActive(v,arg){
    desplegable del teléfono, que tampoco se cierra al elegir una
    subsección (se cierra con la X, tocando fuera o con Escape).
    NAVOPEN null = se abre sola la sección donde estás. Al tocar
-   a mano pasa a lista de secciones abiertas, máximo 2 a la vez:
-   abrir una tercera cierra la que se abrió primero. */
+   a mano pasa a lista de secciones abiertas, máximo 3 a la vez:
+   abrir una cuarta cierra la que se abrió primero. */
 let NAVOPEN=null,SIDEOPEN=false;
 function navGrpOpen(i){const has=NAVGRPS[i][2].some(n=>navActive(n[0],n[3]))
   ||(i===0&&["course","lesson","hard","learn","vocab","practice","songs"].includes(S.view));
@@ -4053,7 +4066,7 @@ function navGrpOpen(i){const has=NAVGRPS[i][2].some(n=>navActive(n[0],n[3]))
 function toggleNavGrp(i){
  let open=NAVOPEN===null?NAVGRPS.map((_,idx)=>idx).filter(idx=>navGrpOpen(idx)):[...NAVOPEN];
  if(open.includes(i))open=open.filter(x=>x!==i);
- else{open.push(i);while(open.length>2)open.shift()}
+ else{open.push(i);while(open.length>3)open.shift()}
  NAVOPEN=open;
  const grps=document.querySelectorAll(".navgrp");
  if(!grps.length){renderChrome();return}
@@ -4396,7 +4409,7 @@ function toggleHomeAcc(id,btn){
  if(willOpen&&!panel.innerHTML.trim()&&HOME_ACC_BUILDERS[id]){panel.innerHTML=HOME_ACC_BUILDERS[id]();applyLang()}
  if(willOpen){
   const open=[...document.querySelectorAll(".homeacc.open")];
-  if(open.length>=2){const first=open[0],fb=first.querySelector("button"),fp=first.querySelector(".homeacc-panel");
+  while(open.length>=3){const first=open.shift(),fb=first.querySelector("button"),fp=first.querySelector(".homeacc-panel");
    first.classList.remove("open");if(fb)fb.setAttribute("aria-expanded","false");if(fp)fp.hidden=true}
  }
  panel.hidden=!willOpen;btn.setAttribute("aria-expanded",String(willOpen));
@@ -9807,7 +9820,9 @@ const _whovObs=new MutationObserver(muts=>{
 _whovObs.observe($("#app"),{childList:true,subtree:true});
 
 (window.requestIdleCallback||function(f){setTimeout(f,800)})(()=>{try{bankWords();bankCatCount("diario")}catch(e){}},{timeout:4000});
-renderChrome();if(location.hash==="#talentos"){S.view="talent";renderChrome();vTalent()}else if(location.hash==="#terminos"){S.view="terms";renderChrome();vTerms()}else vHome();applyLang();whovScan();if(window.PELoading)PELoading.done();initAuth();
+try{renderChrome();if(location.hash==="#talentos"){S.view="talent";renderChrome();vTalent()}else if(location.hash==="#terminos"){S.view="terms";renderChrome();vTerms()}else vHome();applyLang();whovScan()}catch(err){
+ try{vHome()}catch(e2){var _app=$("#app");if(_app&&!_app.innerHTML.trim())_app.innerHTML='<div class="view"><section class="hero compact"><div class="hero-in"><h1>Learn English, <em>step by step.</em></h1><p>Algo falló al cargar. Recarga la página.</p><div class="hero-cta"><button class="btn btn-red" onclick="location.reload()">Recargar</button></div></div></section></div>'}}
+if(window.PELoading)PELoading.done();try{initAuth()}catch(e){}
 </script>
 </body>
 </html>
