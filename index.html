@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261222-volverfix">
+<meta name="pe-build" content="20261222-repaso">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -74,6 +74,8 @@ body:not(.pe-ready) .shell{animation:pe-failsafe .4s ease 9s forwards}
 @media(max-width:640px){.a1bubble{padding:10px 12px}.a1who{font-size:10px;padding:4px 7px}}
 
 /* Misión diaria */
+.introinvideo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);color:#fff}.introinvideo .ibtx{flex:1;min-width:180px}.introinvideo .ibtx b{display:block;font-size:14.5px}.introinvideo .ibtx p{margin:2px 0 0;font-size:12.5px;opacity:.85}.introinvideo .ibstatus{font-size:12.5px;font-weight:700;margin-top:3px;min-height:16px}@media(max-width:640px){.introinvideo .btn{flex:1;justify-content:center}}
+.courseprog{position:sticky;top:8px;z-index:40;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1.5px solid #e3e5e9;border-radius:16px;padding:10px 14px;margin:14px auto 0;max-width:800px}.courseprog .cpmeta{font-size:12.5px;font-weight:800;color:var(--navy);white-space:nowrap}.courseprog .cptrack{flex:1;height:9px;border-radius:99px;background:#e3e9f5;overflow:hidden}.courseprog .cptrack i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--red));border-radius:99px;transition:width .5s}.courseprog .cpnext{font-size:12.5px;color:#5c6a86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}@media(max-width:640px){.courseprog{top:64px;padding:9px 11px;gap:8px}.courseprog .cpnext{display:none}.courseprog .cpmeta{font-size:11.5px}}
 .missioncard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid #e3e5e9;border-radius:22px;padding:16px 18px;margin-top:16px;cursor:pointer}
 .missioncard .tic{flex:none}
 .missioncard b{display:block;color:var(--navy);font-size:17px}
@@ -2177,7 +2179,7 @@ html,body{overflow-x:hidden}
   return _f.apply(this,arguments).then(function(r){if(--pending<=0){pending=0;barOff()}return r},
    function(e){if(--pending<=0){pending=0;barOff()}throw e});};}
  /* Cambios de sección: fundido suave + barra breve, sin salto brusco */
- var NAV={go:1,navGo:1,goLessonTopic:1,goBank:1,goBankDeck:1,goTranslator:1,openUnit:1,openUnitVideo:1,goConv:1,goPractice:1,goLearnCat:1,goSongPage:1,showSectionPage:1,bankOpenWord:1,setLang:1,courseBackTop:1};
+ var NAV={go:1,navGo:1,goLessonTopic:1,goBank:1,goBankDeck:1,goTranslator:1,openUnit:1,openUnitSkip:1,openUnitVideo:1,goConv:1,goPractice:1,goLearnCat:1,goSongPage:1,showSectionPage:1,bankOpenWord:1,setLang:1,courseBackTop:1};
  document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-act]");if(!b||!NAV[b.dataset.act])return;
   bar.classList.add("on");setTimeout(barOff,500);
@@ -4360,10 +4362,10 @@ let _introAudio=null,_introQueue=[],_introKey=null,_introToken=0;
 const introTx=(es,en)=>S.lang==="en"?en:es;
 function introHtml(key){
  const list=key?LESSON_INTROS[key]:null;if(!list||!list.length)return "";
- return `<div class="introbar" id="introbar">
-  <span class="vplay" style="width:42px;height:42px;border-style:solid;flex:none">${ic("vol",19)}</span>
+ return `<div class="introinvideo" id="introbar">
+  <span class="vplay" style="width:38px;height:38px;border-style:solid;flex:none">${ic("vol",17)}</span>
   <div class="ibtx"><b>${introTx("Intro del tema","Topic intro")}: ${esc(list.map(x=>x[1]).join(" · "))}</b>
-   <p>${introTx("Da click al contenido de abajo para conocer más","Click the content below to learn more")}</p>
+   <p>${introTx("Escúchala y da click al contenido de abajo para conocer más","Listen, then click the content below to learn more")}</p>
    <div class="ibstatus" id="intro-status" role="status"></div></div>
   <button class="btn btn-red sm ibplay" id="intro-play" data-act="playIntro" data-a0="s:${esc(key)}">${ic("play",14)}${introTx("Reproducir intro","Play intro")}</button>
   <button class="btn btn-ghost sm" id="intro-skip" data-act="skipIntro" hidden>${introTx("Saltar","Skip")}</button>
@@ -4775,22 +4777,42 @@ function vCourse(focus){
    de la lección y ella misma la marca hecha, una sola vez. */
 function completeUnit(u){
  if(!u||!unitById(u.uid)||S.done.has(u.uid))return false;
- S.done.add(u.uid);S.xp+=15;track("unit",u.uid,true);renderChrome();refreshCourseBar();syncProgressSoon();
+ S.done.add(u.uid);S.xp+=15;markSeenUnit(u);track("unit",u.uid,true);renderChrome();refreshCourseBar();syncProgressSoon();
  return true}
 function lessonExercisesDone(){
  const ex=PL.steps.filter(x=>EXK.includes(x.k));
  const done=ex.filter(x=>stepDone(x)&&!x.skipped).length;
  return {done,total:ex.length,ok:done>=4&&done*2>=ex.length}}
-function openUnit(uid){const u=unitById(uid);if(!u)return;S.ctx=uid;track("topic",u.es,null);
+function openUnit(uid){const u=unitById(uid);if(!u)return;
+ const skip=S._skipInter===uid;S._skipInter=null;
+ if(!skip){
+  S.ai.interLast=S.ai.interLast||{};
+  if(S.ai.interLast[uid]!==dayKey()){
+   const steps=interLessonSteps(u);
+   if(steps){S.ai.interLast[uid]=dayKey();S.ctx=uid;S.view="lesson";renderChrome();
+    $("#app").innerHTML=`<div class="view hasback">
+     <button class="backtop" data-act="openUnitSkip" data-a0="s:${u.uid}" aria-label="Saltar repaso e ir a la lección">${ic("back")}Volver</button>
+     <div class="missionhead"><span class="eyebrow">Repaso entre lecciones</span>
+     <h2 class="sec">Dos preguntas cortitas</h2>
+     <p class="hint">Solo de temas que ya viste antes. Nada nuevo sin ver primero.</p></div>
+     <div class="player" id="player"></div></div>`;
+    startPlayer(steps,"Repaso entre lecciones");
+    window.scrollTo({top:0,behavior:"instant"});return}
+  }
+ }
+ markSeenUnit(u);
+ S.ctx=uid;track("topic",u.es,null);
  S.view="lesson";renderChrome();if(u.key==="be")vBe(u);else if(u.t)vLesson(u.t.i);else vNative(u)
  window.scrollTo({top:0,behavior:"instant"})}
 function courseBar(u){const i=UNITS.indexOf(u),next=UNITS[i+1],lastOfLevel=!next||next.lvl!==u.lvl;
- return `<div class="panel coursebar" id="coursebar">
-  <div style="flex:1;min-width:200px"><b>Unidad ${i+1} de ${UNITS.length} · Nivel ${u.lvl.n}</b>
-  <p>${S.done.has(u.uid)?"Lección hecha: la web lo detectó cuando terminaste los ejercicios. Repásala cuando quieras.":"Termina los ejercicios y la web marca la lección hecha sola. No tienes que marcar nada."}</p></div>
-  ${S.done.has(u.uid)?`<span class="btn btn-ghost sm" style="cursor:default">${ic("check",15)}Hecha</span>`:""}
-  ${lastOfLevel?`<button class="btn btn-red sm" data-act="startExam" data-a0="s:${u.lvl.id}">${ic("target",15)}Examen del nivel ${u.lvl.n}</button>`
-   :`<button class="btn btn-red sm" data-act="openUnit" data-a0="s:${next.uid}">Siguiente: ${esc(next.es)} ${ic("arr",15)}</button>`}
+ const lvlUnits=UNITS.filter(x=>x.lvl===u.lvl),done=lvlUnits.filter(x=>S.done.has(x.uid)).length;
+ const pct=Math.round(done/Math.max(1,lvlUnits.length)*100);
+ return `<div class="courseprog" id="coursebar" role="progressbar" aria-label="Avance nivel ${u.lvl.n}: ${pct}%" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+  <span class="cpmeta">Unidad ${i+1} de ${UNITS.length} · ${u.lvl.n} · ${pct}%</span>
+  <span class="cptrack"><i style="width:${pct}%"></i></span>
+  <span class="cpnext">${lastOfLevel?"Sigue: examen del nivel":"Siguiente: "+esc(next.es)}</span>
+  ${lastOfLevel?`<button class="btn btn-red sm" data-act="startExam" data-a0="s:${u.lvl.id}">Examen ${u.lvl.n}</button>`
+   :`<button class="btn btn-ghost sm" data-act="openUnit" data-a0="s:${next.uid}">Siguiente ${ic("arr",14)}</button>`}
  </div>`}
 function refreshCourseBar(){const el=$("#coursebar"),u=unitById(S.ctx);if(el&&u)el.outerHTML=courseBar(u)}
 let EX=null;
@@ -5553,7 +5575,7 @@ function plFreeMicStart(s){
    la olvides: mañana, a los 3 días, a la semana, a las 2 semanas y
    al mes. Si fallas, vuelve hoy mismo. El repaso vive en tu código
    de progreso, así que copiar el código es guardar tu memoria. */
-const SRS_GAPS=[1,3,7,14,30,60];
+const SRS_GAPS=[0,1,3,7,14,30];
 const dayKey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function addDays(n,from){const d=from?new Date(from+"T12:00:00"):new Date();d.setDate(d.getDate()+n);return dayKey(d)}
 const srsAll=()=>S.ai.srs=S.ai.srs||{};
@@ -5566,7 +5588,7 @@ function fmtDay(k){
 }
 function registerSRS(u){
  const all=srsAll();let n=0;
- const add=(k,i)=>{const id=u.uid+"|"+k+"|"+i;if(!all[id]){all[id]={u:u.uid,k,i,box:0,due:addDays(1)};n++}};
+ const add=(k,i)=>{const id=u.uid+"|"+k+"|"+i;if(!all[id]){all[id]={u:u.uid,k,i,box:0,due:dayKey()};n++}};
  u.voc.forEach((v,i)=>add("v",i));
  u.ph.forEach((p,i)=>add("p",i));
  return n;
@@ -5574,7 +5596,62 @@ function registerSRS(u){
 function srsAnswer(item,ok){
  if(ok){item.box=Math.min(item.box+1,SRS_GAPS.length-1);item.due=addDays(SRS_GAPS[item.box])}
  else{item.box=0;item.due=dayKey()}
+ recordSeen("units",item.u,ok)}
+/* ===== regla pedagógica: primero ver, después preguntar =====
+   Nunca un cuestionario frío de un tema no visto. Todo lo que se
+   pregunta en misión, repaso, comprobación de vocabulario y preguntas
+   entre lecciones salió antes en una lección, tarjeta o mini
+   contenido. Registro local: lección/tema y palabra vistos, fecha,
+   aciertos y errores. Repaso espaciado: hoy, mañana, 3 días, 7 días;
+   el error vuelve hoy mismo. El examen de nivel es la única
+   excepción: es diagnóstico, mide, no enseña. */
+const SEEN_GAPS=[0,1,3,7,14,30];
+const seenAll=()=>{S.ai.seen=S.ai.seen||{units:{},words:{}};S.ai.seen.units=S.ai.seen.units||{};S.ai.seen.words=S.ai.seen.words||{};return S.ai.seen};
+function seenRec(kind,id){const all=seenAll()[kind];if(!all[id])all[id]={first:dayKey(),last:dayKey(),ok:0,no:0,box:0,due:dayKey()};return all[id]}
+function markSeenWord(en){if(!en)return;const r=seenRec("words",String(en).toLowerCase());r.last=dayKey()}
+function markSeenUnit(u){if(!u)return;const r=seenRec("units",u.uid);r.last=dayKey();
+ (u.voc||[]).forEach(v=>markSeenWord(v[0]));syncProgressSoon()}
+function isSeenWord(en){return !!seenAll().words[String(en||"").toLowerCase()]}
+function seenUnitIds(){const ids=new Set(Object.keys(seenAll().units));S.done.forEach(id=>ids.add(id));return ids}
+function seenUnits(){const ids=seenUnitIds();return UNITS.filter(u=>ids.has(u.uid))}
+function recordSeen(kind,id,ok){if(!id)return;const r=seenRec(kind,id);r.last=dayKey();
+ if(ok){r.ok++;r.box=Math.min((r.box||0)+1,SEEN_GAPS.length-1);r.due=addDays(SEEN_GAPS[r.box])}
+ else{r.no++;r.box=0;r.due=dayKey()}
+ syncProgressSoon()}
+function seenDueFirst(units){const t=dayKey();return [...units].sort((a,b)=>{
+ const ra=seenAll().units[a.uid]||{},rb=seenAll().units[b.uid]||{};
+ const da=(ra.due&&ra.due<=t?0:1),db=(rb.due&&rb.due<=t?0:1);
+ return da-db||((rb.no||0)-(ra.no||0))})}
+/* Preguntas cortas entre lecciones: solo de lecciones ya vistas
+   antes de esta, máximo 2, una vez al día por lección destino. */
+function interLessonSteps(target){
+ const idx=UNITS.indexOf(target);
+ const prev=seenDueFirst(seenUnits().filter(u=>u.uid!==target.uid&&UNITS.indexOf(u)<idx&&(u.voc||[]).length>=4));
+ if(!prev.length)return null;
+ const u=prev[0],steps=[];
+ const v=u.voc[0];
+ const distract=prev.flatMap(x=>x.voc).filter(x=>x[0]!==v[0]).slice(0,3).map(x=>x[1]);
+ const opts=shuffle([v[1],...distract]);
+ steps.push({k:"mc",label:"Repaso entre lecciones",icon:"refresh",
+  t:"Antes de seguir: ¿te acuerdas?",
+  q:"De «"+u.es+"»: ¿qué significa “"+v[0]+"”?",
+  opts,a:opts.indexOf(v[1]),why:"<b>"+esc(v[0])+"</b> = "+esc(v[1])+". Ya lo viste en "+esc(u.es)+".",
+  onAnswer:ok=>{recordSeen("words",v[0].toLowerCase(),ok);recordSeen("units",u.uid,ok)}});
+ const ph=(u.ph||[])[0];
+ if(ph){
+  const popts=shuffle([ph[1],...prev.flatMap(x=>x.ph||[]).filter(p=>p[1]!==ph[1]).slice(0,3).map(p=>p[1])]);
+  if(popts.length>=3)steps.push({k:"mc",label:"Repaso entre lecciones",icon:"refresh",
+   t:"Una más, cortita",q:"Escucha y elige el significado.",
+   audio:{src:"tts:"+encodeURIComponent(ph[0])},opts:popts,a:popts.indexOf(ph[1]),
+   why:"<b>"+esc(ph[0])+"</b> — "+esc(ph[1]),
+   onAnswer:ok=>recordSeen("units",u.uid,ok)});
+ }
+ steps.push({k:"final",t:"Repaso listo",
+  sub:"Eso ya lo habías visto: repasarlo ahora es lo que hace que se quede.",
+  actions:`<button class="btn btn-red" data-act="openUnitSkip" data-a0="s:${target.uid}">Seguir con ${esc(target.es)} ${ic("arr",16)}</button>`});
+ return steps;
 }
+function openUnitSkip(uid){S._skipInter=uid;openUnit(uid)}
 function recordToday(){
  S.ai.daily=S.ai.daily||{};const t=dayKey();
  S.ai.daily[t]=(S.ai.daily[t]||0)+1;
@@ -6051,16 +6128,23 @@ function vHard(id){
 }
 
 /* ================= lecciones propias, con audio grabado ================= */
-function videoHtml(u,name){const v=lessonVideo(u),n=name||(u?u.es:"esta lección");
+function videoHtml(u,name,introKey){const v=lessonVideo(u),n=name||(u?u.es:"esta lección");
+ const intro=introHtml(introKey||(u?u.key:null));
  if(v)return `<div class="lessonvideo" id="lesson-video">
   <div class="lvhead"><span class="vplay" style="width:46px;height:46px;border-style:solid">${ic("play",20)}</span>
    <div style="flex:1;min-width:200px"><span class="vstate"><i></i>Video listo</span><b style="display:block">${v.title}</b>
    <p>${v.desc}</p></div>
    <span class="pill" style="background:rgba(255,255,255,.16);color:#fff">${v.durLong}</span></div>
-  <video controls controlslist="nodownload" playsinline preload="none" poster="${v.poster}" aria-label="${esc(v.label)}">
+  ${intro}
+  <video controls controlslist="nodownload" playsinline preload="none" poster="${v.poster}" aria-label="${esc(v.label)}" style="margin-top:14px">
    <source src="${v.src}" type="video/mp4">
    Tu navegador no pudo reproducir el video, pero la lección completa sigue abajo.
   </video></div>`;
+ if(intro)return `<div class="lessonvideo" id="lesson-video">
+  <div class="lvhead"><span class="vplay" style="width:46px;height:46px;border-style:solid">${ic("vol",20)}</span>
+   <div style="flex:1;min-width:200px"><span class="vstate"><i></i>Intro lista</span><b style="display:block">${esc(n)}</b>
+   <p>Primero escucha la intro del tema. Después sigue con el contenido de abajo.</p></div></div>
+  ${intro}</div>`;
  return ""}
 function vLearn(){
  $("#app").innerHTML=`<div class="view">
@@ -6087,10 +6171,9 @@ function lessonShell(o){
  <section class="lessonhero compact" style="background:${o.g}">
   <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:12px">${o.chips}</div>
   <h1>${esc(o.title)}</h1><p><b>${esc(o.es)}</b></p></section>
- ${introHtml(o.introKey)}
- ${videoHtml(o.u)}
- <div class="player" id="player"></div>
- ${o.below||""}</div>`;
+ ${videoHtml(o.u,null,o.introKey)}
+ ${o.below||""}
+ <div class="player" id="player"></div></div>`;
  startPlayer(o.steps,o.errKey);
  autoIntro(o.introKey);
 }
@@ -6302,8 +6385,7 @@ function vBe(u){
    <span class="pill" style="background:rgba(255,255,255,.2);color:#fff">Video · pasos cortos · audio propio</span></div>
   <h1>I am · you are · she is</h1>
   <p><b>El verbo to be.</b> Tres bloques, un ejercicio en cada uno y tu presentación al final.</p></section>
- ${introHtml(u.key)}
- ${videoHtml(u)}
+ ${videoHtml(u,null,u.key)}
  <div class="player" id="player"></div>
  <div style="max-width:800px;margin:18px auto 0">${courseBar(u)}</div></div>`;
  startPlayer(beSteps(u),"El verbo to be");
@@ -6338,19 +6420,34 @@ function vMission(){
  const today=missionToday();
  const seed=[...today+level].reduce((a,c)=>a+c.charCodeAt(0)*7,13);
  const rand=missionSeedRand(seed);
- const words=missionPick(bankPool(level).filter(w=>w.en.length>2),24,rand);
+ /* Regla: la misión solo pregunta lo ya visto. Si no hay vistos
+    suficientes, primero enseña un mini contenido y pregunta eso. */
+ const seenWords=bankPool(level).filter(w=>w.en.length>2&&isSeenWord(w.en));
+ const teachWords=seenWords.length>=6?[]:bankPool("A1").filter(w=>w.en.length>2&&!isSeenWord(w.en)).slice(0,6);
+ const words=missionPick([...seenWords,...teachWords],24,rand);
  const weakKeys=rec&&rec.plan?rec.plan.map(g=>g.link&&g.link.startsWith("u:")?g.link.slice(2):null).filter(Boolean):[];
- const units=UNITS.filter(u=>u.lvl.id===level);
- const ordered=[...units.filter(u=>weakKeys.includes(u.key)),...missionPick(units.filter(u=>!weakKeys.includes(u.key)),units.length,rand)];
+ const seenU=seenDueFirst(seenUnits());
+ const teachUnit=seenU.length?null:UNITS.find(u=>u.lvl.id==="A1"&&(u.ph||[]).length>=3);
+ const ordered=[...seenU.filter(u=>weakKeys.includes(u.key)),...seenU.filter(u=>!weakKeys.includes(u.key)),...(teachUnit?[teachUnit]:[])];
  const phrases=[];ordered.forEach(u=>(u.ph||[]).forEach(p=>phrases.push(p)));
  const speakP=missionPick(phrases,3,rand),listenP=missionPick(phrases.filter(p=>!speakP.includes(p)),3,rand);
  const steps=[];
+ if(teachWords.length)steps.push({k:"teach",label:lvT("Primero mira","Look first"),icon:"vocab2",
+  t:lvT("Palabras nuevas de hoy","Today's new words"),
+  body:lvT("Míralas primero. Después te pregunto solo estas.","Look at them first. Then I only ask these."),
+  html:`<div style="display:grid;gap:8px;margin-top:14px">${teachWords.map(w=>`<div class="beformrow"><b>${esc(w.en)}</b><span>${esc(w.es)}</span></div>`).join("")}</div>`,
+  onEnter:()=>{teachWords.forEach(w=>markSeenWord(w.en))}});
+ if(teachUnit)steps.push({k:"teach",label:lvT("Primero escucha","Listen first"),icon:"ear",
+  t:lvT("Frases de ","Sentences from ")+teachUnit.es,
+  body:lvT("Léelas primero. Después practicas solo estas.","Read them first. Then you practice only these."),
+  html:`<div style="display:grid;gap:8px;margin-top:14px">${(teachUnit.ph||[]).slice(0,3).map(p=>`<div class="beformrow"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join("")}</div>`,
+  onEnter:()=>markSeenUnit(teachUnit)});
  for(let b=0;b<3;b++){
   const w=words[b],opts=missionPick(words.filter(x=>x!==w),3,rand).map(x=>x.es.split(",")[0]);
   const vopts=missionPick([w.es.split(",")[0],...opts],4,rand);
   steps.push({k:"mc",label:lvT("Vocabulario","Vocabulary"),icon:"vocab2",t:lvT("Misión · palabra","Mission · word")+" "+(b+1),
    q:lvT("¿Qué significa “","What does “")+w.en+"”"+lvT("?"," mean?"),opts:vopts,a:vopts.indexOf(w.es.split(",")[0]),
-   why:"<b>"+esc(w.en)+"</b> = "+esc(w.es)+(WORD_DESC[w.en.toLowerCase()]?"<br>"+esc(WORD_DESC[w.en.toLowerCase()][S.lang==="en"?0:1]):"")});
+   why:"<b>"+esc(w.en)+"</b> = "+esc(w.es)+(WORD_DESC[w.en.toLowerCase()]?"<br>"+esc(WORD_DESC[w.en.toLowerCase()][S.lang==="en"?0:1]):""),onAnswer:ok=>recordSeen("words",w.en.toLowerCase(),ok)});
   const sp=speakP[b%Math.max(1,speakP.length)]||["I can speak English.","Puedo hablar inglés."];
   steps.push({k:"speak",t:lvT("Misión · dilo en voz alta","Mission · say it out loud"),en:sp[0],es:sp[1],src:"tts:"+encodeURIComponent(sp[0])});
   const lp=listenP[b%Math.max(1,listenP.length)]||sp;
@@ -9313,6 +9410,7 @@ let bankTimer=null;
 function bankFinish(ok,xp,delay){
  const F=PR.f;if(F.answered)return;
  F.answered=true;F.ok=ok;answerSound(ok);track("skill","vocabulary",ok);
+ if(F.deck[F.n])recordSeen("words",F.deck[F.n].en.toLowerCase(),ok);
  if(ok)F.known++;
  if(xp){S.xp+=xp;renderChrome()}
  bankBody();
@@ -9364,7 +9462,11 @@ function bankPair(side,id){
  const t=setTimeout(()=>{if(PR.f===F&&F.n===turn&&!F.answered){F.matchWrong=null;if($("#bankbody"))bankBody()}},650);
  timers.push(t);
 }
-function bankNext(){clearTimeout(bankTimer);const F=PR.f;F.n++;bankResetTurn(F);bankBody()}
+function bankNext(){clearTimeout(bankTimer);const F=PR.f;
+ if(F.checkList&&F.checkList.length){const j=F.checkList.indexOf(F.n);
+  if(j>=0&&j<F.checkList.length-1)F.n=F.checkList[j+1];else F.n=F.checkTo||F.n+1}
+ else F.n++;
+ bankResetTurn(F);bankBody()}
 function bankSetMode(m){
  clearTimeout(bankTimer);const F=PR.f;
  if(m==="deck")m="learn";
@@ -9425,7 +9527,7 @@ function bankWordEntry(w){
 }
 function bankOpenWord(idx){
  clearTimeout(bankTimer);const F=PR.f,w=F.deck[idx];if(!w)return;
- F.word=w;F.wordFrom="learn";F.mode="word";bankBody();bankScrollTop();
+ F.word=w;F.wordFrom="learn";F.mode="word";markSeenWord(w.en);bankBody();bankScrollTop();
 }
 function bankOpenRelated(en){
  clearTimeout(bankTimer);const F=PR.f;
@@ -9486,7 +9588,7 @@ function bankLearnAll(){clearTimeout(bankTimer);const F=PR.f;
  if(!F.deck.length)bankDeck();
  let idx=0;
  if(F.word){const j=F.deck.findIndex(w=>bankNorm(w.en)===bankNorm(F.word.en));if(j>=0)idx=j}
- F.allIdx=idx;F.word=null;F.wordFrom="all";F.mode="all";bankBody();bankScrollTop()}
+ F.allIdx=idx;F.word=null;F.wordFrom="all";F.mode="all";if(F.deck[idx])markSeenWord(F.deck[idx].en);bankBody();bankScrollTop()}
 function bankLearnAllLv(lv){clearTimeout(bankTimer);const F=PR.f;
  F.lv=lv;F.cat="";F.q="";bankDeck();F.mode="all";F.allIdx=0;pFlash();bankScrollTop()}
 function bankAllNext(){clearTimeout(bankTimer);const F=PR.f;
@@ -9497,13 +9599,22 @@ function bankAllPrev(){clearTimeout(bankTimer);const F=PR.f;
    de sus palabras, con la carta «?» que se voltea al responder. */
 function bankCheckStart(){clearTimeout(bankTimer);const F=PR.f;
  if(!F.deck.length)bankDeck();
- const size=Math.min(21,F.deck.length);
- const start=F.deck.length>size?Math.floor(Math.random()*(F.deck.length-size+1)):0;
- F.word=null;F.checkFrom=start;F.checkTo=start+size;
- F.n=start;F.known=0;F.mode="deck";F.exList=[];
- for(let i=start;i<start+size;i++){const c=F.deck[i];
-  F.exList[i]={type:"pick",opts:shuffle([bankCleanEs(c.es),...bankSample(F.exPool&&F.exPool.length?F.exPool:F.deck,3,[c.en.toLowerCase()],[bankCleanEs(c.es).toLowerCase()]).map(w=>bankCleanEs(w.es))])};
- }
+ /* Comprobación solo de palabras ya vistas. Sin vistos, primero
+    se enseñan en Aprender todo; nada de quiz frío. */
+ const seenIdx=F.deck.map((w,i)=>isSeenWord(w.en)?i:-1).filter(i=>i>=0);
+ if(seenIdx.length<4){
+  F.mode="all";F.allIdx=0;F.word=null;
+  if(F.deck[0])markSeenWord(F.deck[0].en);
+  toast("<b>Primero míralas.</b> La comprobación solo pregunta palabras que ya viste.");
+  bankBody();bankScrollTop();return}
+ const size=Math.min(21,seenIdx.length);
+ const picked=shuffle(seenIdx).slice(0,size).sort((a,b)=>a-b);
+ F.word=null;F.checkFrom=picked[0];F.checkTo=picked[picked.length-1]+1;F.checkList=picked;
+ F.n=picked[0];F.known=0;F.mode="deck";F.exList=[];
+ picked.forEach(i=>{const c=F.deck[i];
+  const seenPool=F.deck.filter(w=>isSeenWord(w.en));
+  F.exList[i]={type:"pick",opts:shuffle([bankCleanEs(c.es),...bankSample(seenPool.length>=4?seenPool:F.deck,3,[c.en.toLowerCase()],[bankCleanEs(c.es).toLowerCase()]).map(w=>bankCleanEs(w.es))])};
+ });
  bankResetTurn(F);bankBody();bankScrollTop()}
 function bankBackToLearn(){clearTimeout(bankTimer);const F=PR.f;
  F.mode="learn";F.word=null;bankBody();bankScrollTop()}
@@ -9939,7 +10050,7 @@ function vLevel(){
  <section class="studio" style="min-height:420px;display:flex;flex-direction:column;justify-content:center">
   <span class="rec" style="align-self:flex-start"><i></i>CHECK YOUR LEVEL</span>
   <div class="bigq" style="margin-top:20px">${lvT("¿En qué nivel está tu inglés, de verdad?","What is your real English level?")}</div>
-  <p class="qtip">${lvT("44 preguntas que se ajustan a ti: si aciertas, sube; si fallas, baja. Unos 8 minutos.","44 questions that adapt to you: get it right and it goes up, miss and it goes down. About 8 minutes.")}</p>
+  <p class="qtip">${lvT("44 preguntas que se ajustan a ti: si aciertas, sube; si fallas, baja. Unos 8 minutos. Este examen es diagnóstico: mide tu nivel, por eso puede traer temas que aún no viste aquí. La práctica y la misión, en cambio, solo preguntan lo ya visto.","44 questions that adapt to you: get it right and it goes up, miss and it goes down. About 8 minutes. This test is diagnostic: it measures your level, so it may include topics you have not seen here yet. Practice and the daily mission only ask what you have already seen.")}</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:22px 0;position:relative">
    ${[lvT("Gramática","Grammar"),lvT("Vocabulario","Vocabulary"),lvT("Lectura","Reading"),"Listening"].map(s=>`<span class="pill" style="background:rgba(255,255,255,.13);color:#dbe5f7;padding:8px 14px">${s}</span>`).join("")}</div>
   <div class="st-btns"><button class="btn btn-red" data-act="startLevel">${ic("play",16)}${lvT("Empezar el examen","Start the test")}</button>
@@ -10439,7 +10550,7 @@ function pcPick(i){if(PC.picked!==null)return;PC.picked=i;if(i===PC_Q[PC.q][2])P
 function pcNext(){PC.q++;PC.picked=null;if(PC.q>=PC_Q.length&&PC.score>=5)addXP(10,"Computer skills");renderPc()}
 document.addEventListener("keydown",e=>{if(S.view==="pcskills"&&PC.mode==="find"&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="f"){e.preventDefault();if(PC.step===1)pcAction("find")}});
 
-const ACTS={toggleHomeAcc,courseBackTop,pcHome,pcStart,pcAction,pcFind,pcPick,pcNext,bankSetGram,bankSetCatA1,slMode,bridgeStart,bridgeSayDone,bridgePick,bridgeNext,bridgeSlow,bridgeDictCheck,bridgeToShadow,bridgeDone,bridgeMic,lsHome:lsHomeBtn,lsOpen,lsStep,lsPlay,lsPlayAll,lsGist,lsDictCheck,lsShadowDone,lsShadowMic,lsQ,lsQNext,lsNext,lsQuick,lsFilterLv,lsFilterTh,bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,lvListen,lvChoose,vLevelPlan,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
+const ACTS={openUnitSkip,toggleHomeAcc,courseBackTop,pcHome,pcStart,pcAction,pcFind,pcPick,pcNext,bankSetGram,bankSetCatA1,slMode,bridgeStart,bridgeSayDone,bridgePick,bridgeNext,bridgeSlow,bridgeDictCheck,bridgeToShadow,bridgeDone,bridgeMic,lsHome:lsHomeBtn,lsOpen,lsStep,lsPlay,lsPlayAll,lsGist,lsDictCheck,lsShadowDone,lsShadowMic,lsQ,lsQNext,lsNext,lsQuick,lsFilterLv,lsFilterTh,bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,lvListen,lvChoose,vLevelPlan,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
 function actArg(v,el,e){const t=v.slice(0,2),r=v.slice(2);
  if(t==="s:")return r;
  if(t==="n:")return Number(r);
