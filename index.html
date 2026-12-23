@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261222-blankfix">
+<meta name="pe-build" content="20261222-blankfix-transicion">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -45,7 +45,19 @@ body:not(.pe-ready) .shell{animation:pe-failsafe .4s ease 9s forwards}
 #pe-topbar.on{opacity:1}
 #app.pe-enter{animation:pe-enter .32s ease both}
 @keyframes pe-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#pe-loader .pe-bars i,#pe-loader .pe-track i,#pe-topbar i,#app.pe-enter{animation:none}}
+/* Transición entre subsecciones: distinta al loading inicial.
+   Pastilla suave con puntos viajando navy/rojo, no bloquea clicks
+   y se quita sola siempre (timeout en JS). */
+#pe-trans{position:fixed;inset:0;z-index:9997;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s}
+#pe-trans.on{opacity:1;visibility:visible}
+#pe-trans .pe-pill{display:flex;align-items:center;gap:12px;background:rgba(10,31,68,.92);color:#fff;padding:14px 22px;border-radius:99px;box-shadow:0 16px 40px rgba(10,31,68,.35);font-family:system-ui,sans-serif;font-size:14px;font-weight:700;transform:translateY(8px) scale(.97);transition:transform .22s ease}
+#pe-trans.on .pe-pill{transform:none}
+#pe-trans .pe-dots{display:flex;gap:6px}
+#pe-trans .pe-dots i{width:9px;height:9px;border-radius:50%;background:#fff;animation:pe-dot 0.72s ease-in-out infinite}
+#pe-trans .pe-dots i:nth-child(2){background:#ff3b57;animation-delay:.12s}
+#pe-trans .pe-dots i:nth-child(3){animation-delay:.24s}
+@keyframes pe-dot{0%,100%{transform:translateY(0);opacity:.55}40%{transform:translateY(-7px);opacity:1}}
+@media (prefers-reduced-motion:reduce){#pe-loader .pe-bars i,#pe-loader .pe-track i,#pe-topbar i,#app.pe-enter,#pe-trans .pe-dots i{animation:none}#pe-trans .pe-pill{transform:none;transition:none}}
 </style>
 <!-- Tipografía original de la web, guardada en la propia página: así
      "Learn English" se ve igual que al inicio también en el enlace
@@ -2103,6 +2115,7 @@ html,body{overflow-x:hidden}
  <div class="pe-msg" id="pe-msg">Cargando…</div>
 </div>
 <div id="pe-topbar" aria-hidden="true"><i></i></div>
+<div id="pe-trans" aria-hidden="true"><div class="pe-pill"><span class="pe-dots"><i></i><i></i><i></i></span><span id="pe-trans-msg">Cargando…</span></div></div>
 <script>
 (function(){
  var en=false;try{en=localStorage.getItem("pe-lang")==="en"}catch(e){}
@@ -2143,6 +2156,11 @@ html,body{overflow-x:hidden}
  document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-act]");if(!b||!NAV[b.dataset.act])return;
   bar.classList.add("on");setTimeout(barOff,500);
+  var tr=document.getElementById("pe-trans");
+  if(tr){var tm=document.getElementById("pe-trans-msg");
+   if(tm)tm.textContent=en?"Loading…":"Cargando…";
+   tr.classList.add("on");clearTimeout(tr._hideT);
+   tr._hideT=setTimeout(function(){tr.classList.remove("on")},550)}
   requestAnimationFrame(function(){var app=document.getElementById("app");if(!app)return;
    app.classList.remove("pe-enter");void app.offsetWidth;app.classList.add("pe-enter");
    setTimeout(function(){app.classList.remove("pe-enter")},360);});
