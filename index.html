@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261222-a1speaking-transicion">
+<meta name="pe-build" content="20261222-volverfix">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -243,7 +243,7 @@ html[data-theme="dark"] .lvl-track{background:rgba(255,255,255,.38);box-shadow:i
 .homeacc.open .accarr{transform:rotate(90deg)}
 .homeacc-panel{padding:0 18px 18px;animation:focus .3s cubic-bezier(.25,.8,.35,1) both}
 .homeacc-panel>*{margin-top:0!important}
-.backtop{position:fixed;top:18px;right:18px;z-index:70;display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--navy);border:1.5px solid var(--line);border-radius:99px;padding:10px 16px;font-weight:800;font-size:13.5px;box-shadow:0 12px 30px rgba(7,22,51,.22);min-height:42px}
+.backtop{position:fixed;top:18px;right:18px;z-index:90;pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--navy);border:1.5px solid var(--line);border-radius:99px;padding:10px 16px;font-weight:800;font-size:13.5px;box-shadow:0 12px 30px rgba(7,22,51,.22);min-height:42px}
 .backtop:hover{border-color:var(--red);color:var(--red2)}
 .backtop .ic{width:16px;height:16px}
 .view.hasback{padding-top:54px}
@@ -2177,7 +2177,7 @@ html,body{overflow-x:hidden}
   return _f.apply(this,arguments).then(function(r){if(--pending<=0){pending=0;barOff()}return r},
    function(e){if(--pending<=0){pending=0;barOff()}throw e});};}
  /* Cambios de sección: fundido suave + barra breve, sin salto brusco */
- var NAV={go:1,navGo:1,goLessonTopic:1,goBank:1,goBankDeck:1,goTranslator:1,openUnit:1,openUnitVideo:1,goConv:1,goPractice:1,goLearnCat:1,goSongPage:1,showSectionPage:1,bankOpenWord:1,setLang:1};
+ var NAV={go:1,navGo:1,goLessonTopic:1,goBank:1,goBankDeck:1,goTranslator:1,openUnit:1,openUnitVideo:1,goConv:1,goPractice:1,goLearnCat:1,goSongPage:1,showSectionPage:1,bankOpenWord:1,setLang:1,courseBackTop:1};
  document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-act]");if(!b||!NAV[b.dataset.act])return;
   bar.classList.add("on");setTimeout(barOff,500);
@@ -4274,7 +4274,7 @@ const PG={};
 function paginateSections(key,labels,assign,opts){
  const view=$("#app .view");if(!view)return;
  let page=0;const seen=new Set();
- [...view.children].forEach(el=>{if(el.classList.contains("sectabs"))return;const n=assign(el);if(n==="keep")return;if(typeof n==="number")page=n;
+ [...view.children].forEach(el=>{if(el.classList.contains("sectabs")||el.classList.contains("backtop"))return;const n=assign(el);if(n==="keep")return;if(typeof n==="number")page=n;
   el.dataset.page=page;if(!seen.has(page)){seen.add(page);el.classList.add("pagefirst")}});
  PG[key]={labels,cur:Math.max(0,Math.min(labels.length-1,(PG[key]||{}).cur||0))};
  if(!(opts&&opts.noPager)){const pager=document.createElement("div");pager.className="songpager";pager.id=key+"pager";
@@ -4287,7 +4287,7 @@ function showSectionPage(key,n,scroll=true){const st=PG[key];if(!st)return;
  document.querySelectorAll("#app .view>[data-page]").forEach(el=>{
   el.style.display=+el.dataset.page===st.cur?"":"none"});
  const pager=$("#"+key+"pager"),nav=$("#"+key+"nav");if(!nav)return;
- if(key==="course"){document.querySelectorAll(".rnode").forEach((el,j)=>el.classList.toggle("cur",j===st.cur-1));const bt=document.getElementById("coursebacktop");if(bt)bt.hidden=st.cur===0}
+ if(key==="course"){document.querySelectorAll(".rnode").forEach((el,j)=>el.classList.toggle("cur",j===st.cur-1));const bt=document.getElementById("coursebacktop");if(bt){bt.hidden=st.cur===0;bt.style.display=""}}
  if(pager)pager.innerHTML=`<div class="pdots" style="border:0;padding:0;margin:0">${st.labels.map((t,j)=>
   `<button class="${j===st.cur?"cur":""}" data-act="showSectionPage" data-a0="s:${key}" data-a1="n:${j}" aria-label="Página ${j+1}: ${t}"><b>${j+1}</b><span>${t}</span></button>`).join("")}</div>
   <div class="prog"><i style="width:${(st.cur+1)/st.labels.length*100}%"></i></div>`;
@@ -9935,7 +9935,7 @@ function lvChoose(choice){
 function vLevel(){
  LV=null;
  const rec=lvSaved();
- $("#app").innerHTML=`<div class="view">${secTabs("ajustes","level")}<div class="cols" style="margin-top:0">
+ $("#app").innerHTML=`<div class="view hasback"><button class="backtop" data-act="go" data-a0="s:home" aria-label="Volver a Inicio">${ic("back")}Volver</button>${secTabs("ajustes","level")}<div class="cols" style="margin-top:0">
  <section class="studio" style="min-height:420px;display:flex;flex-direction:column;justify-content:center">
   <span class="rec" style="align-self:flex-start"><i></i>CHECK YOUR LEVEL</span>
   <div class="bigq" style="margin-top:20px">${lvT("¿En qué nivel está tu inglés, de verdad?","What is your real English level?")}</div>
@@ -9967,7 +9967,8 @@ function renderLevelQ(){
  const parts=question.split("\n\n");
  const passage=parts.length>1?parts[0]:"";
  const qtext=parts.length>1?parts.slice(1).join("\n\n"):question;
- $("#app").innerHTML=`<div class="view" style="max-width:780px;margin:0 auto">
+ $("#app").innerHTML=`<div class="view hasback" style="max-width:780px;margin:0 auto">
+ <button class="backtop" data-act="go" data-a0="s:home" aria-label="Volver a Inicio">${ic("back")}Volver</button>
  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
   <span class="pill" style="background:var(--navy);color:#fff">${lvT("Pregunta","Question")} ${LV.n+1} ${lvT("de","of")} ${LV_TOTAL}</span>
   <div class="prog" style="flex:1"><i style="width:${LV.n/LV_TOTAL*100}%"></i></div>
@@ -10039,7 +10040,8 @@ function levelResult(keep){
  C1:[lvT("Inglés avanzado.","Advanced English."),lvT("Apunta alto: QA, trainer, team lead o cuentas exigentes.","Aim high: QA, trainer, team lead or demanding accounts.")],
  C2:[lvT("Maestría.","Mastery."),lvT("Tu trabajo ahora es matiz, registro y sonar natural bajo presión.","Your work now is nuance, register and sounding natural under pressure.")]}[lvl];
  const next=topics.filter(t=>t.lv===lvl||t.lv===LVORDER[Math.min(5,LVORDER.indexOf(lvl)+1)]).slice(0,3);
- $("#app").innerHTML=`<div class="view">
+ $("#app").innerHTML=`<div class="view hasback">
+ <button class="backtop" data-act="go" data-a0="s:home" aria-label="Volver a Inicio">${ic("back")}Volver</button>
  <div class="panel" style="padding:clamp(24px,4vw,40px)">
   <span class="eyebrow">${lvT("Tu resultado","Your result")} · ${rec.correct} ${lvT("de","of")} ${rec.total} ${lvT("correctas","correct")}</span>
   <div class="scorewrap"><div style="font-family:var(--disp);font-size:clamp(80px,14vw,130px);font-weight:800;line-height:.9;color:var(--navy)">${lvl}<span style="color:var(--red)">.</span></div>
@@ -10764,13 +10766,13 @@ document.addEventListener("focusout",e=>{
  const el=e.target.closest&&e.target.closest(".whov");
  if(el)whovHide();
 });
-const WHOV_NAV=new Set(["go","navGo","goLessonTopic","goBank","goBankDeck","goBankWord","goTranslator","trPick","openUnit","openUnitVideo","goConv","goPractice","goLearnCat","goSongPage","showSectionPage","bankOpenWord","bankOpenRelated","bankBackToList","bankLearnAll","bankLearnAllLv","bankAllNext","bankAllPrev","plNext","plBack","plGo"]);
+const WHOV_NAV=new Set(["go","navGo","goLessonTopic","goBank","goBankDeck","goBankWord","goTranslator","trPick","openUnit","openUnitVideo","goConv","goPractice","goLearnCat","goSongPage","showSectionPage","bankOpenWord","bankOpenRelated","bankBackToList","bankLearnAll","bankLearnAllLv","bankAllNext","bankAllPrev","plNext","plBack","plGo","courseBackTop"]);
 document.addEventListener("click",e=>{
  if(!matchMedia("(hover:none), (pointer:coarse)").matches)return;
  const el=e.target.closest&&e.target.closest(".whov");
  if(!el){whovHide(true);return}
  const btn=el.closest("button,a");
- if(btn&&(btn.tagName==="A"||WHOV_NAV.has(btn.dataset.act))){whovHide(true);return}
+ if(btn&&(btn.tagName==="A"||btn.dataset.actstr||WHOV_NAV.has(btn.dataset.act))){whovHide(true);return}
  if(btn){whovShow(el);return}
  e.preventDefault();e.stopPropagation();
  if(_whovAnchor===el&&_whovTip&&_whovTip.classList.contains("show"))whovHide(true);
