@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-onboarding-fix">
+<meta name="pe-build" content="20261223-auditoria1">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -2324,6 +2324,7 @@ html,body{overflow-x:hidden}
 @keyframes pe-laugh{0%,100%{transform:rotate(-3deg) translateY(0)}30%{transform:rotate(3deg) translateY(-4px)}55%{transform:rotate(-2deg) translateY(1px)}}
 .obopts button:active{transform:scale(.96);background:#e81c3a;color:#fff}
 </style>
+<style id="pe-fix12-20261223">#pe-trans{pointer-events:none!important}.upbtn{display:none!important}</style>
 </head>
 <body>
 <div id="pe-loader" role="status" aria-live="polite">
@@ -9543,7 +9544,7 @@ function lsQNext(){
  }
  pListen();
 }
-function lsNext(){
+function lsNext(){if(typeof stopIntro==="function")stopIntro();
  const idx=LS_LESSONS.findIndex(x=>x.id===PR.l.id);
  lsOpen(LS_LESSONS[(idx+1)%LS_LESSONS.length].id);
 }
@@ -11126,7 +11127,7 @@ function focusTrq(){const i=$("#trq");if(i){i.scrollIntoView({behavior:"smooth",
 function setPracticeTab(t){if(t==="flash"){go("vocab");return}if(t==="listening"){PR.slMode="listen";t="sl"}else if(t==="conv"){PR.slMode="conv";t="sl"}S.tab=t;if(S.view!=="practice")S.view="practice";vPractice()}
 function convReset(){PR.c=null;pConv()}
 function playListen(rate,btn){PR.ld.plays++;playA("https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/audio/listen-"+PR.ld.i+".mp3",rate,btn)}
-function grammarNext(){PR.g.n++;PR.g.picked=null;pGrammar()}
+function grammarNext(){if(typeof stopIntro==="function")stopIntro();PR.g.n++;PR.g.picked=null;pGrammar()}
 function flipCard(el){el.classList.toggle("flip")}
 function songQRetry(){SQ={i:SQ.i,n:0,ok:0,picked:null};renderSongQ()}
 function songQNext(){SQ.n++;SQ.picked=null;renderSongQ()}
