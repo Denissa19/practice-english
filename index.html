@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-flama-animada">
+<meta name="pe-build" content="20261223-onboarding">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -2274,6 +2274,13 @@ html,body{overflow-x:hidden}
 .streakbadge b{color:var(--navy)!important;font-size:22px}.streakbadge small{color:var(--mut)}
 @keyframes pe-flame{0%,100%{transform:scale(1) rotate(-2deg)}30%{transform:scale(1.08,1.14) rotate(2deg)}55%{transform:scale(.96,1.05) rotate(-3deg)}75%{transform:scale(1.05,1.1) rotate(1deg)}}
 @media(prefers-reduced-motion:reduce){.streakbadge svg{animation:none}}
+</style>
+<style id="pe-fix6-20261223">
+.onboard{background:linear-gradient(150deg,#0a1f44,#122c5c);color:#fff;border-radius:22px;padding:18px;margin-top:16px}
+.onboard h2{margin:6px 0 14px;font-size:24px}.onboard p{color:#c7d5ee;margin:4px 0 0}
+.onboard.done{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.obopts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.obopts button{min-height:52px;border-radius:16px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-weight:850;font-size:15px;cursor:pointer}.obopts button:hover{background:#fff;color:var(--navy)}
+@media(max-width:640px){.onboard{padding:15px}.onboard h2{font-size:21px}.obopts button{min-height:48px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -4646,6 +4653,25 @@ function toggleHomeAcc(id,btn){
  panel.hidden=!willOpen;btn.setAttribute("aria-expanded",String(willOpen));
  btn.closest(".homeacc").classList.toggle("open",willOpen)}
 function courseBackTop(){showSectionPage("course",0)}
+let OB={};try{OB=JSON.parse(localStorage.getItem("pe-onboarding")||"{}")}catch(e){}
+function obSave(){try{localStorage.setItem("pe-onboarding",JSON.stringify(OB))}catch(e){}}
+function onboardPick(k,v){OB[k]=v;OB.step=(OB.step||0)+1;obSave();vHome()}
+function onboardReset(){OB={};obSave();vHome()}
+function onboardingCard(){
+ const qs=[
+  ["goal","¿Por qué quieres aprender inglés?",[["trabajo","Para trabajar"],["entrevistas","Entrevistas"],["viajes","Viajar"],["examenes","Exámenes"]]],
+  ["level","¿Cuál es tu nivel?",[["test","No sé, hazme el test"],["A1","Principiante A1"],["A2","Básico A2"],["B1","Intermedio B1+"]]],
+  ["exp","¿Tienes experiencia?",[["no","Ninguna"],["algo","Algo, pero me trabo"],["call","Call center / trabajo"]]],
+  ["time","¿Cuánto tiempo al día?",[["10","10 min"],["15","15 min"],["30","30 min"]]]
+ ];
+ const step=OB.step||0;
+ if(step>=qs.length){
+  const rec=OB.level==="test"?"Empieza con el examen de nivel.":OB.goal==="entrevistas"?"Tu ruta: curso + simulación de entrevista.":"Tu ruta: misión diaria + curso a tu nivel.";
+  return `<section class="onboard done"><div><b>Tu experiencia ya está personalizada</b><p>${rec} Meta: ${esc(OB.goal||"")} · ${esc(OB.time||"10")} min/día.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-red sm" data-actstr="${OB.level==="test"?"go('level')":"go('mission')"}">${OB.level==="test"?"Hacer el test":"Empezar misión"}</button><button class="btn btn-ghost sm" data-actstr="onboardReset()">Cambiar respuestas</button></div></section>`;
+ }
+ const q=qs[step];
+ return `<section class="onboard"><span class="eyebrow" style="color:#ffb3c0">Personaliza tu experiencia · ${step+1}/4</span><h2>${q[1]}</h2><div class="obopts">${q[2].map(o=>`<button data-actstr="onboardPick('${q[0]}','${o[0]}')">${o[1]}</button>`).join("")}</div><div class="prog" style="margin-top:14px"><i style="width:${(step+1)/4*100}%"></i></div></section>`;
+}
 function dashboardCard(){
  return `<section class="dashcard"><div class="dashhead"><div><span class="eyebrow">Bienvenido</span><h2>Conoce tu dashboard</h2><p>Esto es lo que vas a usar cada día.</p></div><button class="btn btn-red sm" data-act="signInGoogle">Iniciar sesión</button></div>
  <div class="dashgrid">
@@ -4669,6 +4695,7 @@ function vHome(){
    <button class="btn btn-glass" data-act="go" data-a0="s:course">${ic("trend")}Ver el curso</button><button class="btn btn-glass" data-act="signInGoogle">Entrar con Google</button></div>
   </div></section>
  ${lvHomeBand()}
+ ${onboardingCard()}
  ${dashboardCard()}
  ${missionCard()}
  ${rec?`<div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("cpu")}</span>
