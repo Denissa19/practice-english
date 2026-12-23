@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-racha-compacto">
+<meta name="pe-build" content="20261223-dashboard-login">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -115,7 +115,7 @@ html[data-theme="dark"] .exitem{background:#12244a}
 .wao-opts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}.wao-opts .qopt{background:#fff;color:#0a1f44;border:2px solid transparent;border-radius:16px;padding:16px;font-size:17px;font-weight:850;text-align:left;cursor:pointer}.wao-opts .qopt.ok{background:#16a34a!important;border-color:#bbf7d0!important;color:#fff!important}.wao-opts .qopt.no{background:#dc2626!important;border-color:#fecaca!important;color:#fff!important}.wao-opts .qopt .L{background:#ffe4e9;color:#b31231}.wao-opts .qopt.ok .L,.wao-opts .qopt.no .L{background:#fff;color:#0a1f44}
 .prog i{background:linear-gradient(90deg,var(--navy),var(--red))!important}
 @media(max-width:640px){.wao{border-radius:20px}.wao-photo{height:240px}.wao-body{margin-top:-92px;padding:0 16px 18px}.wao-piece b{font-size:19px}.wao-opts{grid-template-columns:1fr}.wao-play{width:58px;height:58px}}
-.levelback{display:inline-flex;align-items:center;gap:6px;margin:0 auto 10px;background:#fff;color:var(--navy);border:0;border-radius:99px;padding:8px 14px;font-weight:850;font-size:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}.levelback:hover{color:var(--red2)}.pe-fillring{width:76px;height:76px;transform:rotate(-90deg);filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
+.levelback{display:inline-flex;align-items:center;gap:6px;margin:0 auto 10px;background:#fff;color:var(--navy);border:0;border-radius:99px;padding:8px 14px;font-weight:850;font-size:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}.levelback:hover{color:var(--red2)}.pe-fillring{width:76px;height:76px;transform:rotate(-90deg) scaleY(-1);filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
 .pe-fillring circle{fill:none;stroke-linecap:round}
 .pe-fillring .track{stroke:#fff;stroke-width:9;opacity:.95}
 .pe-fillring .fill{stroke:#ff2445;stroke-width:9;stroke-dasharray:201;stroke-dashoffset:201;animation:pe-fill 1.4s linear forwards}
@@ -2261,6 +2261,12 @@ html,body{overflow-x:hidden}
  .missioncard{gap:11px;padding:12px!important;border-radius:18px}.streakbadge{width:56px;height:56px;border-radius:17px}
  .topic,.catcard{min-width:0}.view{max-width:100%}
 }
+</style>
+<style id="pe-fix4-20261223">
+.dashcard{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px;margin-top:16px}
+.dashhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.dashhead h2{margin:2px 0;color:var(--navy)}.dashhead p{margin:0;color:var(--mut);font-size:13.5px}
+.dashgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.dashgrid div{background:#f3f6fc;border-radius:16px;padding:12px}.dashgrid b{color:var(--navy);display:block;font-size:14px}.dashgrid span{color:var(--mut);font-size:12.5px;line-height:1.4}
+@media(max-width:640px){.dashgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashcard{padding:14px}.dashhead .btn{flex:none}}
 </style>
 </head>
 <body>
@@ -4633,6 +4639,17 @@ function toggleHomeAcc(id,btn){
  panel.hidden=!willOpen;btn.setAttribute("aria-expanded",String(willOpen));
  btn.closest(".homeacc").classList.toggle("open",willOpen)}
 function courseBackTop(){showSectionPage("course",0)}
+function dashboardCard(){
+ return `<section class="dashcard"><div class="dashhead"><div><span class="eyebrow">Bienvenido</span><h2>Conoce tu dashboard</h2><p>Esto es lo que vas a usar cada día.</p></div><button class="btn btn-red sm" data-act="signInGoogle">Iniciar sesión</button></div>
+ <div class="dashgrid">
+  <div><b>1 · Misión diaria</b><span>Tu racha con llamita y 15 min mezclados.</span></div>
+  <div><b>2 · Curso A1 a C2</b><span>Lecciones paso a paso, primero ver y escuchar.</span></div>
+  <div><b>3 · Vocabulario</b><span>Foto, audio y repaso de cada palabra.</span></div>
+  <div><b>4 · Traductor</b><span>Busca, escucha y guarda palabras.</span></div>
+  <div><b>5 · Tu progreso</b><span>XP, nivel y racha en el menú lateral.</span></div>
+  <div><b>6 · Ajustes</b><span>Tema claro, idioma y tu cuenta.</span></div>
+ </div></section>`;
+}
 function vHome(){
  const di=new Date().getDate()%DAILY.length,day=DAILY[di];
  const rec=nextRecommendation();
@@ -4642,9 +4659,10 @@ function vHome(){
    <h1>Learn English, <em>step by step.</em></h1>
    <p>10 minutos al día. Gratis. Curso A1 a C2 · 80 lecciones.</p>
    <div class="hero-cta"><button class="btn btn-red" data-act="go" data-a0="s:level">${ic("target")}Hacer el examen de nivel</button>
-   <button class="btn btn-glass" data-act="go" data-a0="s:course">${ic("trend")}Ver el curso</button></div>
+   <button class="btn btn-glass" data-act="go" data-a0="s:course">${ic("trend")}Ver el curso</button><button class="btn btn-glass" data-act="signInGoogle">Entrar con Google</button></div>
   </div></section>
  ${lvHomeBand()}
+ ${dashboardCard()}
  ${missionCard()}
  ${rec?`<div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("cpu")}</span>
   <div style="flex:1;min-width:220px"><b>Tu coach dice: ${esc(rec.why)}</b><p>${esc(rec.detail)}</p></div>
