@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-curso-comenzar">
+<meta name="pe-build" content="20261223-curso-sin-intro">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -1152,7 +1152,7 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 .player{max-width:800px;margin:18px auto 0;scroll-margin-top:12px}
 .ptop{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .ptop .prog{flex:1;height:13px;background:#dde4f0}
-.ptop .prog i{background:linear-gradient(90deg,var(--green),#2ee6a8)}
+.ptop .prog i{background:linear-gradient(90deg,var(--navy),var(--red))}
 .pcount{font-size:12.5px;font-weight:800;color:var(--mut);white-space:nowrap}
 .pscore{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:800;color:var(--navy);white-space:nowrap}
 .pscore .ic{color:var(--green);width:15px;height:15px}
@@ -4468,7 +4468,7 @@ const LESSON_INTROS={
  "clothes-shopping":[["intro-clothes-shopping.mp3","Clothes Shopping"]]};
 let _introAudio=null,_introQueue=[],_introKey=null,_introToken=0;
 const introTx=(es,en)=>S.lang==="en"?en:es;
-function introHtml(key){
+function introHtml(key){return ""; /* Barra Intro eliminada a pedido de Deni */
  const list=key?LESSON_INTROS[key]:null;if(!list||!list.length)return "";
  return `<div class="introinvideo" id="introbar">
   <span class="vplay" style="width:38px;height:38px;border-style:solid;flex:none">${ic("vol",17)}</span>
@@ -4505,8 +4505,7 @@ function introNext(){
   if(ok&&window.EMBEDDED_ASSETS[item[0]])start(window.EMBEDDED_ASSETS[item[0]]);
   else introStatus(introTx("No cargó. Toca Reproducir intro.","It did not load. Tap Play intro."),true)});
  else introStatus(introTx("Toca Reproducir intro para escucharla.","Tap Play intro to listen."),true)}
-function autoIntro(key){if(!key||!LESSON_INTROS[key])return;
- setTimeout(()=>{if(document.getElementById("introbar")&&_introKey!==key)playIntro(key)},80)}
+function autoIntro(key){return} /* Sin reproducción automática de intro */
 /* Tocar Video en la lista abre la lección ya puesta en el video, y si
    el video existe empieza a sonar. Nadie tiene que bajar a buscarlo. */
 function openUnitVideo(uid){openUnit(uid);setTimeout(()=>{const el=document.getElementById("lesson-video");if(!el)return;
