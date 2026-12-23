@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261222-barrafix">
+<meta name="pe-build" content="20261222-temasmovil">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -2046,6 +2046,35 @@ html,body{overflow-x:hidden}
 .pcdoc{line-height:1.75;color:#26324d}.pcdoc mark{background:#ffe58a;padding:1px 4px;border-radius:5px}.pcmsg{font-weight:800;margin-top:12px;min-height:24px}
 .pcopts{display:grid;gap:10px;margin-top:14px}.pcopt{background:#fff;color:var(--navy);border:2px solid var(--line);border-radius:15px;padding:14px;text-align:left;font-weight:700}.pcopt.ok{border-color:var(--green);background:#e9fbf4}.pcopt.no{border-color:var(--red);background:#ffeef1}
 @media(max-width:640px){.pcsim{padding:14px;border-radius:20px}.pcbody{padding:16px}}
+/* Temas móvil compactos v3 (20261222-temasmovil): filas índice con
+   portada cuadrada pequeña y SIN enumeración. Solo móvil. */
+@media(max-width:640px){
+ .homeacc-panel{padding:0 10px 12px}
+ .unitlist{padding:4px;border-radius:18px;margin-top:8px}
+ .unitrow{flex-wrap:nowrap;gap:9px;padding:7px 8px;min-height:62px;border-radius:14px;overflow:hidden}
+ .unitrow+.unitrow{border-top:1px solid #eef1f6}
+ .unitrow .unum{display:none!important}
+ .unitrow .ucover{width:48px;height:48px;flex:none}
+ .unitrow .ucover .wart{width:48px;height:48px;aspect-ratio:1;border-radius:11px}
+ .unitrow .umain{flex:1;min-width:0;min-height:0;padding:2px 0;overflow:hidden}
+ .unitrow .umain b{font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .unitrow .umain b .pill{display:none!important}
+ .unitrow .umain span{font-size:12px;line-height:1.25;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .unitrow .ubadges{display:none!important}
+ .unitrow .uvid{order:0;margin:0;padding:4px 7px;min-height:28px;font-size:0;gap:4px;box-shadow:none}
+ .unitrow .uvid .uvplay{width:18px;height:18px}
+ .unitrow .uvid .uvdur{font-size:11px}
+ .unitrow .ucheck{order:0;margin:0;width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;font-size:0;display:grid;place-items:center;flex:none}
+ .unitrow .ucheck .ic{width:13px;height:13px}
+ .unitrow.done .ucheck{background:var(--green);border-color:var(--green);color:#fff}
+ .unitrow::after{content:"›";flex:none;color:var(--mut);font-size:20px;font-weight:700;line-height:1}
+ .unitrow.feat{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px}
+ .examrow .btn{margin:0;padding:8px 12px;min-height:36px;font-size:12.5px;white-space:nowrap}
+ .befeat{padding:18px}
+ .befeat .btn{min-height:42px;padding:10px 16px;font-size:14px}
+ html[data-theme="dark"] .unitrow+.unitrow{border-top-color:#1c315c}
+ html[data-theme="dark"] .unitrow.feat{background:#0e1d3d}
+}
 </style>
 </head>
 <body>
