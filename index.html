@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-menu-degradado">
+<meta name="pe-build" content="20261223-curso-comenzar">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -2195,6 +2195,9 @@ html,body{overflow-x:hidden}
  .examrow .btn{margin:0;padding:8px 12px;min-height:36px;font-size:12.5px;white-space:nowrap}
  html[data-theme="dark"] .unitrow+.unitrow{border-top-color:#1c315c}
 }
+/* Botón claro para empezar cada unidad, sin quitar Ver video ni quiz */
+.unitrow .ustart{flex:none;min-height:44px;padding:10px 16px;white-space:nowrap}
+@media(max-width:640px){.unitrow .ustart{order:6;flex:1 1 calc(100% - 57px);margin-left:57px;min-height:44px;justify-content:center}}
 </style>
 </head>
 <body>
@@ -4849,6 +4852,7 @@ function vCourse(focus){
      <button class="umain" data-act="openUnit" data-a0="s:${u.uid}">
       <b>${esc(u.title)}</b><span>${esc(u.es)} · ${u.t?CATS[u.t.cat].n:"Gramática y uso"}</span></button>
      ${videoChip(u)}
+     <button class="btn btn-navy sm ustart" data-act="openUnit" data-a0="s:${u.uid}" aria-label="Comenzar unidad ${esc(u.es)}">${ic("play",15)}Comenzar unidad</button>
      <span class="ubadges"><span class="ub">${ic("vol",13)}${u.ph.length} audios</span><span class="ub hide-sm">quiz</span></span>
      <span class="ucheck ustate" aria-label="${S.done.has(u.uid)?"Lección hecha, detectada por la web":"Lección pendiente: se marca sola al terminar los ejercicios"}">${S.done.has(u.uid)?ic("check",14)+"Hecha":"Pendiente"}</span>
     </div>`).join("")}
