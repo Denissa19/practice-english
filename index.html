@@ -72,6 +72,17 @@ body:not(.pe-ready) .shell{animation:pe-failsafe .4s ease 9s forwards}
 .a1bubble span{display:block;color:var(--mut);font-size:13.5px;margin-top:3px;line-height:1.45}
 .a1turn .play{flex:0 0 auto}
 @media(max-width:640px){.a1bubble{padding:10px 12px}.a1who{font-size:10px;padding:4px 7px}}
+
+/* Misión diaria */
+.missioncard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid #e3e5e9;border-radius:22px;padding:16px 18px;margin-top:16px;cursor:pointer}
+.missioncard .tic{flex:none}
+.missioncard b{display:block;color:var(--navy);font-size:17px}
+.missioncard span.d{display:block;color:#5c6a86;font-size:13.5px;line-height:1.5;margin-top:2px}
+.missionbar{display:flex;gap:6px;margin-top:9px;max-width:260px}
+.missionbar i{flex:1;height:8px;border-radius:99px;background:#e3e9f5;display:block}
+.missionbar i.on{background:var(--red)}
+.missionhead{max-width:800px;margin:0 auto 16px}
+@media(max-width:640px){.missioncard{padding:14px}.missioncard b{font-size:16px}}
 </style>
 <!-- Tipografía original de la web, guardada en la propia página: así
      "Learn English" se ve igual que al inicio también en el enlace
@@ -4070,7 +4081,7 @@ const hasHistory=()=>S.done.size>0||S.xp>0||!!S.level||!!S.speaking||srsCount()>
    luego las escuchas en contexto; Canciones vive ahí dentro) y Reading. Gramática,
    escribir rápido y chat siguen dentro de la página de práctica. */
 const NAVGRPS=[
- ["Aprender","book",[["course","Curso A1 a C2","trend"],["vocab","Vocabulario","vocab2"],["practice","Pronunciación","pron2","sl"],["learn","Reading","book"]]],
+ ["Aprender","book",[["mission","Misión diaria","zap"],["course","Curso A1 a C2","trend"],["vocab","Vocabulario","vocab2"],["practice","Pronunciación","pron2","sl"],["learn","Reading","book"]]],
  ["Call center","head",[["interview","Entrevista","mic"],["pcskills","Computer skills","keys"],["jobs","Empleo","head"]]],
  ["Ajustes","gear",[["settings","Mi perfil","user","perfil"],["level","Mi nivel","target"],["coach","Mi coach","cpu"],["settings","Configuración","gear","config"]]]];
 function navActive(v,arg){
@@ -4093,7 +4104,7 @@ function navActive(v,arg){
    abrir una cuarta cierra la que se abrió primero. */
 let NAVOPEN=null,SIDEOPEN=false;
 function navGrpOpen(i){const has=NAVGRPS[i][2].some(n=>navActive(n[0],n[3]))
-  ||(i===0&&["course","lesson","hard","learn","vocab","practice","songs"].includes(S.view));
+  ||(i===0&&["course","lesson","hard","learn","vocab","practice","songs","mission"].includes(S.view));
  return NAVOPEN===null?has:NAVOPEN.includes(i)}
 function toggleNavGrp(i){
  let open=NAVOPEN===null?NAVGRPS.map((_,idx)=>idx).filter(idx=>navGrpOpen(idx)):[...NAVOPEN];
@@ -4254,7 +4265,7 @@ function go(v,arg){timers.forEach(clearInterval);timers=[];try{speechSynthesis.c
   window.scrollTo({top:0,behavior:"instant"});
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(S.view!=="vocab")return;S.tab="flash";vPractice()}));
   return;
- }({home:vHome,course:()=>vCourse(arg),jobs:vJobs,coach:vCoach,interview:vInterview,pcskills:vPcSkills,learn:vLearn,hard:()=>vHard(arg),songs:()=>vSongs(arg),lesson:()=>vLesson(arg),review:vReview,agents:()=>vAgents(arg),talent:vTalent,terms:vTerms,practice:()=>{if(arg)S.tab=arg;vPractice()},translator:()=>vTranslator(arg),vocab:()=>{S.tab="flash";vPractice()},level:vLevel,settings:()=>vSettings(arg),studio:()=>vStudio(arg)}[v]||vHome)();
+ }({home:vHome,mission:vMission,course:()=>vCourse(arg),jobs:vJobs,coach:vCoach,interview:vInterview,pcskills:vPcSkills,learn:vLearn,hard:()=>vHard(arg),songs:()=>vSongs(arg),lesson:()=>vLesson(arg),review:vReview,agents:()=>vAgents(arg),talent:vTalent,terms:vTerms,practice:()=>{if(arg)S.tab=arg;vPractice()},translator:()=>vTranslator(arg),vocab:()=>{S.tab="flash";vPractice()},level:vLevel,settings:()=>vSettings(arg),studio:()=>vStudio(arg)}[v]||vHome)();
  window.scrollTo({top:0,behavior:"instant"})}
 function goPractice(t){if(t==="listening"){PR.slMode="listen";t="sl"}else if(t==="conv"){PR.slMode="conv";t="sl"}S.tab=t;go("practice")}
 /* Secciones por páginas: se avanza con Anterior/Siguiente o tocando
@@ -4459,6 +4470,7 @@ function vHome(){
    <button class="btn btn-glass" data-act="go" data-a0="s:course">${ic("trend")}Ver el curso</button></div>
   </div></section>
  ${lvHomeBand()}
+ ${missionCard()}
  ${rec?`<div class="coachband"><span class="sic" style="background:var(--navy);margin:0">${ic("cpu")}</span>
   <div style="flex:1;min-width:220px"><b>Tu coach dice: ${esc(rec.why)}</b><p>${esc(rec.detail)}</p></div>
   <button class="btn btn-red sm" data-actstr="${rec.action}">${esc(rec.cta)} ${ic("arr",15)}</button></div>`:""}
@@ -6297,6 +6309,90 @@ function vBe(u){
  startPlayer(beSteps(u),"El verbo to be");
  autoIntro(u.key);
 }
+
+/* ===== Misión diaria: mezcla, no bloques =====
+   Vocabulario, speaking y listening intercalados (V-S-L, V-S-L, V-S-L):
+   9 ejercicios cortos, unos 15 minutos, barra de 3 bloques. Usa tu
+   nivel y tus errores del plan si existen; si no, A1. Racha, fecha
+   y XP quedan guardados en este navegador. */
+const MISSION_STORE="pe-daily-mission";
+function missionState(){try{return JSON.parse(localStorage.getItem(MISSION_STORE)||"null")||{}}catch(e){return{}}}
+function missionSave(st){try{localStorage.setItem(MISSION_STORE,JSON.stringify(st))}catch(e){}}
+function missionToday(){return dayKey()}
+function missionDoneToday(){const st=missionState();return st.date===missionToday()?Math.min(3,st.blocks||0):0}
+function missionCard(){
+ const done=missionDoneToday(),st=missionState(),streak=st.streak||0;
+ return `<button class="missioncard trtool" data-act="go" data-a0="s:mission" aria-label="${lvT("Abrir misión diaria","Open daily mission")}">
+  <span class="tic" style="background:#e81c3a">${ic("zap")}</span>
+  <span style="flex:1;min-width:0"><b>${lvT("Misión diaria","Daily mission")}${done>=3?" ✓":""}</b>
+  <span class="d">${done>=3?lvT("Completa hoy. Mañana hay otra.","Done today. A new one tomorrow."):lvT("15 min mezclados: palabras, voz y oído.","15 mixed minutes: words, voice and listening.")} · ${done}/3${streak?" · 🔥 "+streak+(streak===1?lvT(" día"," day"):lvT(" días"," days")):""}</span>
+  <span class="missionbar" aria-hidden="true"><i class="${done>0?"on":""}"></i><i class="${done>1?"on":""}"></i><i class="${done>2?"on":""}"></i></span></span>
+  ${ic("arr",18)}</button>`;
+}
+function missionSeedRand(seed){let x=seed;return()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648}}
+function missionPick(pool,n,rand){const a=[...pool];for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+function vMission(){
+ S.view="mission";renderChrome();
+ const rec=(typeof lvSaved==="function")?lvSaved():null;
+ const level=(rec&&rec.level)||S.level||"A1";
+ const today=missionToday();
+ const seed=[...today+level].reduce((a,c)=>a+c.charCodeAt(0)*7,13);
+ const rand=missionSeedRand(seed);
+ const words=missionPick(bankPool(level).filter(w=>w.en.length>2),24,rand);
+ const weakKeys=rec&&rec.plan?rec.plan.map(g=>g.link&&g.link.startsWith("u:")?g.link.slice(2):null).filter(Boolean):[];
+ const units=UNITS.filter(u=>u.lvl.id===level);
+ const ordered=[...units.filter(u=>weakKeys.includes(u.key)),...missionPick(units.filter(u=>!weakKeys.includes(u.key)),units.length,rand)];
+ const phrases=[];ordered.forEach(u=>(u.ph||[]).forEach(p=>phrases.push(p)));
+ const speakP=missionPick(phrases,3,rand),listenP=missionPick(phrases.filter(p=>!speakP.includes(p)),3,rand);
+ const steps=[];
+ for(let b=0;b<3;b++){
+  const w=words[b],opts=missionPick(words.filter(x=>x!==w),3,rand).map(x=>x.es.split(",")[0]);
+  const vopts=missionPick([w.es.split(",")[0],...opts],4,rand);
+  steps.push({k:"mc",label:lvT("Vocabulario","Vocabulary"),icon:"vocab2",t:lvT("Misión · palabra","Mission · word")+" "+(b+1),
+   q:lvT("¿Qué significa “","What does “")+w.en+"”"+lvT("?"," mean?"),opts:vopts,a:vopts.indexOf(w.es.split(",")[0]),
+   why:"<b>"+esc(w.en)+"</b> = "+esc(w.es)+(WORD_DESC[w.en.toLowerCase()]?"<br>"+esc(WORD_DESC[w.en.toLowerCase()][S.lang==="en"?0:1]):"")});
+  const sp=speakP[b%Math.max(1,speakP.length)]||["I can speak English.","Puedo hablar inglés."];
+  steps.push({k:"speak",t:lvT("Misión · dilo en voz alta","Mission · say it out loud"),en:sp[0],es:sp[1],src:"tts:"+encodeURIComponent(sp[0])});
+  const lp=listenP[b%Math.max(1,listenP.length)]||sp;
+  const lopts=missionPick([lp[1],...missionPick(phrases.filter(p=>p!==lp),3,rand).map(p=>p[1])],4,rand);
+  steps.push({k:"mc",label:"Listening",icon:"ear",t:lvT("Misión · escucha","Mission · listen"),
+   q:lvT("Escucha. ¿Qué significa la frase?","Listen. What does the sentence mean?"),
+   audio:{src:"tts:"+encodeURIComponent(lp[0])},opts:lopts,a:lopts.indexOf(lp[1]),
+   why:"<b>"+esc(lp[0])+"</b> — "+esc(lp[1])});
+ }
+ steps.push({k:"final",t:lvT("Misión completa","Mission complete"),
+  sub:lvT("Palabras, voz y oído mezclados. Eso es entrenar inglés de verdad.","Words, voice and listening mixed. That is real English training."),
+  html:`<div style="text-align:center;margin-top:18px"><p style="font-family:var(--disp);font-size:20px;font-weight:800;color:var(--navy)">“You did it. See you tomorrow.”</p>
+   <p class="lhint">Lo lograste. Nos vemos mañana. — Aria y Chip</p>
+   <button class="btn btn-navy sm" data-act="playA" data-a0="s:tts:${encodeURIComponent("You did it. See you tomorrow.")}" data-a1="n:1" data-a2="t:">${ic("vol",15)}${lvT("Escuchar el cierre","Hear the closing")}</button></div>`,
+  actions:`<button class="btn btn-red" data-act="go" data-a0="s:home">${lvT("Volver a Inicio","Back to Home")} ${ic("arr",15)}</button>`,
+  onEnter:s=>{
+   const st=missionState(),t=missionToday();
+   if(st.date!==t){
+    const y=addDays(-1);
+    st.streak=(st.date===y?(st.streak||0)+1:1);
+    st.date=t;st.blocks=3;st.xp=(st.xp||0)+30;
+    S.xp+=30;missionSave(st);renderChrome();syncProgressSoon();
+    s.note="<b>"+lvT("Misión completa ✓ +30 XP.","Mission complete ✓ +30 XP.")+"</b> 🔥 "+st.streak+(st.streak===1?lvT(" día de racha."," day streak."):lvT(" días de racha."," day streak."));
+   }else{
+    st.blocks=3;missionSave(st);
+    s.note="<b>"+lvT("Misión de hoy ya estaba completa.","Today's mission was already complete.")+"</b> 🔥 "+(st.streak||1)+(st.streak===1?lvT(" día de racha."," day streak."):lvT(" días de racha."," day streak."));
+   }
+  }});
+ const done=missionDoneToday(),st=missionState();
+ $("#app").innerHTML=`<div class="view hasback">
+  <button class="backtop" data-act="go" data-a0="s:home" aria-label="${lvT("Volver a Inicio","Back to Home")}">${ic("back")}Volver</button>
+  <div class="missionhead">
+   <span class="eyebrow">${lvT("Misión diaria","Daily mission")} · ${level} · ${done}/3</span>
+   <h2 class="sec">${lvT("15 minutos mezclados","15 mixed minutes")}</h2>
+   <p class="hint">${lvT("Vocabulario, speaking y listening intercalados, sin orden fijo ni una sola temática. Tres bloques cortos.","Vocabulary, speaking and listening interleaved, no fixed order and no single topic. Three short blocks.")}${st.streak?" 🔥 "+st.streak+(st.streak===1?lvT(" día de racha."," day streak."):lvT(" días de racha."," day streak.")):""}</p>
+   <div class="missionbar" style="max-width:340px" role="progressbar" aria-label="${lvT("Avance de la misión","Mission progress")}" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="3"><i class="${done>0?"on":""}"></i><i class="${done>1?"on":""}"></i><i class="${done>2?"on":""}"></i></div>
+  </div>
+  <div class="player" id="player"></div></div>`;
+ startPlayer(steps,lvT("Misión diaria","Daily mission"));
+ window.scrollTo({top:0,behavior:"instant"});
+}
+
 /* ================= coach interno: aprende en tu navegador ================= */
 function track(kind,key,ok){const a=S.ai;a.events++;
  if(kind==="topic")a.topics[key]=(a.topics[key]||0)+1;
