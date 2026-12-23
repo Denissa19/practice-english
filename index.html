@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-movil-compacto2">
+<meta name="pe-build" content="20261223-audio-explicativo">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -5526,7 +5526,7 @@ function rTeach(s){
  ${s.ex?`<div class="lex"><div class="en">${esc(s.ex.en)}</div>
    ${s.ex.src?`<button class="btn btn-navy sm" style="margin-top:13px" data-act="playA" data-a0="s:${s.ex.src}" data-a1="n:1" data-a2="t:">${ic("vol",15)}Escucharla</button>`:""}
    ${s.ex.es?`<details class="trev"><summary>Ver la traducción</summary><p class="es">${esc(s.ex.es)}</p></details>`:""}</div>`:""}
- ${s.body?`<div class="guidebox"><b>Qué estás viendo</b><div class="lbody">${s.body}</div></div>`:""}
+ ${s.body?`<div class="guidebox"><b>Qué estás viendo</b><div class="lbody">${s.body}</div><button class="btn btn-navy sm" style="margin-top:10px" data-act="playA" data-a0="s:phrase:${encodeURIComponent(String(s.body).replace(/<[^>]+>/g," ").slice(0,220))}" data-a1="n:1" data-a2="t:">Escuchar explicación</button></div>`:""}
  ${s.more||""}`;
 }
 function rMC(s){
