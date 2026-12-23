@@ -1399,6 +1399,18 @@ footer{gap:8px 22px}
 @media(max-width:430px){.trtry{grid-template-columns:repeat(2,1fr)}}
 .trcard{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:clamp(20px,3.4vw,34px);margin-top:18px}
 .trhead{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.trpron{color:var(--mut);font-weight:700;margin-top:6px;letter-spacing:.04em}
+.trresults{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.trresult{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;text-align:left;box-shadow:var(--shadow)}
+.trresult .wart{border-radius:14px}
+.trresult .wrow{display:flex;align-items:center;gap:8px;margin-top:10px}
+.trresult .wrow b{font-size:17px;color:var(--navy)}
+.trresult .wes{color:var(--mut);font-weight:700;margin-top:6px}
+.trresult .trmore{margin-top:10px}
+html[data-theme="dark"] .trresult{background:#0e1d3d;border-color:var(--line)}
+html[data-theme="dark"] .trresult .wrow b{color:#fff}
+@media(max-width:900px){.trresults{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.trresults{grid-template-columns:1fr 1fr;gap:10px}.trresult{padding:10px}}
 .trhead .wart{width:min(300px,100%);border-radius:20px}
 .trmain{flex:1;min-width:min(280px,100%)}
 .trmain .en{font-family:var(--disp);font-size:clamp(36px,6vw,58px);font-weight:800;color:var(--navy);line-height:1.02;overflow-wrap:anywhere}
@@ -4571,7 +4583,7 @@ function wordDayBand(){const w=wordOfDay();return `
    <span class="wrow"><b>${esc(w.en)}</b><button class="wsay" data-w="${esc(w.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(w.en)}">${ic("vol")}</button></span>
    <button class="wtrans" data-act="wordTrans" data-a0="t:" aria-expanded="false">Mostrar traducción</button>
    <div class="wes" hidden>${esc(w.es)}</div></div>
-  <div class="wbtns"><button class="btn btn-ghost sm" data-act="goBankWord" data-a0="s:${esc(w.en)}">Verla en Vocabulario</button></div>
+  <div class="wbtns"><button class="btn btn-ghost sm" data-act="goTranslator" data-a0="s:${esc(w.en)}">Saber más</button><button class="btn btn-ghost sm" data-act="goBankWord" data-a0="s:${esc(w.en)}">Verla en Vocabulario</button></div>
  </section>`}
 function vocabHomeBand(){return `
  <section class="vocabband">
@@ -8629,6 +8641,24 @@ function trDescParts(e){
 }
 function trDesc(e){return trDescParts(e)[0]}
 function trDescHtml(e){const d=trDescParts(e);return `<div class="trdesc"><p class="desc-en">${esc(d[0])}</p><p class="desc-es">${esc(d[1])}</p></div>`}
+function trWordType(e){const k=e.en.toLowerCase();
+ if(e.kind==="phrasal")return "Phrasal verb";
+ if(e.kind)return "Frase";
+ try{const g=BANK_GRAM.find(x=>x.words.includes(k));if(g)return g.name.replace(/s$/,"")}catch(err){}
+ if(/ly$/.test(k))return "Adverbio";
+ if(/(tion|sion|ness|ment|ity|ance|ence)$/.test(k))return "Sustantivo";
+ if(/(ous|ful|less|able|ible|ive|al)$/.test(k))return "Adjetivo";
+ if(/(ize|ise|ify)$/.test(k))return "Verbo";
+ return "Palabra"}
+function trPron(e){return e.en.split(/\s+/).map(w=>sylSplit(w.replace(/[^a-z']/gi,"")).join(" · ").toLowerCase()).join("  ")}
+function trMeaningExamples(e){const exs=bankExamples(e);
+ return e.es.map((m,j)=>{const x=exs[j%Math.max(1,exs.length)]||{en:`I am learning “${e.en}”.`,es:`Estoy aprendiendo «${e.en}».`};
+  return {m,x}})}
+function trResultCard(e){return `<article class="trresult">${wordArt(e.en,e.es[0]||"")}
+ <div class="wrow"><b>${esc(capFirst(e.en))}</b><button class="wsay" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("vol")}</button></div>
+ <button class="wtrans" data-act="wordTrans" data-a0="t:" aria-expanded="false">Mostrar traducción</button>
+ <div class="wes" hidden>${esc(capFirst(e.es[0]||""))}</div>
+ <button class="btn btn-ghost sm trmore" data-w="${esc(e.en)}" data-act="trPick" data-a0="d:w">Saber más ${ic("arr",15)}</button></article>`}
 function trShow(e,all,q){
  const box=$("#trres");if(!box)return;
  if(!e){const close=trSearch(q.slice(0,Math.max(3,q.length-2)),8);
@@ -8647,11 +8677,11 @@ function trShow(e,all,q){
    <div class="trmain">
     ${q?"":`<span class="eyebrow" style="margin:0">Palabra del día</span>`}
     <div class="wordheadrow"><div class="en sylword" data-word="${esc(e.en)}" aria-label="${esc(e.en)}">${sylHtml(e.en)}</div><button class="wsay wordspk" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(e.en)}">${ic("vol")}</button></div><div class="wesmain">${esc(capFirst(e.es[0]||""))}</div>
-    ${/^[a-z]+$/i.test(e.en)&&e.en.length>2?`<div style="color:var(--mut);font-weight:700;margin-top:6px;letter-spacing:.14em">${esc(e.en.toLowerCase().split("").join(" · "))}</div>`:""}
-    <div class="trmeta">${e.lvs.map(lv=>`<span class="pill lv">Nivel ${lv}</span>`).join("")}${theme?`<span class="pill" style="background:#e7f8f1;color:#065f46">${esc(theme)}</span>`:""}</div>
+    <div class="trpron" aria-label="Pronunciación escrita">${esc(trPron(e))}</div>
+    <div class="trmeta"><span class="pill" style="background:#ffe7ec;color:#a30d27">${esc(trWordType(e))}</span>${e.lvs.map(lv=>`<span class="pill lv">Nivel ${lv}</span>`).join("")}${theme?`<span class="pill" style="background:#e7f8f1;color:#065f46">${esc(theme)}</span>`:""}</div>
     ${trDescHtml(e)}
     <div class="trmean"><span class="lab" style="font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)">Significados</span>
-     ${e.es.map((m,j)=>`<div><span class="n">${j+1}</span><b>${esc(capFirst(m))}</b></div>`).join("")}</div>
+     ${trMeaningExamples(e).map(({m,x},j)=>`<div><span class="n">${j+1}</span><span><b>${esc(capFirst(m))}</b><small style="display:block;color:var(--mut);margin-top:3px;line-height:1.45">${esc(x.en)}<br>${esc(x.es)}</small></span></div>`).join("")}</div>
     <div class="trbtns">
      <button class="btn btn-navy" data-w="${esc(e.en)}" data-act="speak" data-a0="d:w" data-a1="n:.45">${ic("vol",17)}Lento</button>
      <button class="btn btn-ghost" data-w="${esc(e.en)}" data-act="trRepeat" data-a0="t:">${ic("mic",17)}Repetir con micrófono</button>
@@ -8670,6 +8700,7 @@ function trShow(e,all,q){
   ${rel.length?`<div class="trex"><span class="lab">Palabras parecidas</span><div class="trrel">${rel.map(x=>
     `<button data-w="${esc(x.en)}" data-act="trPick" data-a0="d:w">${esc(capFirst(x.en))} <small>${esc(capFirst(x.es[0]||""))}</small></button>`).join("")}</div></div>`:""}
   ${knowBtnsHtml(e.en,e.lvs[0]||"")}
+  ${all&&all.length>1?`<div class="trex"><span class="lab">Resultados</span><div class="trresults">${all.slice(1,9).map(trResultCard).join("")}</div></div>`:""}
  </article>`;_armSheets(box)}
 function trRepeat(btn){const word=btn.dataset.w,feed=$("#trfeed");
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
