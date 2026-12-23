@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-traductor-navy">
+<meta name="pe-build" content="20261223-traductor-audio">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -1416,7 +1416,7 @@ footer{gap:8px 22px}
 .trtry button{display:flex;flex-direction:column;gap:8px;align-items:stretch;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:9px;text-align:center;color:var(--navy);font-weight:800;font-size:13.5px;transition:.22s cubic-bezier(.25,.8,.35,1)}
 .trtry button:hover{border-color:var(--navy)}
 .trtry .wart{width:100%;border-radius:10px}
-.trtry small{color:var(--mut);font-weight:700;font-size:11.5px;margin-top:-5px}
+.trtrycard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:9px;text-align:center;color:var(--navy);font-weight:800;font-size:13.5px}.trtrycard:hover{border-color:var(--navy)}.trtrycard .trmainbtn{display:flex;flex-direction:column;gap:8px;align-items:stretch;color:inherit;font:inherit}.trtrycard .trword{display:flex;align-items:center;justify-content:center;gap:6px}.trtrycard .wsay{width:28px;height:28px}.trtrycard .wsay .ic{width:15px;height:15px}
 @media(max-width:760px){.trtry{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:430px){.trtry{grid-template-columns:repeat(2,1fr)}}
 .trcard{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:clamp(20px,3.4vw,34px);margin-top:18px}
@@ -7526,7 +7526,7 @@ function trToggleSave(en,es,lv){let a=trSaved();const k=bankNorm(en);
 function trSavedHtml(){const a=trSaved();if(!a.length)return "";
  return `<section class="trlearn" style="margin-top:18px"><h2>Guardadas para practicar</h2>
   <p>${a.length} ${a.length===1?"palabra o frase guardada":"palabras o frases guardadas"} en este dispositivo.</p>
-  <div class="trtry" style="margin-top:14px">${a.map(x=>`<button data-w="${esc(x.en)}" data-act="trPick" data-a0="d:w">${wordArt(x.en,x.es)}<span>${esc(x.en)}</span></button>`).join("")}</div>
+  <div class="trtry" style="margin-top:14px">${a.map(x=>`<div class="trtrycard"><button class="trmainbtn" data-w="${esc(x.en)}" data-act="trPick" data-a0="d:w">${wordArt(x.en,x.es)}</button><span class="trword"><span>${esc(x.en)}</span><button class="wsay" data-w="${esc(x.en)}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${esc(x.en)}">${ic("vol")}</button></span></div>`).join("")}</div>
   <div class="row" style="margin-top:14px"><button class="btn btn-red sm" data-w="${esc(a[0].en)}" data-act="trPick" data-a0="d:w">Repasar guardadas</button></div></section>`}
 function trHi(text,q){const qn=bankNorm(q.trim());if(!qn)return esc(text);
  const i=bankNorm(text).indexOf(qn);if(i<0)return esc(text);
@@ -8798,7 +8798,7 @@ function vTranslator(arg){if(typeof arg==="string")TR.q=arg;
    <button type="button" class="trmic" id="trmic" data-act="trDictate" aria-label="Dictar la palabra">${ic("mic")}</button>
    <button class="trgo" type="submit" aria-label="Buscar">${ic("arr")}</button></form>
   <div id="trsugg"></div>
-  <div class="trtrylab">Prueba con</div><div class="trtry">${[["customer","cliente","customer"],["appointment","cita","appointment"],["schedule","horario","clock"],["grateful","agradecido","grateful"],["deadline","fecha límite","deadline"],["entrevista","interview","interview"]].map(x=>`<button data-act="trPick" data-a0="s:${x[0]}">${wordArt(x[2],x[1])}<span>${x[0]}</span></button>`).join("")}</div>
+  <div class="trtrylab">Prueba con</div><div class="trtry">${[["customer","cliente","customer"],["appointment","cita","appointment"],["schedule","horario","clock"],["grateful","agradecido","grateful"],["deadline","fecha límite","deadline"],["entrevista","interview","interview"]].map(x=>`<div class="trtrycard"><button class="trmainbtn" data-act="trPick" data-a0="s:${x[0]}">${wordArt(x[2],x[1])}</button><span class="trword"><span>${x[0]}</span><button class="wsay" data-w="${x[2]==="clock"?"schedule":x[2]}" data-act="speak" data-a0="d:w" aria-label="Escuchar ${x[0]}">${ic("vol")}</button></span></div>`).join("")}</div>
   ${TR.hist.length?`<div class="trchips"><span>Buscadas hace poco</span>${TR.hist.map(x=>`<button data-w="${esc(x)}" data-act="trPick" data-a0="d:w">${esc(x)}</button>`).join("")}</div>`:""}</div></section>
  <div id="trres"></div>
  <div id="trsaved">${trSavedHtml()}</div>
