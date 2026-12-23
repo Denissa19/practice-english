@@ -60,7 +60,7 @@ body:not(.pe-ready) .shell{animation:pe-failsafe .4s ease 9s forwards}
 .pe-spin{width:54px;height:54px;border-radius:50%;border:6px solid rgba(255,255,255,.22);border-top-color:#ff3b57;border-right-color:#fff;animation:pe-spin .9s linear infinite;flex:none}
 #pe-trans .pe-spin{width:30px;height:30px;border-width:4px}
 @keyframes pe-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){#pe-loader .pe-bars i,#pe-loader .pe-track i,#pe-topbar i,#app.pe-enter,#pe-trans .pe-dots i,.pe-spin{animation:none}#pe-trans .pe-pill{transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){#pe-loader .pe-bars i,#pe-loader .pe-track i,#pe-topbar i,#app.pe-enter,#pe-trans .pe-dots i,.pe-spin{animation:none}#pe-trans{transition:opacity .25s ease,visibility .25s}#pe-trans .pe-pill{transform:none;transition:none}}
 
 /* A1 conversación completa */
 .a1dialog{display:flex;flex-direction:column;gap:10px;margin-top:16px}
@@ -2196,7 +2196,7 @@ html,body{overflow-x:hidden}
  <div class="pe-spin" role="img" aria-label="Cargando"></div>
 </div>
 <div id="pe-topbar" aria-hidden="true"><i></i></div>
-<div id="pe-trans" role="status" aria-label="Cargando"><div class="pe-pill"><span class="pe-spin" aria-hidden="true"></span></div></div>
+<div id="pe-trans" role="status" aria-label="Cargando"><div class="pe-pill"><span class="pe-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
 <script>
 (function(){
  var en=false;try{en=localStorage.getItem("pe-lang")==="en"}catch(e){}
@@ -2236,7 +2236,7 @@ html,body{overflow-x:hidden}
  var NAV={go:1,navGo:1,goLessonTopic:1,goBank:1,goBankDeck:1,goTranslator:1,openUnit:1,openUnitSkip:1,openUnitVideo:1,goConv:1,goPractice:1,goLearnCat:1,goSongPage:1,showSectionPage:1,bankOpenWord:1,setLang:1,courseBackTop:1};
  document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-act]");if(!b||!NAV[b.dataset.act])return;
-  var _dur=(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?400:1250;
+  var _dur=(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?250:500;
   bar.classList.add("on");setTimeout(barOff,_dur);
   var tr=document.getElementById("pe-trans");
   if(tr){tr.setAttribute("aria-label",en?"Loading":"Cargando");
