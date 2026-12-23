@@ -178,12 +178,27 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 /* Iconos del menú lateral: contorno blanco, sin relleno */
 .side .navbtn .ic,.side .navgrphead .ic,.side .themebtn .ic{color:#fff;stroke:#fff;fill:none}
 .side .navbtn.on .ic{color:var(--navy);stroke:var(--navy);fill:none}
-.sidefoot{margin-top:auto;margin-bottom:16px;position:relative;z-index:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 13px}
-.sidefoot .t{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8fa3c9}
-.xprow{display:flex;align-items:baseline;gap:7px;margin-top:5px}.xprow b{font-family:var(--disp);font-size:21px;color:#fff}.xprow span{font-size:11px;color:#9db1d6;font-weight:600}
-.xpbar{height:7px;background:rgba(255,255,255,.14);border-radius:99px;margin-top:9px;overflow:hidden}
+/* Menú lateral set B aprobado 20261223-aprende: blanco, iconos navy, activo rosado suave */
+.side{background:#fff;color:var(--navy);border-right:1px solid var(--line);box-shadow:8px 0 28px rgba(10,31,68,.05)}
+.side::after{display:none}
+.side .logo{color:var(--navy)}
+.side .logo small{color:var(--mut)}
+.side .navlab{color:#8a97ad}
+.side .navbtn{color:var(--navy)}
+.side .navgrphead{color:var(--navy)}
+.side .navgrphead:hover,.side .navbtn:hover{background:#f1f5fb;color:var(--navy)}
+.side .navgrp.open .navgrphead,.side .navgrphead.has,.side .navgrphead.on{background:#ffe7ec;color:var(--navy);box-shadow:inset 4px 0 0 var(--red)}
+.side .navbtn.on{background:#ffe7ec;color:var(--navy);box-shadow:inset 4px 0 0 var(--red)}
+.side .navgrp .gsubin{border-left-color:#e3e9f5}
+.side .navgrphead .gchev{color:#8a97ad}
+.side .navbtn .ic,.side .navgrphead .ic,.side .themebtn .ic{color:var(--navy);stroke:var(--navy);fill:none}
+.side .navbtn.on .ic,.side .navgrphead.has .ic,.side .navgrphead.on .ic{color:var(--navy);stroke:var(--navy)}
+.sidefoot{margin-top:auto;margin-bottom:16px;position:relative;z-index:1;background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:10px 13px}
+.sidefoot .t{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.xprow{display:flex;align-items:baseline;gap:7px;margin-top:5px}.xprow b{font-family:var(--disp);font-size:21px;color:var(--navy)}.xprow span{font-size:11px;color:var(--mut);font-weight:600}
+.xpbar{height:7px;background:#e3e9f5;border-radius:99px;margin-top:9px;overflow:hidden}
 .xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--amber));border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.sidefoot p{font-size:11.5px;color:#8fa3c9;margin-top:8px;line-height:1.45}
+.sidefoot p{font-size:11.5px;color:var(--mut);margin-top:8px;line-height:1.45}
 main{padding:28px clamp(18px,3.4vw,44px) 70px;min-width:0}.wrap{max-width:1180px;margin:0 auto;min-width:0}.view{min-width:0}.view>*,#pr>*{min-width:0;max-width:100%}img,video{max-width:100%}
 /* Al cambiar de sección u opción, el contenido no se desliza:
    entra en su sitio con un fundido corto y un zoom apenas
@@ -259,6 +274,20 @@ html[data-theme="dark"] .homeacc>button{color:#fff}
 html[data-theme="dark"] .backtop{background:#0e1d3d;color:#fff;border-color:var(--line)}
 @media(max-width:900px){.levelgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.levelgrid{grid-template-columns:1fr}.levelcard{min-height:176px}.backtop{top:10px;right:10px;padding:9px 13px}}
+/* Aprende a tu modo v2 aprobado: tarjetas grid, iconos línea navy/rojo */
+.homeaccgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.homeaccgrid .homeacc{margin-top:0;border-radius:22px}
+.homeaccgrid .homeacc.open{grid-column:1/-1}
+.homeaccgrid .homeacc>button{align-items:flex-start;gap:14px;padding:20px;min-height:142px;position:relative}
+.homeaccgrid .homeacc>button b{font-size:19px;line-height:1.2}
+.homeaccgrid .homeacc>button .hsub{font-size:13.5px;line-height:1.45;margin-top:5px;max-width:260px}
+.homeacc-ic{flex:none;width:52px;height:52px;border-radius:15px;background:#edf2f9;color:var(--navy);display:grid;place-items:center}
+.homeacc-ic .ic{width:29px;height:29px;stroke-width:1.8}
+.homeaccgrid .accarr{position:absolute;right:18px;bottom:16px;width:auto;height:auto;border-radius:0;background:transparent;color:var(--red)}
+.homeaccgrid .accarr .ic{width:20px;height:20px;stroke-width:2.4}
+.homeaccgrid .homeacc.open .accarr{transform:rotate(90deg)}
+@media(max-width:900px){.homeaccgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.homeaccgrid{gap:12px}.homeaccgrid .homeacc>button{flex-direction:column;gap:11px;padding:16px;min-height:178px}.homeacc-ic{width:48px;height:48px;border-radius:14px}.homeacc-ic .ic{width:27px;height:27px}.homeaccgrid .homeacc>button b{font-size:17px}.homeaccgrid .homeacc>button .hsub{font-size:12.5px}.homeaccgrid .accarr{right:14px;bottom:13px}}
 .paths{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
 .path{border-radius:26px;padding:28px;position:relative;overflow:hidden;text-align:left;width:100%;transition:.22s cubic-bezier(.25,.8,.35,1)}
 .path:hover{border-color:var(--navy)}
@@ -622,7 +651,7 @@ body.sideclosing .side{display:flex;transform:translateX(-105%)}
 body.sideopen{overflow:hidden}
 .sideback{display:block;position:fixed;inset:0;background:rgba(7,22,51,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .32s cubic-bezier(.25,.8,.35,1)}
 body.sideopen .sideback{opacity:1;pointer-events:auto}
-.sideclose{display:grid;place-items:center;position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;z-index:2}
+.sideclose{display:grid;place-items:center;position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:12px;background:#f1f5fb;color:var(--navy);z-index:2}
 .menubtn{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:13px;background:var(--navy);color:#fff;box-shadow:var(--shadow)}
 main{padding:14px 14px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .mobtop{display:flex;align-items:center;gap:6px;padding:2px 2px 12px}
@@ -1007,9 +1036,9 @@ span.ucheck:hover{border-color:var(--line);color:var(--mut)}
 .langrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .langrow>span{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--navy)}
 .langrow>span .ic{color:var(--red)}
-.side .langbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);margin-top:10px}
-.side .langbtn button{color:#c7d3ec;min-height:32px;padding:5px 14px}
-.side .langbtn button.on{background:#fff;color:var(--navy)}
+.side .langbtn{background:#fff;border-color:var(--line);margin-top:10px}
+.side .langbtn button{color:var(--mut);min-height:32px;padding:5px 14px}
+.side .langbtn button.on{background:var(--navy);color:#fff}
 .mobtop .langbtn{margin-left:auto}.mobtop .langbtn button{min-height:34px;padding:5px 12px}
 select.light{width:100%;border:1.5px solid var(--line);border-radius:16px;font:inherit;font-size:15px;padding:15px 42px 15px 16px;background:#ffffff;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230a1f44' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;color:var(--ink)}
 select.light:focus{outline:none;border-color:var(--navy)}
@@ -1498,7 +1527,7 @@ html[data-theme="dark"] .vsearch input{color:var(--ink)}
 :root{color-scheme:light}
 html[data-theme="dark"]{color-scheme:dark;--ink:#f3f4f6;--mut:#a9bad8;--bg:#060e20;--line:#263a66;--teal:#c9d6f2;--shadow:0 10px 30px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35)}
 html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
-html[data-theme="dark"] .side{background:linear-gradient(180deg,#0a1c3f,#040b1c 70%)}
+html[data-theme="dark"] .side{background:linear-gradient(180deg,#0a1c3f,#040b1c 70%);color:#dbe5f7}html[data-theme="dark"] .side .logo,html[data-theme="dark"] .side .navbtn,html[data-theme="dark"] .side .navgrphead{color:#fff}html[data-theme="dark"] .side .navbtn .ic,html[data-theme="dark"] .side .navgrphead .ic{color:#fff;stroke:#fff}html[data-theme="dark"] .side .navbtn:hover,html[data-theme="dark"] .side .navgrphead:hover{background:rgba(255,255,255,.07);color:#fff}html[data-theme="dark"] .sidefoot{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}html[data-theme="dark"] .xprow b{color:#fff}
 html[data-theme="dark"] .path.b,html[data-theme="dark"] .skill,html[data-theme="dark"] .topic,html[data-theme="dark"] .panel,html[data-theme="dark"] .convband,html[data-theme="dark"] .bubble,html[data-theme="dark"] .scen,html[data-theme="dark"] .file,html[data-theme="dark"] .qopt,html[data-theme="dark"] .fb .m,html[data-theme="dark"] .vocabband,html[data-theme="dark"] .pickcard,html[data-theme="dark"] .bankpanel,html[data-theme="dark"] .empty,html[data-theme="dark"] .dayband,html[data-theme="dark"] .step,html[data-theme="dark"] .routestrip,html[data-theme="dark"] .rhythm>div,html[data-theme="dark"] .unitlist,html[data-theme="dark"] .freeband,html[data-theme="dark"] .coachband,html[data-theme="dark"] .hardcard,html[data-theme="dark"] .stepcard,html[data-theme="dark"] .metric,html[data-theme="dark"] .lawcard,html[data-theme="dark"] .paycard,html[data-theme="dark"] .songcard,html[data-theme="dark"] .songpager,html[data-theme="dark"] .lstep,html[data-theme="dark"] .pathcard,html[data-theme="dark"] .featcard,html[data-theme="dark"] .trcard,html[data-theme="dark"] .trtool,html[data-theme="dark"] .trsugg,html[data-theme="dark"] .videomini,html[data-theme="dark"] .agenttabs button,html[data-theme="dark"] .sectabs button,html[data-theme="dark"] .fbtn,html[data-theme="dark"] .btn-ghost,html[data-theme="dark"] .trsearch,html[data-theme="dark"] .trchips button,html[data-theme="dark"] .trtry button,html[data-theme="dark"] .wordbank button,html[data-theme="dark"] .pair,html[data-theme="dark"] .tile,html[data-theme="dark"] .beopt,html[data-theme="dark"] .partnav button,html[data-theme="dark"] .cflow>span,html[data-theme="dark"] .pdots,html[data-theme="dark"] .mobxp,html[data-theme="dark"] .wotd,html[data-theme="dark"] .wotd-home,html[data-theme="dark"] .search input{background:#0e1d3d;border-color:var(--line);color:var(--ink)}
 html[data-theme="dark"] .phrase,html[data-theme="dark"] .todaycard,html[data-theme="dark"] .guide,html[data-theme="dark"] .consent,html[data-theme="dark"] .bemap,html[data-theme="dark"] .becell,html[data-theme="dark"] .placed,html[data-theme="dark"] .trrel button,html[data-theme="dark"] .homeq input,html[data-theme="dark"] textarea.light,html[data-theme="dark"] input.light,html[data-theme="dark"] select.light,html[data-theme="dark"] .lwrite input,html[data-theme="dark"] .convprev div,html[data-theme="dark"] .model,html[data-theme="dark"] .kv div,html[data-theme="dark"] .cex,html[data-theme="dark"] .lex,html[data-theme="dark"] .teachbox,html[data-theme="dark"] .stepbox,html[data-theme="dark"] .sumlist>div,html[data-theme="dark"] .calcres>div,html[data-theme="dark"] .metric .mform,html[data-theme="dark"] .trmean div,html[data-theme="dark"] .trwordby div,html[data-theme="dark"] .trwordby button,html[data-theme="dark"] .lstats>div,html[data-theme="dark"] details.why,html[data-theme="dark"] .seg,html[data-theme="dark"] .lyr,html[data-theme="dark"] .hfrow,html[data-theme="dark"] .blank,html[data-theme="dark"] .vf.front{background:#12244a;border-color:var(--line);color:var(--ink)}
 html[data-theme="dark"] .lv,html[data-theme="dark"] .ub,html[data-theme="dark"] .rnum,html[data-theme="dark"] .lkind,html[data-theme="dark"] .stepcard .st .pill,html[data-theme="dark"] .lawcard .src,html[data-theme="dark"] .dayband .dnum,html[data-theme="dark"] .convopt .say,html[data-theme="dark"] .qopt .L,html[data-theme="dark"] .cflow>span b,html[data-theme="dark"] .pdots button b,html[data-theme="dark"] .bsay,html[data-theme="dark"] .uvid .uvplay,html[data-theme="dark"] .videomini .uvplay,html[data-theme="dark"] .unum{background:#1a3160;color:#dbe7ff;border-color:#35549c}
@@ -3581,6 +3610,15 @@ stop:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke
 body:'<circle cx="12" cy="4.6" r="2.4"/><path d="M12 8.2v5.3M5 10.8h14M12 13.5 8.6 21M12 13.5 15.4 21"/>',
 vocab2:'<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3"/><path d="m6.7 17.2 2.8-6.7 2.8 6.7M7.8 14.9h3.4" stroke-width="1.7"/>',
 grammar2:'<path d="M6 2h8l4 4v10"/><path d="M14 2v4h4M6 2v20h7"/><path d="M9 8h6M9 11.5h6M9 15h3"/><circle cx="17" cy="17" r="5"/><path d="m15 17 1.5 1.5 3-3.2" stroke-width="1.8"/>',
+learnbook:'<path d="M12 6c-2-1.6-4.7-2-8-1.4v13.8c3.3-.6 6-.2 8 1.4 2-1.6 4.7-2 8-1.4V4.6C16.7 4 14 4.4 12 6z"/><path d="M12 6v13.8"/><path d="M6.5 8.5c1.4-.2 2.7 0 4 .7M6.5 11.5c1.4-.2 2.7 0 4 .7M13.5 9.2c1.3-.7 2.6-.9 4-.7M13.5 12.2c1.3-.7 2.6-.9 4-.7" stroke="#e81c3a" stroke-width="1.5"/>',
+doccheck:'<path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 8h6M9 11.5h6"/><path d="m9 17 2 2 4-4.5" stroke="#e81c3a"/>',
+bookmarkstar:'<path d="M7 3h10v18l-5-3.6L7 21z"/><path d="m12 6.2 1 2 2.2.3-1.6 1.6.4 2.2-2-1-2 1 .4-2.2L8.8 8.5 11 8.2z" stroke="#e81c3a" stroke-width="1.4"/>',
+headsetline:'<path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 13h2v5H4zM18 13h2v5h-2z"/><path d="M20 18c0 2-2.2 3-5 3" stroke="#e81c3a"/><circle cx="13" cy="21" r="1" fill="#e81c3a" stroke="none"/>',
+convline:'<path d="M8 18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v5"/><path d="M8 18l-4 3v-3"/><path d="M13 21h6a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2z" stroke="#e81c3a"/><path d="M15.5 16.5h.01M18.5 16.5h.01" stroke="#e81c3a"/>',
+calline:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h.01M12 14h.01M17 14h.01M7 17.5h.01M12 17.5h.01" stroke="#e81c3a"/>',
+giftline:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8H8.5a2.5 2.5 0 1 1 2.6-3.4c.7.8.9 3.4.9 3.4zm0 0h3.5a2.5 2.5 0 1 0-2.6-3.4C12.2 5.4 12 8 12 8z" stroke="#e81c3a"/>',
+cap:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5" stroke="#e81c3a"/>',
+translate:'<path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 13l-4 4 4 4" stroke="#e81c3a"/>',
 pron2:'<path d="M6 3h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7l-5 4v-4H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M8 7.5v4M12 6.5v6M16 7.5v4" stroke-width="2.3"/>'};
 const ic=(n,s)=>`<svg class="ic" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:""} aria-hidden="true">${P[n]||""}</svg>`;
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -4019,7 +4057,7 @@ if("speechSynthesis" in window){speechSynthesis.getVoices();
    que es como se aprende un concepto nuevo. */
 const CONTACT="codedenissa19@gmail.com";
 const I18N={
-"Volver":"Back","Empezar":"Start","Tema":"Topic","TEMA":"TOPIC","de":"of","Más de":"Over","Gramática · Lo que más cuesta":"Grammar · The hard topics","9 temas en pasos cortos":"9 topics in short steps","Temas útiles con audio":"Useful topics with audio","Aprende inglés con canciones":"Learn English with songs","Practica hablando":"Practice speaking","Curso, audio y vocabulario sin pagar":"Course, audio and vocabulary, free","Un repaso corto para hoy":"A short review for today","Hacer el examen de nivel":"Take the level test","Ver el curso":"See the course","10 minutos al día. Gratis. Curso A1 a C2 · 80 lecciones.":"10 minutes a day. Free. A1 to C2 course · 80 lessons.","Tu coach dice:":"Your coach says:","Cada palabra con su imagen y su audio.":"Every word with its picture and audio.","Traductor: busca una palabra en inglés o en español…":"Translator: search a word in English or Spanish…","Video listo":"Video ready","Tres formas cubren casi toda la conversación.":"Three forms cover almost every conversation.","El español pone artículo en todas partes. El inglés, no.":"Spanish puts articles everywhere. English does not.","Para comparar planes, horarios y tus propios resultados.":"For comparing plans, schedules and your own results.","Palabritas pequeñas que cambian todo el mensaje.":"Small words that change the whole message.","La diferencia que más se nota en una entrevista.":"The difference that shows most in an interview.","No son doce tiempos para memorizar. Son cinco preguntas.":"Not twelve tenses to memorize. Five questions.","El error número uno del hispanohablante, hasta en nivel B2.":"The number one mistake for Spanish speakers, even at B2.","En español preguntas con la voz. En inglés hace falta un ayudante.":"In Spanish you ask with your voice. In English you need a helper.","Casi todo el mundo se complica con este, y es el que más vas a usar.":"Almost everyone struggles with this one, and it is the one you will use most.","Principiante":"Beginner","Elemental":"Elementary","Intermedio":"Intermediate","Intermedio alto":"Upper intermediate","Avanzado":"Advanced","unidades":"units","Temas y tópicos":"Topics","Abre solo lo que quieras ver":"Open only what you want to see","Palabra y frase del día":"Word and phrase of the day","Conversación":"Conversation","Todo gratis":"Everything free","Temas del nivel":"Level topics",
+"Volver":"Back","Empezar":"Start","Tema":"Topic","TEMA":"TOPIC","de":"of","Más de":"Over","Gramática · Lo que más cuesta":"Grammar · The hard topics","9 temas en pasos cortos":"9 topics in short steps","Temas útiles con audio":"Useful topics with audio","Aprende inglés con canciones":"Learn English with songs","Practica hablando":"Practice speaking","Curso, audio y vocabulario sin pagar":"Course, audio and vocabulary, free","Un repaso corto para hoy":"A short review for today","Hacer el examen de nivel":"Take the level test","Ver el curso":"See the course","10 minutos al día. Gratis. Curso A1 a C2 · 80 lecciones.":"10 minutes a day. Free. A1 to C2 course · 80 lessons.","Tu coach dice:":"Your coach says:","Cada palabra con su imagen y su audio.":"Every word with its picture and audio.","Traductor: busca una palabra en inglés o en español…":"Translator: search a word in English or Spanish…","Video listo":"Video ready","Tres formas cubren casi toda la conversación.":"Three forms cover almost every conversation.","El español pone artículo en todas partes. El inglés, no.":"Spanish puts articles everywhere. English does not.","Para comparar planes, horarios y tus propios resultados.":"For comparing plans, schedules and your own results.","Palabritas pequeñas que cambian todo el mensaje.":"Small words that change the whole message.","La diferencia que más se nota en una entrevista.":"The difference that shows most in an interview.","No son doce tiempos para memorizar. Son cinco preguntas.":"Not twelve tenses to memorize. Five questions.","El error número uno del hispanohablante, hasta en nivel B2.":"The number one mistake for Spanish speakers, even at B2.","En español preguntas con la voz. En inglés hace falta un ayudante.":"In Spanish you ask with your voice. In English you need a helper.","Casi todo el mundo se complica con este, y es el que más vas a usar.":"Almost everyone struggles with this one, and it is the one you will use most.","Principiante":"Beginner","Elemental":"Elementary","Intermedio":"Intermediate","Intermedio alto":"Upper intermediate","Avanzado":"Advanced","unidades":"units","Temas y tópicos":"Topics","Abre solo lo que quieras ver":"Open only what you want to see","Aprende a tu modo":"Learn your way","Gramática":"Grammar","Lo que más cuesta · 9 temas en pasos cortos":"The hard topics · 9 topics in short steps","Palabra y frase del día":"Word and phrase of the day","Conversación":"Conversation","Todo gratis":"Everything free","Temas del nivel":"Level topics",
 "Inicio":"Home","Aprender":"Learn","Mi progreso":"My progress","Sigue con esto":"Keep going with this","Tu siguiente paso, sin pensar":"Your next step, no thinking needed","Repaso de hoy":"Today's review","Repaso":"Review","Canciones":"Songs","Aprende inglés con canciones":"Learn English with songs","La traducción":"The translation","Ver qué significa":"See what it means","Antes de seguir":"Before you go on","Anterior":"Back","La letra":"The lyrics","Frases clave":"Key phrases","Vocabulario de la canción":"Song vocabulary","Completa la letra":"Complete the lyrics","Ahora cántala":"Now sing it","Inglés con canciones":"English with songs","Curso A1 a C2":"A1 to C2 course","Lo que más cuesta":"The hard topics","Entrevista":"Interview","Empleo":"Jobs","Para agentes":"For agents","Mi coach":"My coach","Practíca":"Practice","Mi nivel":"My level","Menú":"Menu","Temas sueltos":"All topics","Tarjetas":"Flashcards","Tu sesión":"Your session","XP ganados":"XP earned","Curso":"Course",
 "La idea":"The idea","Paso a paso":"Step by step","Cómo elegir":"How to choose","Ejemplos en una llamada":"Examples on a call","Errores frecuentes":"Common mistakes","Resumen":"Summary","Qué vas a aprender":"What you'll learn","Los conceptos":"The concepts","Las reglas":"The rules","Escucha y repite":"Listen and repeat","Vocabulario de la unidad":"Unit vocabulary","Vocabulario":"Vocabulary","Tu tarea de speaking":"Your speaking task","Quiz":"Quiz","Quiz de la unidad":"Unit quiz","Quiz terminado":"Quiz done","Video de la lección":"Lesson video","Ver video":"Watch video","Video en camino":"Video on the way","Video listo":"Video ready","En camino":"On the way","Ver el video · 1:08":"Watch the video · 1:08","Practica hablando":"Practice speaking","Este tema en el curso":"This topic in the course","El verbo to be":"The verb to be","Preguntas con do y does":"Questions with do and does","La -s del presente":"The present -s","Los tiempos verbales":"Verb tenses","Pasado simple y presente perfecto":"Past simple and present perfect","Preposiciones":"Prepositions","Comparativos y superlativos":"Comparatives and superlatives","A, an y the":"A, an and the","Las frases con if":"Sentences with if","Lección completa":"Full lesson","Ver los nueve":"See all nine","Volver a los nueve":"Back to the nine","Siguiente":"Next","Otra vez":"Try again","Ver resultado":"See result","Reintentar":"Retry","LENTO":"SLOW","Escuchar":"Listen","Escuchar todas seguidas":"Play them all","Escuchar el vocabulario":"Listen to the vocabulary","Audio propio":"Our own audio","Gramática":"Grammar","Conversación":"Conversation","Trabajo":"Work","Cultura y mundo":"Culture and world",
 "Empezar el curso A1 a C2":"Start the A1 to C2 course","Simular mi entrevista":"Simulate my interview","Los temas que más se usan en una llamada":"The topics you use most on a call","Todos los temas":"All topics","Del curso a la contratación":"From the course to getting hired","Aprende y practica":"Learn and practice","Te referimos, con tu permiso":"We refer you, with your permission","Ver empleo":"See jobs","Entrar al estudio":"Enter the studio","Ver la ruta completa":"See the full path","Ir al curso A1 a C2":"Go to the A1 to C2 course","Seguir el curso":"Continue the course","Marcar como hecha":"Mark as done","Hecha":"Done","Marcar":"Mark","Hacer la lección":"Do the lesson","Repasar la lección":"Review the lesson","Hacer el examen":"Take the exam","Repetir":"Repeat","Cómo estudiarlo":"How to study it","Puedes saltar":"You can skip ahead","Guarda tu avance":"Save your progress","Inicia sesión para guardar tu progreso":"Sign in to save your progress","Crea una cuenta para guardar tu progreso.":"Create an account to save your progress.","Por ahora solo cuentas de prueba invitadas.":"For now, invited test accounts only.","¿Sin cuenta? Usa tu código de respaldo":"No account? Use your backup code","Copiar mi código":"Copy my code","Restaurar":"Restore",
@@ -4094,9 +4132,9 @@ const hasHistory=()=>S.done.size>0||S.xp>0||!!S.level||!!S.speaking||srsCount()>
    luego las escuchas en contexto; Canciones vive ahí dentro) y Reading. Gramática,
    escribir rápido y chat siguen dentro de la página de práctica. */
 const NAVGRPS=[
- ["Aprender","book",[["mission","Misión diaria","zap"],["course","Curso A1 a C2","trend"],["vocab","Vocabulario","vocab2"],["practice","Pronunciación","pron2","sl"],["learn","Reading","book"]]],
+ ["Aprender","cap",[["mission","Misión diaria","zap"],["course","Curso A1 a C2","trend"],["vocab","Vocabulario","vocab2"],["practice","Pronunciación","pron2","sl"],["learn","Reading","book"]]],
  ["Call center","head",[["interview","Entrevista","mic"],["pcskills","Computer skills","keys"],["jobs","Empleo","head"]]],
- ["Ajustes","gear",[["settings","Mi perfil","user","perfil"],["level","Mi nivel","target"],["coach","Mi coach","cpu"],["settings","Configuración","gear","config"]]]];
+ ["Ajustes","sliders",[["settings","Mi perfil","user","perfil"],["level","Mi nivel","target"],["coach","Mi coach","cpu"],["settings","Configuración","gear","config"]]]];
 function navActive(v,arg){
  if(v==="settings")return S.view==="settings"&&(S.setTab||"perfil")===arg;
  if(v==="course")return ["course","lesson","hard"].includes(S.view);
@@ -4164,7 +4202,7 @@ function renderChrome(){
  
  <button class="navbtn ${S.view==="home"?"on":""}" style="margin-top:12px" data-act="navGo" data-a0="s:home">${ic("home")}Inicio</button>
  ${grp(0)}${grp(1)}
- <button class="navgrphead navsec ${S.view==="translator"?"on":""}" data-act="navGo" data-a0="s:translator">${ic("az")}Traductor<span class="gchev">${ic("arr",17)}</span></button>
+ <button class="navgrphead navsec ${S.view==="translator"?"on":""}" data-act="navGo" data-a0="s:translator">${ic("translate")}Traductor<span class="gchev">${ic("arr",17)}</span></button>
  ${grp(2)}
  <div class="sidefoot" style="margin-top:auto"><div class="t">Tu sesión</div><div class="xprow"><b>${S.xp}</b><span>XP ganados</span></div>
  <div class="xpbar"><i style="width:${Math.min(100,S.xp/3)}%"></i></div>${langBtn()}
@@ -4455,9 +4493,10 @@ function dayPhraseBand(){const di=new Date().getDate()%DAILY.length,day=DAILY[di
   <button class="btn btn-navy sm" data-act="playA" data-a0="s:https://okssqqowsjricmsfdkbh.supabase.co/storage/v1/object/public/practice-english/assets/audio/daily-${di}.mp3" data-a1="n:1" data-a2="t:">${ic("vol")}Escuchar</button></div>`}
 function homeAcc(id,title,sub,body,open=false){
  const lazy=!open&&HOME_ACC_BUILDERS[id];
+ const icons={vocab:"learnbook",hard:"doccheck",topics:"bookmarkstar",songs:"headsetline",conv:"convline",today:"calline",free:"giftline"};
  return `<section class="homeacc ${open?"open":""}">
  <button data-act="toggleHomeAcc" data-a0="s:${id}" data-a1="t:" aria-expanded="${open}" aria-controls="homeacc-${id}">
-  <span><b>${title}</b><span>${sub}</span></span><span class="accarr">${ic("arr",16)}</span></button>
+  <span class="homeacc-ic">${ic(icons[id]||"book",29)}</span><span><b>${title}</b><span class="hsub">${sub}</span></span><span class="accarr">${ic("arr",20)}</span></button>
  <div class="homeacc-panel" id="homeacc-${id}" role="region" aria-label="${title}" ${open?"":"hidden"}>${lazy?"":body}</div></section>`}
 function toggleHomeAcc(id,btn){
  const panel=document.getElementById("homeacc-"+id);if(!panel||!btn)return;
@@ -4489,14 +4528,16 @@ function vHome(){
   <button class="btn btn-red sm" data-actstr="${rec.action}">${esc(rec.cta)} ${ic("arr",15)}</button></div>`:""}
  ${levelCards()}
  <div class="sechead" style="margin:34px 0 6px"><div><span class="eyebrow">Temas y tópicos</span>
- <h2 class="sec">Abre solo lo que quieras ver</h2></div></div>
+ <h2 class="sec">Aprende a tu modo</h2></div></div>
+ <div class="homeaccgrid">
  ${homeAcc("vocab","Vocabulario","Más de 10.000 palabras, de A1 a C2","")}
- ${homeAcc("hard","Gramática · Lo que más cuesta","9 temas en pasos cortos","")}
+ ${homeAcc("hard","Gramática","Lo que más cuesta · 9 temas en pasos cortos","")}
  ${homeAcc("topics","Temas que se usan mucho","Temas útiles con audio","")}
  ${homeAcc("songs","Canciones","Aprende inglés con canciones","")}
  ${homeAcc("conv","Conversación","Practica hablando","")}
  ${homeAcc("today","Palabra y frase del día","Un repaso corto para hoy","")}
  ${homeAcc("free","Todo gratis","Curso, audio y vocabulario sin pagar","")}
+ </div>
  </div>`;
 }
 
