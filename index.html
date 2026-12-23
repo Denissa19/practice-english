@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-barra-camino">
+<meta name="pe-build" content="20261223-popup-tutorial">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -2306,6 +2306,13 @@ html,body{overflow-x:hidden}
  .bottomnav button{border:0;background:transparent;color:#dbe5f7;font-weight:850;font-size:12px;padding:10px 2px;border-radius:14px}.bottomnav button:active{background:rgba(255,255,255,.14);color:#fff}
  body{padding-bottom:76px}.upbtn{display:none!important}
 }
+</style>
+<style id="pe-fix9-20261223">
+.modalback{position:fixed;inset:0;z-index:9995;background:rgba(6,14,32,.62);display:grid;place-items:center;padding:16px}
+.modalcard{width:min(560px,100%);margin:0!important;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.tourbox{position:fixed;left:14px;right:14px;bottom:92px;z-index:9996;background:#fff;border-radius:20px;padding:16px;box-shadow:0 20px 55px rgba(10,31,68,.35);max-width:520px;margin:auto}
+.tourbox h3{margin:4px 0;color:var(--navy)}.tourbox p{color:var(--mut);margin:0 0 12px}
+.tourhi{outline:4px solid var(--red)!important;outline-offset:4px;border-radius:20px}
 </style>
 </head>
 <body>
@@ -4702,10 +4709,29 @@ function onboardingCard(){
   return `<section class="onboard done"><div><b>Tu experiencia ya está personalizada</b><p>${rec} Meta: ${esc(OB.goal||"")} · ${esc(OB.time||"10")} min/día.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-red sm" data-actstr="${OB.level==="test"?"go('level')":"go('mission')"}">${OB.level==="test"?"Hacer el test":"Empezar misión"}</button><button class="btn btn-ghost sm" data-actstr="onboardReset()">Cambiar respuestas</button></div></section>`;
  }
  const q=qs[step];
- return `<section class="onboard"><span class="eyebrow" style="color:#ffb3c0">Personaliza tu experiencia · ${step+1}/4</span><h2>${q[1]}</h2><div class="obopts">${q[2].map(o=>`<button data-actstr="onboardPick('${q[0]}','${o[0]}')">${o[1]}</button>`).join("")}</div><div class="prog" style="margin-top:14px"><i style="width:${(step+1)/4*100}%"></i></div></section>`;
+ return `<div class="modalback"><section class="onboard modalcard"><span class="eyebrow" style="color:#ffb3c0">Personaliza tu experiencia · ${step+1}/4</span><h2>${q[1]}</h2><div class="obopts">${q[2].map(o=>`<button data-actstr="onboardPick('${q[0]}','${o[0]}')">${o[1]}</button>`).join("")}</div><div class="prog" style="margin-top:14px"><i style="width:${(step+1)/4*100}%"></i></div></section></div>`;
+}
+let TOUR=0;
+function startTour(){TOUR=0;showTour()}
+function tourNext(){TOUR++;showTour()}
+function tourEnd(){const el=document.getElementById("tourbox");if(el)el.remove();document.querySelectorAll(".tourhi").forEach(x=>x.classList.remove("tourhi"))}
+function showTour(){
+ const steps=[
+  ["Menú lateral","Aquí están Inicio, Aprender, Call center, Traductor y Ajustes.",".side"],
+  ["Misión diaria","Tu racha con llamita y 15 minutos mezclados cada día.",".missioncard"],
+  ["Tu camino","A1 a C2 por nodos. Un nivel a la vez.",".pathcard"],
+  ["Aprende a tu modo","Vocabulario, gramática, temas, canciones y conversación.",".homeaccgrid"],
+  ["Barra inferior","En móvil: Inicio, Curso, Misión, Traductor y Entrar.",".bottomnav"]
+ ];
+ tourEnd();
+ if(TOUR>=steps.length)return;
+ const st=steps[TOUR],t=document.querySelector(st[2]);if(t){t.classList.add("tourhi");t.scrollIntoView({behavior:"smooth",block:"center"})}
+ const d=document.createElement("div");d.id="tourbox";d.className="tourbox";
+ d.innerHTML=`<span class="eyebrow">Conoce tu dashboard · ${TOUR+1}/${steps.length}</span><h3>${st[0]}</h3><p>${st[1]}</p><div style="display:flex;gap:8px"><button class="btn btn-red sm" data-actstr="tourNext()">${TOUR===steps.length-1?"Terminar":"Siguiente"}</button><button class="btn btn-ghost sm" data-actstr="tourEnd()">Saltar</button></div>`;
+ document.body.appendChild(d);
 }
 function dashboardCard(){
- return `<section class="dashcard"><div class="dashhead"><div><span class="eyebrow">Bienvenido</span><h2>Conoce tu dashboard</h2><p>Esto es lo que vas a usar cada día.</p></div><button class="btn btn-red sm" data-act="signInGoogle">Iniciar sesión</button></div>
+ return `<section class="dashcard"><div class="dashhead"><div><span class="eyebrow">Bienvenido</span><h2>Conoce tu dashboard</h2><p>Esto es lo que vas a usar cada día.</p></div><button class="btn btn-red sm" data-act="signInGoogle">Iniciar sesión</button><button class="btn btn-ghost sm" data-actstr="startTour()">Ver tutorial</button></div>
  <div class="dashgrid">
   <div><b>1 · Misión diaria</b><span>Tu racha con llamita y 15 min mezclados.</span></div>
   <div><b>2 · Curso A1 a C2</b><span>Lecciones paso a paso, primero ver y escuchar.</span></div>
