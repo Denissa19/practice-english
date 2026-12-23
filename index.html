@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261222-temasmovil">
+<meta name="pe-build" content="20261222-sidebarfix">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -78,6 +78,15 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
    de un contenedor flex con scroll se pierde en algunos navegadores. */
 .side{position:sticky;top:0;height:100vh;height:100dvh;background:linear-gradient(180deg,#0c2450,#071633 70%);color:#dbe5f7;padding:20px 16px 0;display:flex;flex-direction:column;gap:3px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .side>*{flex:none}
+/* Sidebar escritorio fijo (20261222-sidebarfix): con sticky dentro
+   del grid, al bajar la página el menú colapsaba y solo se veía la
+   caja de sesión arriba con vacío blanco debajo. Fijo a la izquierda
+   ocupa siempre todo el alto; la columna del grid (250px) le guarda
+   el sitio al contenido. En móvil manda el drawer de abajo. */
+@media(min-width:841px){
+.side{position:fixed;left:0;top:0;bottom:0;width:250px;height:100dvh;max-height:100dvh;z-index:60}
+.side .logo{position:relative;z-index:1}
+}
 .side::after{content:"";position:absolute;right:-90px;bottom:-90px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(232,28,58,.35),transparent 65%);pointer-events:none}
 .logo{font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.02em;color:#fff;padding:2px 10px 4px;line-height:1;text-align:left;border-radius:10px}
 .logo b{color:#e81c3a}.logo small{display:block;font-family:var(--body);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8fa3c9;margin-top:7px}
@@ -4076,7 +4085,7 @@ function renderChrome(){
   <button class="navgrphead ${has?"has":""}" aria-expanded="${open}" data-act="toggleNavGrp" data-a0="n:${i}">${ic(g[1])}${g[0]}${has&&!open?'<span class="gdot"></span>':""}<span class="gchev">${ic("chev",17)}</span></button>
   <div class="gsubwrap ${open?"open":""}"><div class="gsubin">${g[2].map(n=>`<button class="navbtn ${navActive(n[0],n[3])?"on":""}" data-act="navGo" data-a0="s:${n[0]}" ${n[3]?`data-a1="s:${n[3]}"`:""}>${ic(n[2])}${n[1]}</button>`).join("")}</div></div>
  </div>`};
- const sideEl=$("#side"),sideTop=sideEl?sideEl.scrollTop:0;
+ const sideEl=$("#side");
  sideEl.innerHTML=`<button class="sideclose" data-act="closeSide" aria-label="Cerrar menú">${ic("x",20)}</button><button class="logo" data-act="navGo" data-a0="s:home" aria-label="Practice English, volver a Inicio" title="Volver a Inicio">Practice<b>English</b></button>
  
  <button class="navbtn ${S.view==="home"?"on":""}" style="margin-top:12px" data-act="navGo" data-a0="s:home">${ic("home")}Inicio</button>
@@ -4086,7 +4095,7 @@ function renderChrome(){
  <div class="sidefoot" style="margin-top:auto"><div class="t">Tu sesión</div><div class="xprow"><b>${S.xp}</b><span>XP ganados</span></div>
  <div class="xpbar"><i style="width:${Math.min(100,S.xp/3)}%"></i></div>${langBtn()}
 </div>`;
- if(sideEl){sideEl.scrollTop=sideTop;sideEl.scrollLeft=0}
+ if(sideEl){sideEl.scrollTop=0;sideEl.scrollLeft=0}
  $("#mobtop").innerHTML=`<button class="menubtn" data-act="toggleSide" aria-label="Abrir menú" aria-expanded="${SIDEOPEN}" aria-controls="side">${ic("menu",22)}</button><button class="logo" data-act="navGo" data-a0="s:home" aria-label="Practice English, volver a Inicio" title="Volver a Inicio">Practice<b>English</b></button><div class="mobxp">${ic("star")}${S.xp} XP${S.level?" · "+S.level:""}</div>`;
 }
 /* Banda de siguientes pasos: llena las páginas cortas con lo que
