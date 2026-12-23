@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261223-wao-volver">
+<meta name="pe-build" content="20261223-loader-circulo">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -115,7 +115,13 @@ html[data-theme="dark"] .exitem{background:#12244a}
 .wao-opts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}.wao-opts .qopt{background:#fff;color:#0a1f44;border:2px solid transparent;border-radius:16px;padding:16px;font-size:17px;font-weight:850;text-align:left;cursor:pointer}.wao-opts .qopt.ok{background:#16a34a!important;border-color:#bbf7d0!important;color:#fff!important}.wao-opts .qopt.no{background:#dc2626!important;border-color:#fecaca!important;color:#fff!important}.wao-opts .qopt .L{background:#ffe4e9;color:#b31231}.wao-opts .qopt.ok .L,.wao-opts .qopt.no .L{background:#fff;color:#0a1f44}
 .prog i{background:linear-gradient(90deg,var(--navy),var(--red))!important}
 @media(max-width:640px){.wao{border-radius:20px}.wao-photo{height:240px}.wao-body{margin-top:-92px;padding:0 16px 18px}.wao-piece b{font-size:19px}.wao-opts{grid-template-columns:1fr}.wao-play{width:58px;height:58px}}
-.levelback{display:inline-flex;align-items:center;gap:6px;margin:0 auto 10px;background:#fff;color:var(--navy);border:0;border-radius:99px;padding:8px 14px;font-weight:850;font-size:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}.levelback:hover{color:var(--red2)}</style>
+.levelback{display:inline-flex;align-items:center;gap:6px;margin:0 auto 10px;background:#fff;color:var(--navy);border:0;border-radius:99px;padding:8px 14px;font-weight:850;font-size:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}.levelback:hover{color:var(--red2)}.pe-fillring{width:76px;height:76px;transform:rotate(-90deg);filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
+.pe-fillring circle{fill:none;stroke-linecap:round}
+.pe-fillring .track{stroke:#fff;stroke-width:9;opacity:.95}
+.pe-fillring .fill{stroke:#ff2445;stroke-width:9;stroke-dasharray:201;stroke-dashoffset:201;animation:pe-fill 1.25s ease-in-out infinite}
+@keyframes pe-fill{0%{stroke-dashoffset:201}55%{stroke-dashoffset:38}100%{stroke-dashoffset:201}}
+@media (prefers-reduced-motion:reduce){.pe-fillring .fill{animation:none;stroke-dashoffset:70}}
+</style>
 <!-- Tipografía original de la web, guardada en la propia página: así
      "Learn English" se ve igual que al inicio también en el enlace
      compartido, sin depender de que cargue Google Fonts. -->
@@ -2215,7 +2221,7 @@ html,body{overflow-x:hidden}
 <body>
 <div id="pe-loader" role="status" aria-live="polite">
  <div class="pe-logo"><b>Practice</b><span>English</span><i>.com</i></div>
- <div class="pe-spin" role="img" aria-label="Cargando"></div>
+ <svg class="pe-fillring" viewBox="0 0 76 76" role="img" aria-label="Cargando"><circle class="track" cx="38" cy="38" r="32"></circle><circle class="fill" cx="38" cy="38" r="32"></circle></svg>
 </div>
 <div id="pe-topbar" aria-hidden="true"><i></i></div>
 <div id="pe-trans" role="status" aria-label="Cargando"><div class="pe-pill"><span class="pe-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
