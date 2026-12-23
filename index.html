@@ -9,7 +9,7 @@
 <meta name="copyright" content="© 2026 Practice English. Todos los derechos reservados.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
-<meta name="pe-build" content="20261222-repaso">
+<meta name="pe-build" content="20261222-ejercicios">
 <title>Practice English — Curso de inglés de A1 a C2, gratis</title>
 <style id="pe-loading-css">
 /* Pantalla de carga: tapa el pie y el contenido a medio dibujar
@@ -76,6 +76,7 @@ body:not(.pe-ready) .shell{animation:pe-failsafe .4s ease 9s forwards}
 /* Misión diaria */
 .introinvideo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);color:#fff}.introinvideo .ibtx{flex:1;min-width:180px}.introinvideo .ibtx b{display:block;font-size:14.5px}.introinvideo .ibtx p{margin:2px 0 0;font-size:12.5px;opacity:.85}.introinvideo .ibstatus{font-size:12.5px;font-weight:700;margin-top:3px;min-height:16px}@media(max-width:640px){.introinvideo .btn{flex:1;justify-content:center}}
 .courseprog{position:sticky;top:8px;z-index:40;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1.5px solid #e3e5e9;border-radius:16px;padding:10px 14px;margin:14px auto 0;max-width:800px}.courseprog .cpmeta{font-size:12.5px;font-weight:800;color:var(--navy);white-space:nowrap}.courseprog .cptrack{flex:1;height:9px;border-radius:99px;background:#e3e9f5;overflow:hidden}.courseprog .cptrack i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--red));border-radius:99px;transition:width .5s}.courseprog .cpnext{font-size:12.5px;color:#5c6a86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}@media(max-width:640px){.courseprog{top:64px;padding:9px 11px;gap:8px}.courseprog .cpnext{display:none}.courseprog .cpmeta{font-size:11.5px}}
+.exaudio{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 4px;padding:10px 12px;background:#f3f6fc;border:1.5px solid #e3e9f5;border-radius:16px}.exaudio .exastatus{font-size:12.5px;font-weight:700;color:var(--mut)}@media(max-width:640px){.exaudio .btn{flex:1;justify-content:center}}
 .missioncard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid #e3e5e9;border-radius:22px;padding:16px 18px;margin-top:16px;cursor:pointer}
 .missioncard .tic{flex:none}
 .missioncard b{display:block;color:var(--navy);font-size:17px}
@@ -3160,8 +3161,11 @@ document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.c
  t.querySelectorAll(".wphoto[data-sheet]").forEach(_loadSheet)});
 document.addEventListener("focusin",e=>{const t=e.target.closest&&e.target.closest(_trRevealSel);if(!t)return;
  t.classList.add("revealed");t.querySelectorAll(".wphoto[data-sheet]").forEach(_loadSheet)});
+const FUNCTION_EXAMPLE={"a":"a book","an":"an orange","the":"the book","i":"I am Ana","you":"you are ready","he":"he is here","she":"she is here","it":"it is hot","we":"we are ready","they":"they are here","me":"help me","him":"call him","her":"call her","us":"help us","them":"call them","my":"my phone","your":"your name","his":"his car","its":"its name","our":"our house","their":"their school","this":"this book","that":"that house","these":"these shoes","those":"those books","am":"I am","is":"she is","are":"they are","was":"I was","were":"they were","be":"to be","do":"do you know?","does":"does she know?","did":"did you go?","have":"I have","has":"she has","had":"we had","can":"I can","could":"could you?","will":"I will","would":"would you?","should":"you should","must":"you must","may":"may I?","might":"it might rain","in":"in the box","on":"on the table","at":"at home","to":"go to school","from":"from Santo Domingo","of":"a cup of coffee","for":"for you","with":"with me","without":"without sugar","by":"by bus","about":"about you","under":"under the table","over":"over the bridge","between":"between us","behind":"behind the door","before":"before lunch","after":"after work","and":"you and I","but":"but wait","or":"tea or coffee","if":"if you want","because":"because I can","so":"so let's go","than":"bigger than","then":"then we go","there":"over there","here":"come here","what":"what is this?","when":"when is it?","where":"where are you?","who":"who is she?","why":"why not?","how":"how are you?","which":"which one?","not":"not today","no":"no, thanks","yes":"yes, please","very":"very good","too":"me too","also":"also this","just":"just now","only":"only one","more":"more water","most":"the most","some":"some water","any":"any questions?","all":"all day","every":"every day","each":"each day","other":"the other one","another":"another day","same":"the same","different":"different words"};
 function wordArt(en,es,cls){
  const pk=String(en).toLowerCase().trim();
+ if(FUNCTION_EXAMPLE[pk]){
+  return `<span class="wart ${cls||""}" style="background:#eef2fb;display:grid;place-items:center;padding:8px" role="img" aria-label="Ejemplo de ${esc(en)}: ${esc(FUNCTION_EXAMPLE[pk])}"><span style="text-align:center"><b style="display:block;font-family:var(--disp);font-size:clamp(18px,3vw,26px);color:var(--navy)">${esc(FUNCTION_EXAMPLE[pk])}</b><span style="display:block;margin-top:4px;font-size:12.5px;font-weight:700;color:#5c6a86">${esc(en)} = ${esc(es||"")}</span></span></span>`}
  const a1p=VOCAB_A1_PHOTO[pk],p500=(a1p&&a1p[0]>=10)?null:(VOCAB_500_COVERED.has(pk)?VOCAB_500_PHOTO[pk]:null),pa=p500||a1p;
  if(pa){const col=pa[1]%8,row=Math.floor(pa[1]/8);
   return `<span class="wart wphoto wphoto43 ${cls||""}" role="img" aria-label="Foto de ${esc(es||en)}" data-sheet="assets/vocab-${p500?"500":"a1"}-${pa[0]}.jpg" style="background-size:800% 800%;background-position:${(col*100/7).toFixed(3)}% ${(row*100/7).toFixed(3)}%"></span>`}
@@ -5208,6 +5212,62 @@ function feedHtml(s){
  return `<div class="lfeed ${ok?"ok":"no"}" role="status"><span class="fi">${ic(ok?"check":"x")}</span>
   <div><b>${ok?(s.okTitle||"¡Exacto!"):(s.noTitle||"Esa no era")}</b>${s.why?`<p>${s.why}</p>`:""}</div></div>`;
 }
+/* ===== ejercicios interactivos con audio =====
+   Al llegar a cada ejercicio suena su audio solo; repetir, pausa y
+   lento siempre a mano. No se solapa con intro ni video: espera a
+   que terminen. Al navegar se detiene (go/plGo llaman stopAudio). */
+function stepAudio(s){
+ if(!s||!EXK.includes(s.k))return null;
+ if(s.audio&&s.audio.src)return{src:s.audio.src};
+ if(s.src)return{src:s.src};
+ if(s.en)return{text:s.en};
+ if(s.k==="build"&&s.words)return{text:s.words.join(" ")};
+ if(s.k==="match"&&s.pairs&&s.pairs[0])return{text:s.pairs[0][0]};
+ if(s.q){
+  const quoted=String(s.q).match(/[“"]([^”"]{2,80})[”"]/);
+  if(quoted&&/[A-Za-z]/.test(quoted[1]))return{text:quoted[1]};
+  if(/___/.test(s.q)&&/[A-Za-z]{3}/.test(s.q))return{text:String(s.q).replace(/___/g," blank ")};
+ }
+ if(s.answer&&s.k==="write")return{text:s.answer};
+ return null;
+}
+function exAudioBar(s){
+ const a=stepAudio(s);if(!a)return "";
+ return `<div class="exaudio" role="group" aria-label="Audio del ejercicio">
+  <button class="btn btn-navy sm" data-act="plAudio" data-a0="n:1" data-a1="t:">${ic("vol",15)}Repetir audio</button>
+  <button class="btn btn-ghost sm" data-act="plAudioPause">${ic("pause",15)}Pausa</button>
+  <button class="btn btn-ghost sm" data-act="plAudio" data-a0="n:.72" data-a1="t:">Lento</button>
+  <span class="exastatus" id="ex-audio-status" role="status"></span></div>`;
+}
+function exAudioStatus(t){const el=document.getElementById("ex-audio-status");if(el)el.textContent=t||""}
+function plAudio(rate,btn){
+ const s=PL&&plStep(),a=stepAudio(s);if(!a)return;
+ document.querySelectorAll("video").forEach(v=>{if(!v.paused)v.pause()});
+ stopAudio();
+ if(a.src)playA(a.src,rate||1,btn);
+ else speak(a.text,rate&&rate<.8?.72:1);
+ exAudioStatus(rate&&rate<.8?"Sonando lento…":"Sonando…");
+}
+function plAudioPause(){
+ if(_audio&&!_audio.paused){_audio.pause();exAudioStatus("Pausado. Toca Repetir para seguir.");return}
+ if(_audio&&_audio.paused){playNow(_audio);exAudioStatus("Sonando…");return}
+ try{if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();exAudioStatus("Pausado.");return}
+ if(speechSynthesis.paused){speechSynthesis.resume();exAudioStatus("Sonando…");return}}catch(e){}
+ exAudioStatus("Toca Repetir audio para escuchar.");
+}
+function maybeAutoExerciseAudio(s){
+ if(!PL||!EXK.includes(s.k)||stepDone(s)||PL.autoFor===PL.i)return;
+ if(!stepAudio(s))return;
+ PL.autoFor=PL.i;
+ const idx=PL.i;let tries=0;
+ const attempt=()=>{
+  if(!PL||PL.i!==idx||stepDone(plStep()))return;
+  const videoPlaying=[...document.querySelectorAll("video")].some(v=>!v.paused&&!v.ended);
+  if((_introAudio||videoPlaying)&&tries++<40){setTimeout(attempt,800);return}
+  plAudio(1,null);
+ };
+ setTimeout(attempt,350);
+}
 function renderPlayer(scroll){
  const el=$("#player");if(!el||!PL)return;
  const s=plStep(),n=PL.steps.length,last=PL.i===n-1;
@@ -5220,13 +5280,14 @@ function renderPlayer(scroll){
   <span class="pscore">${ic("check")}${okN} · ${PL.xp} XP</span></div>
  <details class="pindex"><summary>${ic("cards",14)} Ver los pasos de la lección</summary>
   <div class="pdots">${PL.steps.map((x,i)=>`<button class="${i===PL.i?"cur":EXK.includes(x.k)&&stepDone(x)?(x.ok?"done":"miss"):x.seen?"done":""}" data-act="plGo" data-a0="n:${i}"><b>${i+1}</b>${esc(x.t)}</button>`).join("")}</div></details>
- <div class="lstep">${body}${s.k==="final"?"":feedHtml(s)}</div>
+ <div class="lstep">${exAudioBar(s)}${body}${s.k==="final"?"":feedHtml(s)}</div>
  <div class="pfoot">
   <button class="btn btn-ghost" ${PL.i===0?"disabled":""} data-act="plBack">${ic("back",16)}Atrás</button>
   ${EXK.includes(s.k)&&!stepDone(s)?`<button class="skip" data-act="plSkip">Saltar este ejercicio</button>`:""}
   <span class="grow"></span>
   ${last?"":`<button class="btn btn-red" ${stepDone(s)?"":"disabled"} data-act="plNext">${EXK.includes(s.k)?"Seguir":"Continuar"} ${ic("arr",16)}</button>`}
  </div>`;
+ maybeAutoExerciseAudio(s);
  if(scroll)el.scrollIntoView({behavior:"smooth",block:"start"});
  const inp=$("#plwrite");if(inp&&s.refocus){s.refocus=false;inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}
 }
@@ -10550,7 +10611,7 @@ function pcPick(i){if(PC.picked!==null)return;PC.picked=i;if(i===PC_Q[PC.q][2])P
 function pcNext(){PC.q++;PC.picked=null;if(PC.q>=PC_Q.length&&PC.score>=5)addXP(10,"Computer skills");renderPc()}
 document.addEventListener("keydown",e=>{if(S.view==="pcskills"&&PC.mode==="find"&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="f"){e.preventDefault();if(PC.step===1)pcAction("find")}});
 
-const ACTS={openUnitSkip,toggleHomeAcc,courseBackTop,pcHome,pcStart,pcAction,pcFind,pcPick,pcNext,bankSetGram,bankSetCatA1,slMode,bridgeStart,bridgeSayDone,bridgePick,bridgeNext,bridgeSlow,bridgeDictCheck,bridgeToShadow,bridgeDone,bridgeMic,lsHome:lsHomeBtn,lsOpen,lsStep,lsPlay,lsPlayAll,lsGist,lsDictCheck,lsShadowDone,lsShadowMic,lsQ,lsQNext,lsNext,lsQuick,lsFilterLv,lsFilterTh,bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,lvListen,lvChoose,vLevelPlan,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
+const ACTS={plAudio,plAudioPause,openUnitSkip,toggleHomeAcc,courseBackTop,pcHome,pcStart,pcAction,pcFind,pcPick,pcNext,bankSetGram,bankSetCatA1,slMode,bridgeStart,bridgeSayDone,bridgePick,bridgeNext,bridgeSlow,bridgeDictCheck,bridgeToShadow,bridgeDone,bridgeMic,lsHome:lsHomeBtn,lsOpen,lsStep,lsPlay,lsPlayAll,lsGist,lsDictCheck,lsShadowDone,lsShadowMic,lsQ,lsQNext,lsNext,lsQuick,lsFilterLv,lsFilterTh,bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,lvListen,lvChoose,vLevelPlan,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
 function actArg(v,el,e){const t=v.slice(0,2),r=v.slice(2);
  if(t==="s:")return r;
  if(t==="n:")return Number(r);
