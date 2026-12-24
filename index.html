@@ -2354,6 +2354,38 @@ html,body{overflow-x:hidden}
 input::placeholder{font-size:14px!important}
 .searchbar input,.vocabsearch input{font-size:15px!important}
 </style>
+<style id="pe-fix-20261224">
+/* Botones encima de otros: Volver deja de flotar (tapaba el hero y la X del menú) */
+.backtop{position:static!important;top:auto!important;right:auto!important;margin:0 0 12px!important;z-index:auto!important}
+.view.hasback{padding-top:0!important}
+/* Centrado y orden en móvil */
+.view{margin-inline:auto}
+.lessonhero,.introcard,.lessonvideo{margin-inline:auto;box-sizing:border-box}
+.homeaccgrid,.skills{align-items:stretch!important}
+.homeaccgrid .homeacc{display:flex;flex-direction:column;height:100%}
+.homeaccgrid .homeacc>button{flex:1;height:100%}
+.skillcard{height:100%}
+@media(max-width:840px){
+ main{padding-left:14px!important;padding-right:14px!important}
+ .view{width:100%;max-width:100%}
+ .homeaccgrid .homeacc>button{min-height:0!important}
+ .introcard{width:100%}
+}
+/* Reproductor de intro compacto: pausa, línea y reinicio. Sin botón grande */
+.introbar{display:flex;align-items:center;gap:12px;flex-direction:row!important}
+.introbar .ibtx{flex:1;min-width:0;text-align:left}
+.introbar .ibtx b{display:block;color:var(--navy);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibbtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(232,28,58,.3)}
+.ibbtn.ghost{background:#f1f5fb;color:var(--navy);box-shadow:none;width:40px;height:40px}
+.ibbtn .ic{display:block}
+.ibline{display:flex;align-items:center;gap:8px;margin-top:6px}
+.ibline input[type=range]{flex:1;min-width:0;accent-color:var(--red);height:22px;margin:0;cursor:pointer}
+.ibline span{font-size:12px;font-weight:800;color:var(--mut);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.ibstatus{font-size:12.5px;color:var(--mut);margin-top:2px;min-height:0}
+.ibstatus:empty{display:none}
+html[data-theme="dark"] .introbar .ibtx b{color:#fff}
+html[data-theme="dark"] .ibbtn.ghost{background:#16294f;color:#fff}
+</style>
 </head>
 <body>
 <div id="pe-loader" role="status" aria-live="polite">
@@ -4628,49 +4660,92 @@ const LESSON_INTROS={
  "transport-travel":[["intro-transport-travel.mp3","Transport & Travel"]],
  "doctor-pharmacy":[["intro-doctor-pharmacy.mp3","Doctor & Pharmacy"]],
  "clothes-shopping":[["intro-clothes-shopping.mp3","Clothes Shopping"]]};
-let _introAudio=null,_introQueue=[],_introKey=null,_introToken=0;
+let _introAudio=null,_introQueue=[],_introKey=null,_introToken=0,_introCur=null;
 const introTx=(es,en)=>S.lang==="en"?en:es;
 function introHtml(key,title,desc){
  const list=key?LESSON_INTROS[key]:null;
  const txt=desc||"Primero escucha la idea, mira el ejemplo y después practica paso a paso. Nada de preguntas antes de verlo.";
- if(!list||!list.length)return `<div class="introcard"><div><b>Antes de empezar</b><p>${esc(txt)}</p></div><button class="btn btn-red sm" data-act="playA" data-a0="s:phrase:${encodeURIComponent("Today we learn "+(title||"English")+". Listen first, look at the example, then practice step by step.")}" data-a1="n:1" data-a2="t:">Escuchar intro</button></div>`;
-
- return `<div class="introcard" id="introbar">
-  <span class="vplay" style="width:38px;height:38px;border-style:solid;flex:none">${ic("vol",17)}</span>
-  <div class="ibtx"><b>${introTx("Intro del tema","Topic intro")}: ${esc(list.map(x=>x[1]).join(" · "))}</b>
-   <p>${introTx("Bienvenido. Al final de esta lección serás capaz de usar esto en frases reales. Primero escucha, mira el ejemplo y repite.","Listen, then click the content below to learn more")}</p>
+ if(!list||!list.length){const ph="Today we learn "+(title||key||"English")+". Listen first, look at the example, then practice step by step.";
+  return `<div class="introcard introbar" id="introbar">
+  <button class="ibbtn" id="intro-toggle" data-act="toggleIntroTTS" data-a0="s:${esc(ph)}" aria-label="${introTx("Pausar la intro","Pause the intro")}">${ic("pause",18)}</button>
+  <div class="ibtx"><b>${introTx("Intro","Intro")} · ${esc(title||key||"")}</b>
+   <div class="ibline"><input type="range" id="intro-seek" min="0" max="1000" value="0" disabled aria-label="${introTx("Posición de la intro","Intro position")}"><span id="intro-time">0:00</span></div>
    <div class="ibstatus" id="intro-status" role="status"></div></div>
-  <button class="btn btn-red sm ibplay" id="intro-play" data-act="playIntro" data-a0="s:${esc(key)}">${ic("play",14)}${introTx("Reproducir intro","Play intro")}</button>
-  <button class="btn btn-ghost sm" id="intro-skip" data-act="skipIntro" hidden>${introTx("Saltar","Skip")}</button>
+  <button class="ibbtn ghost" data-act="restartIntroTTS" data-a0="s:${esc(ph)}" aria-label="${introTx("Devolver la intro al inicio","Restart the intro")}">${ic("refresh",17)}</button>
  </div>`}
-function introStatus(t,attn){const el=document.getElementById("intro-status");if(el)el.textContent=t||"";
- const b=document.getElementById("intro-play");if(b)b.classList.toggle("attn",!!attn);
- const sk=document.getElementById("intro-skip");if(sk)sk.hidden=!(_introAudio||_introQueue.length)}
-function stopIntro(){_introToken++;_introQueue=[];_introKey=null;
- if(_introAudio){_introAudio.onended=null;_introAudio.onerror=null;_introAudio.pause();_introAudio=null}}
+ return `<div class="introcard introbar" id="introbar">
+  <button class="ibbtn" id="intro-toggle" data-act="toggleIntro" data-a0="s:${esc(key)}" aria-label="${introTx("Pausar la intro","Pause the intro")}">${ic("pause",18)}</button>
+  <div class="ibtx"><b>${introTx("Intro","Intro")} · ${esc(list.map(x=>x[1]).join(" · "))}</b>
+   <div class="ibline"><input type="range" id="intro-seek" min="0" max="1000" value="0" data-input="introSeek" data-a0="v:" aria-label="${introTx("Posición de la intro","Intro position")}"><span id="intro-time">0:00</span></div>
+   <div class="ibstatus" id="intro-status" role="status"></div></div>
+  <button class="ibbtn ghost" data-act="restartIntro" data-a0="s:${esc(key)}" aria-label="${introTx("Devolver la intro al inicio","Restart the intro")}">${ic("refresh",17)}</button>
+  ${list.length>1?`<button class="ibbtn ghost" id="intro-skip" data-act="skipIntro" aria-label="${introTx("Saltar a la siguiente intro","Skip to the next intro")}">${ic("arr",17)}</button>`:""}
+ </div>`}
+function introFmt(t){if(!isFinite(t)||t<0)t=0;const m=Math.floor(t/60),ss=Math.floor(t%60);return m+":"+(ss<10?"0":"")+ss}
+function introPaint(){const b=document.getElementById("intro-toggle");if(!b)return;
+ const playing=!!((_introAudio&&!_introAudio.paused)||(typeof _introTTS!=="undefined"&&_introTTS&&window.speechSynthesis&&speechSynthesis.speaking&&!speechSynthesis.paused));
+ b.innerHTML=ic(playing?"pause":"play",18);
+ b.setAttribute("aria-label",playing?introTx("Pausar la intro","Pause the intro"):introTx("Escuchar la intro","Play the intro"));
+ const sk=document.getElementById("intro-seek"),tm=document.getElementById("intro-time");
+ if(_introAudio&&isFinite(_introAudio.duration)&&_introAudio.duration>0){
+  if(sk&&document.activeElement!==sk)sk.value=Math.round(_introAudio.currentTime/_introAudio.duration*1000);
+  if(tm)tm.textContent=introFmt(_introAudio.currentTime)+" / "+introFmt(_introAudio.duration);
+ }else{if(sk)sk.value=0;if(tm)tm.textContent="0:00"}}
+function introStatus(t){const el=document.getElementById("intro-status");if(el)el.textContent=t||"";introPaint()}
+function stopIntro(){_introToken++;_introQueue=[];_introKey=null;_introCur=null;
+ if(typeof _introTTS!=="undefined"&&_introTTS){_introTTS=null;try{speechSynthesis.cancel()}catch(e){}}
+ if(_introAudio){_introAudio.onended=null;_introAudio.onerror=null;_introAudio.ontimeupdate=null;_introAudio.pause();_introAudio=null}introPaint()}
 function playIntro(key){const list=LESSON_INTROS[key];if(!list||!list.length)return;
- stopAudio();_introKey=key;_introQueue=list.slice();introNext()}
-function skipIntro(){if(_introAudio){_introAudio.onended=null;_introAudio.pause();_introAudio=null}introNext()}
+ stopAudio();stopIntro();_introKey=key;_introQueue=list.slice();introNext()}
+function toggleIntro(key){
+ if(_introAudio){if(_introAudio.paused){const pr=_introAudio.play();if(pr&&pr.catch)pr.catch(()=>{});introStatus("")}
+  else{_introAudio.pause();introStatus(introTx("En pausa","Paused"))}introPaint();return}
+ if(_introCur&&_introKey===key){_introQueue.unshift(_introCur);_introCur=null;introNext();return}
+ playIntro(key)}
+function restartIntro(key){
+ if(_introAudio){_introAudio.currentTime=0;const pr=_introAudio.play();if(pr&&pr.catch)pr.catch(()=>{});introStatus("");introPaint();return}
+ playIntro(key)}
+function introSeek(v){if(_introAudio&&isFinite(_introAudio.duration)&&_introAudio.duration>0){
+ _introAudio.currentTime=Number(v)/1000*_introAudio.duration;introPaint()}}
+function skipIntro(){if(_introAudio){_introAudio.onended=null;_introAudio.ontimeupdate=null;_introAudio.pause();_introAudio=null}introNext()}
 function introNext(){
  const item=_introQueue.shift();
- if(!item){_introAudio=null;_introKey=null;introStatus("");return}
+ if(!item){_introAudio=null;_introCur=null;introStatus("");return}
+ _introCur=item;
  const token=++_introToken;
  introStatus(introTx("Cargando intro…","Loading intro…"));
  const start=src=>{if(token!==_introToken)return;
   const a=new Audio(src);_introAudio=a;
   a.onended=()=>{if(token===_introToken){_introAudio=null;introNext()}};
-  a.onerror=()=>{if(token===_introToken){_introAudio=null;introStatus(introTx("No cargó. Toca Reproducir intro.","It did not load. Tap Play intro."),true)}};
-  introStatus(introTx("Sonando: ","Playing: ")+item[1]);
+  a.onerror=()=>{if(token===_introToken){_introAudio=null;introStatus(introTx("No cargó. Toca ▶ para intentarlo.","It did not load. Tap ▶ to retry."))}};
+  a.ontimeupdate=introPaint;a.onloadedmetadata=introPaint;a.onplay=introPaint;a.onpause=introPaint;
   const pr=a.play();
   if(pr&&pr.catch)pr.catch(()=>{if(token===_introToken){_introAudio=null;
-   _introQueue.unshift(item);
-   introStatus(introTx("Toca Reproducir intro para escucharla.","Tap Play intro to listen."),true)}})};
+   introStatus(introTx("Toca ▶ para escuchar la intro.","Tap ▶ to hear the intro."))}});
+  introPaint()};
  if(window.EMBEDDED_ASSETS&&window.EMBEDDED_ASSETS[item[0]])start(window.EMBEDDED_ASSETS[item[0]]);
  else if(window.PELoadAsset)window.PELoadAsset(item[0],ok=>{if(token!==_introToken)return;
   if(ok&&window.EMBEDDED_ASSETS[item[0]])start(window.EMBEDDED_ASSETS[item[0]]);
-  else introStatus(introTx("No cargó. Toca Reproducir intro.","It did not load. Tap Play intro."),true)});
- else introStatus(introTx("Toca Reproducir intro para escucharla.","Tap Play intro to listen."),true)}
-function autoIntro(key){if(key&&LESSON_INTROS[key])setTimeout(()=>playIntro(key),350)}
+  else introStatus(introTx("No cargó. Toca ▶ para intentarlo.","It did not load. Tap ▶ to retry."))});
+ else introStatus(introTx("Toca ▶ para escuchar la intro.","Tap ▶ to hear the intro."))}
+let _introTTS=null;
+function playIntroTTS(ph){stopAudio();stopIntro();
+ try{speechSynthesis.cancel()}catch(e){}
+ const u=new SpeechSynthesisUtterance(ph);u.lang="en-US";u.rate=.94;_introTTS=u;
+ u.onend=()=>{if(_introTTS===u){_introTTS=null;introStatus("");introPaint()}};
+ u.onerror=()=>{if(_introTTS===u){_introTTS=null;introStatus(introTx("Toca ▶ para escuchar la intro.","Tap ▶ to hear the intro."))}};
+ try{speechSynthesis.speak(u);introStatus("")}catch(e){introStatus(introTx("Toca ▶ para escuchar la intro.","Tap ▶ to hear the intro."))}
+ introPaint()}
+function toggleIntroTTS(ph){
+ try{
+  if(_introTTS&&speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();introStatus(introTx("En pausa","Paused"));introPaint();return}
+  if(_introTTS&&speechSynthesis.paused){speechSynthesis.resume();introStatus("");introPaint();return}
+ }catch(e){}
+ playIntroTTS(ph)}
+function restartIntroTTS(ph){playIntroTTS(ph)}
+function autoIntro(key,title){
+ if(key&&LESSON_INTROS[key])setTimeout(()=>playIntro(key),350);
+ else if(title||key)setTimeout(()=>{if(document.getElementById("introbar"))playIntroTTS("Today we learn "+(title||key)+". Listen first, look at the example, then practice step by step.")},350)}
 /* Tocar Video en la lista abre la lección ya puesta en el video, y si
    el video existe empieza a sonar. Nadie tiene que bajar a buscarlo. */
 function openUnitVideo(uid){openUnit(uid);setTimeout(()=>{const el=document.getElementById("lesson-video");if(!el)return;
@@ -6505,30 +6580,25 @@ function vHard(id){
    <span class="pill" style="background:rgba(255,255,255,.2);color:#fff">Nivel ${h.lv}</span>
    <span class="pill" style="background:rgba(255,255,255,.2);color:#fff">${esc(h.en)}</span></div>
   <h1>${h.t}</h1><p>${esc(x.goal)}</p></section>
+ ${introHtml(u?u.key:null,h.t)}
  ${videoHtml(u,h.t)}
  <div class="player" id="player"></div></div>`;
  startPlayer(hardSteps(h,u,next),h.t);
+ autoIntro(u?u.key:null,h.t);
 }
 
 /* ================= lecciones propias, con audio grabado ================= */
-function videoHtml(u,name,introKey){const v=lessonVideo(u),n=name||(u?u.es:"esta lección");
- const intro=introHtml(introKey||(u?u.key:null));
- if(v)return `<div class="lessonvideo" id="lesson-video">
+function videoHtml(u,name,introKey){const v=lessonVideo(u);
+ if(!v)return "";
+ return `<div class="lessonvideo" id="lesson-video">
   <div class="lvhead"><span class="vplay" style="width:46px;height:46px;border-style:solid">${ic("play",20)}</span>
    <div style="flex:1;min-width:200px"><span class="vstate"><i></i>Video listo</span><b style="display:block">${v.title}</b>
    <p>${v.desc}</p></div>
    <span class="pill" style="background:rgba(255,255,255,.16);color:#fff">${v.durLong}</span></div>
-  ${intro}
   <video controls controlslist="nodownload" playsinline preload="none" poster="${v.poster}" aria-label="${esc(v.label)}" style="margin-top:14px">
    <source src="${v.src}" type="video/mp4">
    Tu navegador no pudo reproducir el video, pero la lección completa sigue abajo.
-  </video></div>`;
- if(intro)return `<div class="lessonvideo" id="lesson-video">
-  <div class="lvhead"><span class="vplay" style="width:46px;height:46px;border-style:solid">${ic("vol",20)}</span>
-   <div style="flex:1;min-width:200px"><span class="vstate"><i></i>Intro lista</span><b style="display:block">${esc(n)}</b>
-   <p>Primero escucha la intro del tema. Después sigue con el contenido de abajo.</p></div></div>
-  ${intro}</div>`;
- return ""}
+  </video></div>`}
 function vLearn(){
  $("#app").innerHTML=`<div class="view">
  ${secTabs("curso","learn")}
@@ -6559,7 +6629,7 @@ function lessonShell(o){
  ${o.below||""}
  <div class="player" id="player"></div></div>`;
  startPlayer(o.steps,o.errKey);
- autoIntro(o.introKey);
+ autoIntro(o.introKey,o.title);
 }
 const lessonChips=(cat,lv)=>`<span class="pill" style="background:rgba(255,255,255,.2);color:#fff">${cat}</span>
  <span class="pill" style="background:#fff;color:var(--navy)">Nivel ${lv}</span>
@@ -6900,6 +6970,7 @@ function vBe(u){
    <span class="pill" style="background:rgba(255,255,255,.2);color:#fff">Video · pasos cortos · audio propio</span></div>
   <h1>I am · you are · she is</h1>
   <p><b>El verbo to be.</b> Tres bloques, un ejercicio en cada uno y tu presentación al final.</p></section>
+ ${introHtml(u.key)}
  ${videoHtml(u,null,u.key)}
  <div class="player" id="player"></div>
  <div style="max-width:800px;margin:18px auto 0">${courseBar(u)}</div></div>`;
@@ -11224,7 +11295,7 @@ function pcPick(i){if(PC.picked!==null)return;PC.picked=i;if(i===PC_Q[PC.q][2])P
 function pcNext(){PC.q++;PC.picked=null;if(PC.q>=PC_Q.length&&PC.score>=5)addXP(10,"Computer skills");renderPc()}
 document.addEventListener("keydown",e=>{if(S.view==="pcskills"&&PC.mode==="find"&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="f"){e.preventDefault();if(PC.step===1)pcAction("find")}});
 
-const ACTS={onboardPick,onboardReset,startTour,tourNext,tourEnd,plCheckB1Write,wordKnow,wordLearn,plAudio,plAudioPause,openUnitSkip,toggleHomeAcc,setThemePref,courseBackTop,pcHome,pcStart,pcAction,pcFind,pcPick,pcNext,bankSetGram,bankSetCatA1,bankSetCatLv,slMode,bridgeStart,bridgeSayDone,bridgePick,bridgeNext,bridgeSlow,bridgeDictCheck,bridgeToShadow,bridgeDone,bridgeMic,lsHome:lsHomeBtn,lsOpen,lsStep,lsPlay,lsPlayAll,lsGist,lsDictCheck,lsShadowDone,lsShadowMic,lsQ,lsQNext,lsNext,lsQuick,lsFilterLv,lsFilterTh,bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,lvListen,lvChoose,vLevelPlan,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,trToggleSave,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
+const ACTS={onboardPick,onboardReset,startTour,tourNext,tourEnd,plCheckB1Write,wordKnow,wordLearn,plAudio,plAudioPause,openUnitSkip,toggleHomeAcc,setThemePref,courseBackTop,pcHome,pcStart,pcAction,pcFind,pcPick,pcNext,bankSetGram,bankSetCatA1,bankSetCatLv,slMode,bridgeStart,bridgeSayDone,bridgePick,bridgeNext,bridgeSlow,bridgeDictCheck,bridgeToShadow,bridgeDone,bridgeMic,lsHome:lsHomeBtn,lsOpen,lsStep,lsPlay,lsPlayAll,lsGist,lsDictCheck,lsShadowDone,lsShadowMic,lsQ,lsQNext,lsNext,lsQuick,lsFilterLv,lsFilterTh,bankAllNext,bankAllPrev,bankBackToList,bankLearnAll,bankLearnAllLv,bankOpenRelated,bankOpenWord,bankSetLevelList,bankBackToLearn,bankCheckStart,bankCheckWrite,bankSearchSubmit,bankSetCat,bankGiveUp,bankListen,bankNext,bankPair,bankPick,bankSearch,bankSetLv,bankSetMode,bankSetTheme,calcOffer,checkDict,checkGap,checkWriting,convPick,convReset,copyLastDoc,copyProgress,copyText,signInGoogle,signOutGoogle,downloadDoc,examNext,fillWord,finalReport,finishAnswer,flipCard,focusTrq,go,goBank,goBankDeck,goBankWord,goConv,goLearnCat,goLessonTopic,goPractice,goSongPage,goTranslator,grammarNext,ivAns,learnSearch,makePacket,makeVacancy,navGo,nextLV,lvListen,lvChoose,vLevelPlan,nextQ,openUnit,openUnitVideo,pFlash,pGrammar,pTyping,pWriting,pickBlank,pickExam,pickG,pickLV,pickSongQ,plBack,plCheckBuild,plCheckWrite,plClearBuild,plFlip,plFreeMic,plGo,plMic,plNext,plPair,plPick,plRevealWrite,plSkip,plTile,plUntile,playA,playAll,toggleIntro,restartIntro,skipIntro,introSeek,toggleIntroTTS,restartIntroTTS,playListen,playMelody,resetGap,restoreCode,scrollTopBtn,setCat,setLang,setPracticeTab,showSectionPage,songQNext,songQRetry,speak,startAnswer,startExam,startLevel,closeSide,toggleConsent,toggleInterest,toggleSide,toggleMic,toggleNavGrp,toggleRole,toggleTheme,trDictate,trToggleSave,wordTrans,trKey,trPick,trRepeat,trSetDir,trSubmit,trType,typeIn,vAgents,vLesson,vLevel,vReview};
 function actArg(v,el,e){const t=v.slice(0,2),r=v.slice(2);
  if(t==="s:")return r;
  if(t==="n:")return Number(r);
